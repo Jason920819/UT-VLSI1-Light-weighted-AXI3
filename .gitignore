@@ -1,0 +1,22 @@
+# Simulation output
+*.vcd
+*.fst
+*.vpd
+*.fsdb
+*.log
+simv
+simv.daidir/
+csrc/
+ucli.key
+
+# Build outputs
+build/
+work/
+obj_dir/
+
+# Waveform viewer files
+*.wlf
+
+# Temporary files
+*.swp
+*~
