@@ -3,11 +3,11 @@ package axi3_pkg;
   localparam int unsigned NUM_MASTERS = 2;
   localparam int unsigned NUM_SLAVES = 2;
   localparam int unsigned ADDR_WIDTH = 32;
-  localparam int unsigned DATA_WIDTH = 32;
+  localparam int unsigned DATA_WIDTH = 128; // Confirmed: 16 bytes per beat.
   localparam int unsigned MASTER_ID_WIDTH = 2; // Proposed local ID width.
   localparam int unsigned SLAVE_ID_WIDTH = 3;  // {master_index, local_id}.
   localparam logic [1:0] BURST_INCR = 2'b01;
-  localparam logic [2:0] SIZE_WORD = 3'b010;
+  localparam logic [2:0] SIZE_FULL = 3'b100; // Full-width 16-byte transfer.
   localparam logic [1:0] RESP_OKAY = 2'b00;
   localparam logic [1:0] RESP_SLVERR = 2'b10;
   localparam logic [1:0] RESP_DECERR = 2'b11;

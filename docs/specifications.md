@@ -6,8 +6,9 @@ Status: reviewable interface baseline; implementation is pending.
 
 The original project docs establish two masters, two slaves, AW/W/B/AR/R,
 VALID/READY, backpressure, 1/2-beat INCR and at most one outstanding transaction
-per master. This baseline fixes address and data width at 32 bits as requested.
-All other concrete choices below are **Proposed**, not recorded team approval.
+per master. The team has confirmed 128-bit data and round-robin arbitration.
+Address width remains 32 bits. Other concrete choices below are **Proposed**,
+not recorded team approval.
 This is a restricted AXI3 interface, not a full AXI3 implementation.
 
 ## Channel format
@@ -15,16 +16,16 @@ This is a restricted AXI3 interface, not a full AXI3 implementation.
 | Item | Baseline contract | Status |
 | --- | --- | --- |
 | Topology | 2 masters, 2 slaves | Project scope |
-| Address / data | 32 / 32 bits | Baseline requirement |
+| Address / data | 32 / 128 bits | Baseline address requirement / confirmed team data decision |
 | Channels | AW, W, B, AR, R; independent VALID/READY | Project scope |
 | Burst | INCR, 1 or 2 beats; AxLEN = 4'h0 or 4'h1 | Project scope |
 | Master / slave ID | 2 / 3 bits; slave ID = {master_index, local_id[1:0]} | Proposed |
-| Transfer size | AxSIZE = 3'b010 (4 bytes); word aligned only | Proposed |
-| Strobes | WSTRB[3:0], any mask including zero, byte lane k controls DATA[8*k +: 8] | Proposed |
+| Transfer size | AxSIZE = 3'b100 (16 bytes); 16-byte aligned only | Proposed full-width-only policy |
+| Strobes | WSTRB[15:0], any mask including zero, byte lane k controls DATA[8*k +: 8] | Proposed |
 | Clock / reset | Single clk; rst_n active low, synchronous | Proposed |
 | Master capacity | One read OR write total, never one of each | Proposed interpretation of project limit |
 | Slave capacity | One read slot and one write slot per slave | Proposed |
-| Arbitration | Per slave/direction, fixed priority M0 over M1 | Proposed |
+| Arbitration | Transaction-level round robin, independent per slave/direction | Confirmed algorithm; detailed rotation policy below is Proposed |
 | Buffering | No payload queues or extra data pipeline; registered admission/ownership | Proposed |
 | Write ordering | AW handshake precedes W handshake; no write interleaving | Proposed |
 
@@ -42,9 +43,15 @@ the response to another master. No reordering or multiple local ID contexts exis
 | S0 | 0x0000_0000 - 0x0000_FFFF | (addr & 0xFFFF_0000) == 0x0000_0000 |
 | S1 | 0x0001_0000 - 0x0001_FFFF | (addr & 0xFFFF_0000) == 0x0001_0000 |
 
-Forward addresses unchanged. Beat n addresses addr + 4*n. Every byte of the
-burst must remain in the selected window and the same 4 KiB page, with no
-32-bit wrap. A two-beat burst at page offset 0xFFC is illegal; offset 0xFF8 is legal.
+Forward addresses unchanged. Beat n addresses addr + 16*n. Each beat is 16
+bytes; one/two beats carry 16/32 bytes. Address bits [3:0] must be zero. Every
+byte of the burst must remain in the selected window and the same 4 KiB page,
+with no 32-bit wrap. A two-beat burst at page offset 0xFF0 is illegal; offset
+0xFE0 is legal. A one-beat burst at offset 0xFF0 is legal.
+
+WSTRB[k] selects byte DATA[8*k +: 8] for k=0..15. Sparse masks, single-byte
+masks and all-zero masks are allowed without changing AxSIZE or alignment.
+Partial writes do not imply support for narrow or unaligned transfers.
 
 ## Handshake and lifecycle (Proposed details)
 
@@ -57,7 +64,7 @@ combinational dependency from a READY input to a VALID output.
 The shared tracker first reserves a direction per master, before the path may
 expose an address VALID to a slave. AW wins simultaneous AW/AR requests. A
 reservation is sticky; late AW cannot cancel a reserved AR. Each slave/direction
-then registers a fixed-priority owner and retains it through the final response.
+then registers a round-robin owner and retains it through the final response.
 Only that owner's address is forwarded. With no address queue, master-side and
 slave-side address handshakes occur on the same edge. Allow adds eligibility;
 it is neither READY nor an acceptance event. Exact cycle latency is not a promise.
@@ -77,7 +84,20 @@ the next reservation starts no earlier than the following cycle.
 
 Different masters can operate concurrently, including read/write to the same
 slave through its separate slots. One master's simultaneous read and write are
-serialized. No bounded fairness guarantee is specified for this baseline.
+serialized. The tracker AW-first tie rule is independent of slave round robin.
+
+Round-robin details (Proposed): each of the four slave/direction arbiters has an
+independent next-owner bit, reset to M0. When idle, select that master if eligible,
+otherwise select the other eligible master; if neither requests, keep the pointer.
+Hold grant/owner through address stalls and the entire transaction. Only a release
+while owner_valid is high advances next-owner to the opposite of the served
+owner. This applies even if only one master requested. Do not advance on address
+acceptance, W beats or non-final R beats, and do not regrant on the release edge.
+A release while idle has no effect. With two continuously eligible contenders and
+eventual transaction completion, service alternates; an eligible waiter can be
+bypassed by at most one other transaction at a new allocation. There is no fixed
+cycle bound when endpoints can stall indefinitely, and fairness is local to each
+slave/direction rather than a global read/write scheduling guarantee.
 
 ## Unsupported traffic, sidebands and reset (Proposed)
 
@@ -106,4 +126,6 @@ reset-time response or transaction recovery is provided.
 
 Confirm every Proposed row above, the two address windows, AW-first admission,
 ownership through B/final R, no same-edge refill, omitted sidebands and legal-input
-stall policy. Revisit fairness and a DECERR responder before broad integration.
+stall policy. Confirm round-robin reset preference, independent pointers and
+completion-based rotation; data width and the round-robin algorithm are already
+confirmed. Review a DECERR responder before broad integration.

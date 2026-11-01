@@ -51,7 +51,7 @@ def main():
         sys.exit(f'FAIL: hierarchy mismatch: {instances}')
 
     package = compilation.getPackage('axi3_pkg')
-    widths = {'m_req_t': 130, 's_req_t': 133, 'm_rsp_t': 46, 's_rsp_t': 48}
+    widths = {'m_req_t': 238, 's_req_t': 241, 'm_rsp_t': 142, 's_rsp_t': 144}
     for name, expected_width in widths.items():
         actual = package.find(name).bitWidth
         if actual != expected_width:

@@ -29,7 +29,8 @@ The package defines every exported field; see [interfaces](interfaces.md).
 3. The path qualifies its address using the decoder, legal burst checks and
    allow bit. For each slave it forms request[m] = address VALID && allow[m]
    && legal && decode_select[m][slave].
-4. An idle arbiter registers M0 if eligible, otherwise M1. Its one-hot grant,
+4. Each idle arbiter selects its preferred eligible master, otherwise the other,
+   using its independent round-robin pointer (reset preference M0). Its one-hot grant,
    owner and owner_valid remain fixed through completion, even before address
    acceptance or while the slave stalls. Payload can remain at the master
    because the source holds VALID and payload until acceptance.
@@ -41,7 +42,8 @@ The package defines every exported field; see [interfaces](interfaces.md).
    backpressure and restores local response IDs using retained metadata.
 7. The final response handshake creates a per-master done pulse and the same
    cycle's per-slave arbiter release. Both owner and reservation clear at that
-   edge; there is no completion-edge refill or combinational regrant.
+   edge. That arbiter also sets its next preference to the opposite of its
+   completed owner; there is no completion-edge refill or combinational regrant.
 
 The tracker lifecycle per master is IDLE -> RESERVED_READ/WRITE ->
 ACTIVE_READ/WRITE -> IDLE. busy covers both reserved and active states. Allow
@@ -52,9 +54,11 @@ can stall indefinitely under the proposed legal-input-only contract.
 
 There are four independent slave slots: S0 read/write and S1 read/write. A slot
 captures its owner before exposing address VALID and cannot be stolen by a
-later higher-priority request. Release occurs at the owning master's final
+later request, regardless of the round-robin preference. Release occurs at the owning master's final
 response handshake; with no response queue this is also the slave handshake.
-Registered ownership/admission are control state, not added payload pipelines.
+Each slot has its own round-robin history; rotating one does not affect the
+other three. Registered ownership/admission are control state, not added payload
+pipelines. The tracker AW-first tie rule remains separate from slot arbitration.
 
 ## Concurrency and timing
 
@@ -63,7 +67,10 @@ use the read and write slots of one slave concurrently. A single master holds
 only one reservation total, so it never has overlapping read/write transactions.
 Admission and arbitration do not rely on response READY to produce VALID.
 All state uses one clock and synchronous active-low reset. Exact latency and
-timing closure remain implementation work; fixed priority has no fairness bound.
+timing closure remain implementation work. Round robin prevents repeated bypass
+at a slot under continuous eligibility and eventual completion; endpoint stalls
+prevent an unconditional cycle bound. Data is 128 bits (16 bytes) per beat, with
+16-byte alignment, AxSIZE=100 and 16-bit WSTRB; address width remains 32 bits.
 
 ## Implementation boundary
 

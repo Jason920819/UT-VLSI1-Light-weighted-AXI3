@@ -13,7 +13,9 @@ module axi_read_path (
   output logic [1:0]           read_done_o
 );
   // Owns AR/R only; all other bundle fields MUST stay zero.
-  // TODO: legal address qualification, retained owner metadata and routing.
+  // TODO: qualify SIZE_FULL, 16-byte alignment and whole-burst bounds.
+  // DATA_WIDTH=128 and WSTRB=16 through the shared package types.
+  // TODO: retained owner metadata, beat tracking and round-robin routing.
   logic [1:0] decode_select [0:1];
   logic [1:0] decode_hit;
   logic [1:0] arb_request [0:1];

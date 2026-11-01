@@ -7,8 +7,10 @@ tracking, decoding or traffic forwarding is implemented. READY and VALID outputs
 are tied low, so this revision cannot complete a transaction. Compilation is not
 functional verification, synthesis readiness or an AXI compliance claim.
 
-The baseline uses 32-bit addresses/data, AW/W/B/AR/R, AXI3 WID and 4-bit AxLEN,
+The baseline uses 32-bit addresses and 128-bit data, AW/W/B/AR/R, AXI3 WID and 4-bit AxLEN,
 1/2-beat INCR bursts, backpressure and one outstanding transaction total per master.
+Round-robin arbitration is confirmed. Each beat carries 16 bytes with a 16-bit
+WSTRB; full-width transfers use AxSIZE=100 and 16-byte-aligned addresses.
 Additional engineering choices are explicitly marked **Proposed** for team review.
 The existing docs are the project specification source; there is no separate proposal.
 

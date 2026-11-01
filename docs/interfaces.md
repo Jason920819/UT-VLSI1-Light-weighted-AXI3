@@ -14,14 +14,14 @@ unpacked `[0:1]`, where index is the physical master or slave, not a transaction
 | id | 2 / 3 | AWID, ARID |
 | addr | 32 | AWADDR, ARADDR |
 | len | 4 | AWLEN, ARLEN; beats minus one |
-| size | 3 | AWSIZE, ARSIZE; 010 only |
+| size | 3 | AWSIZE, ARSIZE; 100 only (16 bytes) |
 | burst | 2 | AWBURST, ARBURST; 01 only |
 
 | Payload type | Fields and widths |
 | --- | --- |
-| m_w_t / s_w_t | id:2/3 (WID), data:32, strb:4, last:1 |
+| m_w_t / s_w_t | id:2/3 (WID), data:128, strb:16, last:1 |
 | m_b_t / s_b_t | id:2/3 (BID), resp:2 |
-| m_r_t / s_r_t | id:2/3 (RID), data:32, resp:2, last:1 |
+| m_r_t / s_r_t | id:2/3 (RID), data:128, resp:2, last:1 |
 
 | Request bundle m_req_t / s_req_t | Response bundle m_rsp_t / s_rsp_t |
 | --- | --- |
@@ -32,6 +32,7 @@ unpacked `[0:1]`, where index is the physical master or slave, not a transaction
 | rready:1 | r: read payload, rvalid:1 |
 
 For example `m_req_i[0].aw.id` is M0 AWID and `s_rsp_i[1].rvalid` is S1 RVALID.
+WSTRB lane k controls DATA[8*k +: 8], for k=0..15, including sparse masks.
 These declarations cover every supported AW/W/B/AR/R signal; there are no hidden
 sidebands. No full AXI3 interface/modport adapter is supplied.
 
@@ -100,7 +101,8 @@ wait indefinitely if its reserved request is illegal or endpoint progress stops.
 | hit_o | output logic | True exactly when a window matches |
 
 Combinational intended behavior, no clock/reset. Decoder alone checks the window;
-each path checks AxLEN/SIZE/BURST, alignment and whole-burst boundaries separately.
+each path checks AxLEN/SIZE/BURST, 16-byte alignment and whole-burst boundaries
+separately. SIZE_FULL=100, beat stride=16 bytes; bursts carry 16 or 32 bytes.
 
 ## axi_arbiter
 
@@ -115,12 +117,22 @@ One instance per slave per direction, owned by its path.
 | owner_o | output logic | Master index; ignore without owner_valid_o |
 | owner_valid_o | output logic | Slot reserved, including pre-address phase |
 
-When idle register M0 if request[0], else M1 if request[1]. While owned, ignore
-new contenders. grant[owner] stays high even when request drops after address
-acceptance. release clears ownership at the edge and does not simultaneously
-regrant. grant indicates slot ownership, not a handshake. Path state gates the
-single address acceptance, W beat phase and response routing. Unmapped requests
-cannot request an arbiter. Reset clears owner_valid and grant.
+Round robin is confirmed; its detailed lifecycle policy is Proposed. Each
+instance retains an independent next-owner bit, reset to M0. When idle, register
+the preferred master if eligible, otherwise the other eligible master. With no
+requests keep the pointer. While owned, ignore new contenders; grant[owner] stays
+high even when request drops after address acceptance. On release && owner_valid,
+clear ownership and set next-owner to the opposite of the completed owner, even
+if only one master requested. An idle release does nothing. Do not rotate on AW/AR
+acceptance, W beats or intermediate R beats; do not simultaneously regrant.
+
+The same pointer governs single-contender and two-contender choices. Grant means
+slot ownership, not a handshake. Path state gates the single address acceptance,
+W beat phase and response routing. Unmapped requests cannot request an arbiter.
+Reset clears owner_valid/grant and restores M0 preference. Under continuous
+eligibility and eventual completion, contenders alternate at this slot; no cycle
+latency bound is promised for stalled endpoints. Tracker AW-first admission is
+a separate, unchanged policy.
 
 ## Current stub behavior
 

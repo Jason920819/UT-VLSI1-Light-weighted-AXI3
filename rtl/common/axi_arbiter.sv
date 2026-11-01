@@ -10,8 +10,13 @@ module axi_arbiter (
   output logic       owner_o,   // Meaningful only while owner_valid_o is high.
   output logic       owner_valid_o
 );
-  // TODO: choose M0 first when idle, then register and retain ownership.
-  // Never preempt a stalled address or release on address acceptance.
+  // TODO: implement transaction-level round robin with a next-owner bit.
+  // Reset next-owner to M0. Idle: choose the preferred eligible master,
+  // or the other master if preferred is absent. Keep the pointer when idle.
+  // Retain grant/owner through stalls and the whole transaction.
+  // On a valid release, set next-owner to the opposite of the served owner.
+  // Never rotate on address/W beats; no completion-edge regrant.
+  // Each slave/direction instance maintains an independent pointer.
   assign grant_o = '0;
   assign owner_o = '0;
   assign owner_valid_o = 1'b0;
