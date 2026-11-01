@@ -1,0 +1,104 @@
+// Shared wire-format contract for the restricted AXI3 baseline.
+package axi3_pkg;
+  localparam int unsigned NUM_MASTERS = 2;
+  localparam int unsigned NUM_SLAVES = 2;
+  localparam int unsigned ADDR_WIDTH = 32;
+  localparam int unsigned DATA_WIDTH = 128; // Confirmed: 16 bytes per beat.
+  localparam int unsigned MASTER_ID_WIDTH = 2; // Proposed local ID width.
+  localparam int unsigned SLAVE_ID_WIDTH = 3;  // {master_index, local_id}.
+  localparam logic [1:0] BURST_INCR = 2'b01;
+  localparam logic [2:0] SIZE_FULL = 3'b100; // Full-width 16-byte transfer.
+  localparam logic [1:0] RESP_OKAY = 2'b00;
+  localparam logic [1:0] RESP_SLVERR = 2'b10;
+  localparam logic [1:0] RESP_DECERR = 2'b11;
+  // Proposed 64 KiB windows; forward the absolute address unchanged.
+  localparam logic [31:0] S0_BASE = 32'h0000_0000;
+  localparam logic [31:0] S1_BASE = 32'h0001_0000;
+  localparam logic [31:0] ADDR_MASK = 32'hffff_0000;
+  typedef struct packed {
+    logic [MASTER_ID_WIDTH-1:0] id;
+    logic [ADDR_WIDTH-1:0] addr;
+    logic [4-1:0] len;
+    logic [3-1:0] size;
+    logic [2-1:0] burst;
+  } m_a_t;
+  typedef struct packed {
+    logic [MASTER_ID_WIDTH-1:0] id;
+    logic [DATA_WIDTH-1:0] data;
+    logic [DATA_WIDTH/8-1:0] strb;
+    logic last;
+  } m_w_t;
+  typedef struct packed {
+    logic [MASTER_ID_WIDTH-1:0] id;
+    logic [2-1:0] resp;
+  } m_b_t;
+  typedef struct packed {
+    logic [MASTER_ID_WIDTH-1:0] id;
+    logic [DATA_WIDTH-1:0] data;
+    logic [2-1:0] resp;
+    logic last;
+  } m_r_t;
+  typedef struct packed {
+    logic [SLAVE_ID_WIDTH-1:0] id;
+    logic [ADDR_WIDTH-1:0] addr;
+    logic [4-1:0] len;
+    logic [3-1:0] size;
+    logic [2-1:0] burst;
+  } s_a_t;
+  typedef struct packed {
+    logic [SLAVE_ID_WIDTH-1:0] id;
+    logic [DATA_WIDTH-1:0] data;
+    logic [DATA_WIDTH/8-1:0] strb;
+    logic last;
+  } s_w_t;
+  typedef struct packed {
+    logic [SLAVE_ID_WIDTH-1:0] id;
+    logic [2-1:0] resp;
+  } s_b_t;
+  typedef struct packed {
+    logic [SLAVE_ID_WIDTH-1:0] id;
+    logic [DATA_WIDTH-1:0] data;
+    logic [2-1:0] resp;
+    logic last;
+  } s_r_t;
+  // Request bundle: source-to-destination direction at either boundary.
+  // AW and AR share the address type; W.id is the AXI3 WID.
+  typedef struct packed {
+    m_a_t aw;
+    logic awvalid;
+    m_w_t w;
+    logic wvalid;
+    logic bready;
+    m_a_t ar;
+    logic arvalid;
+    logic rready;
+  } m_req_t;
+  typedef struct packed {
+    logic awready;
+    logic wready;
+    m_b_t b;
+    logic bvalid;
+    logic arready;
+    m_r_t r;
+    logic rvalid;
+  } m_rsp_t;
+  typedef struct packed {
+    s_a_t aw;
+    logic awvalid;
+    s_w_t w;
+    logic wvalid;
+    logic bready;
+    s_a_t ar;
+    logic arvalid;
+    logic rready;
+  } s_req_t;
+  typedef struct packed {
+    logic awready;
+    logic wready;
+    s_b_t b;
+    logic bvalid;
+    logic arready;
+    s_r_t r;
+    logic rvalid;
+  } s_rsp_t;
+endpackage
