@@ -1,7 +1,17 @@
 rtl/common/axi3_pkg.sv
+rtl/common/axi3_if.sv
 rtl/common/axi_addr_decoder.sv
 rtl/common/axi_arbiter.sv
 rtl/common/axi_master_tracker.sv
 rtl/read/axi_read_path.sv
 rtl/write/axi_write_path.sv
+rtl/master/axi_master_write_seq.sv
+rtl/master/axi_master_write_endpoint.sv
+rtl/master/axi_master_read_seq.sv
+rtl/master/axi_master_read_endpoint.sv
+rtl/slave/axi_slave_write_seq.sv
+rtl/slave/axi_slave_write_endpoint.sv
+rtl/slave/axi_slave_read_seq.sv
+rtl/slave/axi_slave_read_endpoint.sv
 rtl/axi_interconnect_top.sv
+rtl/axi_system_top.sv
