@@ -37,7 +37,10 @@ for top in ("tb_axi_controls", "tb_axi_interconnect"):
         f"{top}_build.log")
     exe = out / (f"V{top}.exe" if os.name == "nt" else f"V{top}")
     for seed in ([1] if top == "tb_axi_controls" else [1, 7, 42, 2026, 920819]):
-        output = run([exe, f"+SEED={seed}"], f"{top}_{seed}.log")
+        # Older Verilator releases ignore the seed argument to $urandom().
+        # Seed the simulator runtime too, so all supported versions vary traffic.
+        output = run([exe, f"+SEED={seed}", f"+verilator+seed+{seed}"],
+                     f"{top}_{seed}.log")
         if "PASS" not in output:
             raise SystemExit("Simulation exited without a PASS marker")
 print("All lint, build and simulation checks passed.")

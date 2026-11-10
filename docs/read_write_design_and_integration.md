@@ -303,6 +303,12 @@ a modern compiler/make on PATH. This development used OSS CAD Suite 2026-11-09
 (Verilator 5.055 devel, revision v5.054-161-g0872abe09) with w64devkit GCC 16.2.0.
 No downloaded tool distribution is committed to the repository.
 
+The complete regression also passes on Ubuntu 24.04 with Verilator 5.020 in
+GitHub Actions. A packed testbench stimulus vector is explicitly wired into the
+unpacked DUT ports to support older simulator task-update behavior. The runner
+sets both `+SEED` and `+verilator+seed+` so old and current versions vary traffic.
+See validation_results.md for the recorded cross-platform outcome.
+
 `tb_axi_controls.sv` checks retained grants, reset preference, repeated contention
 alternation, single-requester fallback, completion bubbles, sticky direction
 reservation, AW-first ties and late-AW non-preemption.

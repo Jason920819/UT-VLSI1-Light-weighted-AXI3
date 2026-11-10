@@ -48,6 +48,17 @@ with simulator versions. The deterministic matrix and required checks still run.
 
 ## Warnings and limits
 
+The same full regression also passes on GitHub Actions Ubuntu 24.04 with its
+distribution Verilator 5.020. See the
+[successful Linux run](https://github.com/Jason920819/UT-VLSI1-Light-weighted-AXI3/actions/runs/42747106457).
+Initial Linux runs exposed an older-simulator testbench issue: task updates to an
+unpacked request array did not propagate to the DUT input. The testbench now
+drives a packed stimulus vector through explicit unpacked-array assignments,
+preserving the public RTL ports. Timeout diagnostics show stage, driver and
+fabric state for future failures. The runner supplies both the test's SEED label
+and Verilator's runtime seed option, because older versions ignore `$urandom`'s
+seed argument. Exact random counts above describe the recorded Windows run.
+
 The runner waives unused package constants, bundled channel fields and empty
 optional connections. Testbench builds additionally waive mixed timescales and
 blocking assignments in procedural scoreboards. RTL warnings otherwise remain
@@ -56,7 +67,7 @@ fatal. On this portable Windows toolchain a Verilator runtime header produces a
 broad warning suppression is applied for it.
 
 No VCS, Icarus, synthesis, STA, gate-level, formal or physical PPA pass is claimed.
-GitHub Actions configuration is supplied; its remote result must be checked
-separately. No full AXI3 compliance claim is made for this restricted subset.
+The GitHub Actions configuration runs the same checks on every push/PR.
+No full AXI3 compliance claim is made for this restricted subset.
 Endpoint integration and PR #2 interface reconciliation remain the integration
 owner's work, as detailed in read_write_design_and_integration.md.
