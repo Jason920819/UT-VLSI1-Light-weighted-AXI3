@@ -7,7 +7,12 @@ module tb_axi_interconnect;
   logic clk;
   always #5 clk = ~clk;
   logic rst_n;
+  m_req_t [1:0] driver_req;
   m_req_t mq [0:1];
+  // A packed driver vector makes task writes visible across the unpacked port
+  // boundary on older Verilator releases as well as current simulators.
+  assign mq[0] = driver_req[0];
+  assign mq[1] = driver_req[1];
   m_rsp_t mp [0:1];
   s_req_t sq [0:1];
   s_rsp_t sp [0:1];
@@ -104,24 +109,24 @@ module tb_axi_interconnect;
         dut.u_tracker.state_q,dut.u_read.phase_q,dut.u_read.owned,dut.u_read.owner,
         dut.u_write.phase_q,dut.u_write.owned,dut.u_write.owner);
       for (int p=0;p<2;p++)
-        $display("port%0d mq=%h mp=%h sq=%h sp=%h",p,mq[p],mp[p],sq[p],sp[p]);
+        $display("port%0d driver_req=%h mp=%h sq=%h sp=%h",p,driver_req[p],mp[p],sq[p],sp[p]);
       $fatal(1,"Watchdog timeout");
     end
     for (int m=0;m<2;m++) begin
       if (!rst_n) active[m] = 0;
       else begin
-        if ((mq[m].awvalid && mp[m].awready) || (mq[m].arvalid && mp[m].arready)) begin
-          if (active[m] != 0 || ((mq[m].awvalid && mp[m].awready) && (mq[m].arvalid && mp[m].arready)))
+        if ((driver_req[m].awvalid && mp[m].awready) || (driver_req[m].arvalid && mp[m].arready)) begin
+          if (active[m] != 0 || ((driver_req[m].awvalid && mp[m].awready) && (driver_req[m].arvalid && mp[m].arready)))
             $fatal(1,"Master %0d exceeded one total outstanding",m);
           active[m] = 1;
           addresses++;
         end
-        if (mp[m].bvalid && mq[m].bready) begin
+        if (mp[m].bvalid && driver_req[m].bready) begin
           if (active[m] != 1) $fatal(1,"Unexpected B");
           active[m] = 0;
           writes++;
         end
-        if (mp[m].rvalid && mq[m].rready && mp[m].r.last) begin
+        if (mp[m].rvalid && driver_req[m].rready && mp[m].r.last) begin
           if (active[m] != 1) $fatal(1,"Unexpected final R");
           active[m] = 0;
           reads++;
@@ -131,15 +136,15 @@ module tb_axi_interconnect;
     if (rst_n) for (int s=0;s<2;s++) begin
       if (sq[s].awvalid && !sp[s].awready) stall_aw++;
       if (sq[s].wvalid && !sp[s].wready) stall_w++;
-      if (mp[s].bvalid && !mq[s].bready) stall_b++;
+      if (mp[s].bvalid && !driver_req[s].bready) stall_b++;
       if (sq[s].arvalid && !sp[s].arready) stall_ar++;
-      if (mp[s].rvalid && !mq[s].rready) stall_r++;
+      if (mp[s].rvalid && !driver_req[s].rready) stall_r++;
       if (sq[s].awvalid && sp[s].awready)
-        if (!(mq[sq[s].aw.id[2]].awvalid && mp[sq[s].aw.id[2]].awready) ||
-            sq[s].aw != {sq[s].aw.id[2],mq[sq[s].aw.id[2]].aw}) $fatal(1,"AW payload mismatch");
+        if (!(driver_req[sq[s].aw.id[2]].awvalid && mp[sq[s].aw.id[2]].awready) ||
+            sq[s].aw != {sq[s].aw.id[2],driver_req[sq[s].aw.id[2]].aw}) $fatal(1,"AW payload mismatch");
       if (sq[s].arvalid && sp[s].arready)
-        if (!(mq[sq[s].ar.id[2]].arvalid && mp[sq[s].ar.id[2]].arready) ||
-            sq[s].ar != {sq[s].ar.id[2],mq[sq[s].ar.id[2]].ar}) $fatal(1,"AR payload mismatch");
+        if (!(driver_req[sq[s].ar.id[2]].arvalid && mp[sq[s].ar.id[2]].arready) ||
+            sq[s].ar != {sq[s].ar.id[2],driver_req[sq[s].ar.id[2]].ar}) $fatal(1,"AR payload mismatch");
     end
   end
 
@@ -152,16 +157,16 @@ module tb_axi_interconnect;
     assert property (@(posedge clk) disable iff (!rst_n)
       sq[s].wvalid && !sp[s].wready |=> sq[s].wvalid && $stable(sq[s].w));
     assert property (@(posedge clk) disable iff (!rst_n)
-      mp[s].bvalid && !mq[s].bready |=> mp[s].bvalid && $stable(mp[s].b));
+      mp[s].bvalid && !driver_req[s].bready |=> mp[s].bvalid && $stable(mp[s].b));
     assert property (@(posedge clk) disable iff (!rst_n)
-      mp[s].rvalid && !mq[s].rready |=> mp[s].rvalid && $stable(mp[s].r));
+      mp[s].rvalid && !driver_req[s].rready |=> mp[s].rvalid && $stable(mp[s].r));
   end
 
   task automatic reset_fabric;
     @(negedge clk);
     rst_n = 0;
-    mq[0] = '0;
-    mq[1] = '0;
+    driver_req[0] = '0;
+    driver_req[1] = '0;
     repeat (3) @(negedge clk);
     if (mp[0] != '0 || mp[1] != '0 || sq[0] != '0 || sq[1] != '0) $fatal(1,"Reset outputs");
     rst_n = 1;
@@ -171,20 +176,20 @@ module tb_axi_interconnect;
   // transaction. Such resets abandon traffic at both ends, as the spec requires.
   task automatic send_aw(input int beats);
     @(negedge clk);
-    mq[0].aw = address(0,32,beats,0); mq[0].awvalid = 1;
+    driver_req[0].aw = address(0,32,beats,0); driver_req[0].awvalid = 1;
     do @(posedge clk); while (!mp[0].awready);
-    @(negedge clk); mq[0].awvalid = 0;
+    @(negedge clk); driver_req[0].awvalid = 0;
   endtask
   task automatic send_w(input logic last);
-    mq[0].w = {2'd0,128'd0,16'd0,last}; mq[0].wvalid = 1;
+    driver_req[0].w = {2'd0,128'd0,16'd0,last}; driver_req[0].wvalid = 1;
     do @(posedge clk); while (!mp[0].wready);
-    @(negedge clk); mq[0].wvalid = 0;
+    @(negedge clk); driver_req[0].wvalid = 0;
   endtask
   task automatic send_ar(input int beats);
     @(negedge clk);
-    mq[0].ar = address(0,32,beats,0); mq[0].arvalid = 1;
+    driver_req[0].ar = address(0,32,beats,0); driver_req[0].arvalid = 1;
     do @(posedge clk); while (!mp[0].arready);
-    @(negedge clk); mq[0].arvalid = 0;
+    @(negedge clk); driver_req[0].arvalid = 0;
   endtask
 
   function automatic m_a_t address(input int s, index, beats, id);
@@ -196,17 +201,17 @@ module tb_axi_interconnect;
     logic [15:0] mask;
     driver_stage[m] = $sformatf("write m%0d s%0d index%0d: AW",m,s,index);
     @(negedge clk);
-    mq[m].aw = address(s,index,beats,id);
-    mq[m].awvalid = 1;
+    driver_req[m].aw = address(s,index,beats,id);
+    driver_req[m].awvalid = 1;
     // Presenting W before AW is legal. The first beat must remain unchanged.
     data = {$urandom,$urandom,$urandom,$urandom};
     mask = 16'($urandom);
-    mq[m].w = {2'(id), data, mask, (beats == 1)};
-    mq[m].wvalid = (early != 0);
+    driver_req[m].w = {2'(id), data, mask, (beats == 1)};
+    driver_req[m].wvalid = (early != 0);
     do @(posedge clk); while (!mp[m].awready);
     if (mp[m].wready) $fatal(1,"W accepted before registered AW");
     @(negedge clk);
-    mq[m].awvalid = 0;
+    driver_req[m].awvalid = 0;
     driver_stage[m] = "write: W";
     for (int beat=0;beat<beats;beat++) begin
       if (beat != 0 || early == 0) begin
@@ -218,43 +223,43 @@ module tb_axi_interconnect;
           1: mask = 16'h8001;
           default: mask = 16'hffff;
         endcase
-        mq[m].w = {2'(id),data,mask,(beat == beats-1)};
+        driver_req[m].w = {2'(id),data,mask,(beat == beats-1)};
       end
-      mq[m].wvalid = 1;
+      driver_req[m].wvalid = 1;
       do @(posedge clk); while (!mp[m].wready);
       for (int b=0;b<16;b++) if (mask[b]) expected[s][index+beat][8*b+:8] = data[8*b+:8];
       @(negedge clk);
-      mq[m].wvalid = 0;
+      driver_req[m].wvalid = 0;
     end
     repeat (5) @(negedge clk);
-    mq[m].bready = 1;
+    driver_req[m].bready = 1;
     driver_stage[m] = "write: B";
     do @(posedge clk); while (!mp[m].bvalid);
     if (mp[m].b.id != 2'(id) || mp[m].b.resp != ((id & 1) != 0 ? RESP_SLVERR : RESP_OKAY))
       $fatal(1,"B ID/response mismatch");
     @(negedge clk);
-    mq[m].bready = 0;
+    driver_req[m].bready = 0;
   endtask
 
   task automatic read_tx(input int m,s,index,beats,id);
     driver_stage[m] = $sformatf("read m%0d s%0d index%0d: AR",m,s,index);
     @(negedge clk);
-    mq[m].ar = address(s,index,beats,id);
-    mq[m].arvalid = 1;
+    driver_req[m].ar = address(s,index,beats,id);
+    driver_req[m].arvalid = 1;
     do @(posedge clk); while (!mp[m].arready);
     @(negedge clk);
-    mq[m].arvalid = 0;
+    driver_req[m].arvalid = 0;
     driver_stage[m] = "read: R";
     for (int beat=0;beat<beats;beat++) begin
       repeat (5) @(negedge clk);
-      mq[m].rready = 1;
+      driver_req[m].rready = 1;
       do @(posedge clk); while (!mp[m].rvalid);
       if (mp[m].r.id != 2'(id) || mp[m].r.data !== expected[s][index+beat] ||
           mp[m].r.last != (beat == beats-1) ||
           mp[m].r.resp != ((id & 1) != 0 ? RESP_DECERR : RESP_OKAY))
         $fatal(1,"R data/ID/count/response mismatch m=%0d s=%0d index=%0d beat=%0d",m,s,index,beat);
       @(negedge clk);
-      mq[m].rready = 0;
+      driver_req[m].rready = 0;
     end
   endtask
 
@@ -276,7 +281,7 @@ module tb_axi_interconnect;
     force_aw_stall=0; force_ar_stall=0;
     bad_bid=0; bad_rid=0; bad_rlast=0;
     stall_aw=0; stall_w=0; stall_b=0; stall_ar=0; stall_r=0;
-    mq[0]='0; mq[1]='0;
+    driver_req[0]='0; driver_req[1]='0;
     stage="AW-first"; driver_stage[0]="idle"; driver_stage[1]="idle";
     if ($value$plusargs("SEED=%d",seed)) begin end
     unused_seed = $urandom(seed);
@@ -289,74 +294,74 @@ module tb_axi_interconnect;
     fork
       begin
         @(negedge clk);
-        mq[0].ar = address(1,8,1,2);
-        mq[0].arvalid = 1;
+        driver_req[0].ar = address(1,8,1,2);
+        driver_req[0].arvalid = 1;
       end
       write_tx(0,0,4,2,3,1);
     join
     do @(posedge clk); while (!mp[0].arready);
-    @(negedge clk); mq[0].arvalid = 0; mq[0].rready = 1;
+    @(negedge clk); driver_req[0].arvalid = 0; driver_req[0].rready = 1;
     do @(posedge clk); while (!mp[0].rvalid);
-    @(negedge clk); mq[0].rready = 0;
+    @(negedge clk); driver_req[0].rready = 0;
 
     // A reserved, stalled AR must survive a later AW from the same master.
     stage="late AW";
     force_ar_stall = 1;
     repeat (3) @(negedge clk);
-    mq[0].ar = address(0,16,1,1); mq[0].arvalid = 1;
+    driver_req[0].ar = address(0,16,1,1); driver_req[0].arvalid = 1;
     repeat (5) @(negedge clk);
-    mq[0].aw = address(1,20,1,0); mq[0].awvalid = 1;
+    driver_req[0].aw = address(1,20,1,0); driver_req[0].awvalid = 1;
     repeat (5) begin
       @(negedge clk);
       if (!sq[0].arvalid || mp[0].awready || sq[1].awvalid) $fatal(1,"Late AW preempted read");
     end
     force_ar_stall = 0;
     do @(posedge clk); while (!mp[0].arready);
-    @(negedge clk); mq[0].arvalid = 0; mq[0].rready = 1;
+    @(negedge clk); driver_req[0].arvalid = 0; driver_req[0].rready = 1;
     do @(posedge clk); while (!mp[0].rvalid);
-    @(negedge clk); mq[0].rready = 0;
+    @(negedge clk); driver_req[0].rready = 0;
     // Complete the AW that was held pending throughout the read.
     do @(posedge clk); while (!mp[0].awready);
-    @(negedge clk); mq[0].awvalid = 0;
-    mq[0].w = {2'd0,128'd0,16'd0,1'b1}; mq[0].wvalid = 1;
+    @(negedge clk); driver_req[0].awvalid = 0;
+    driver_req[0].w = {2'd0,128'd0,16'd0,1'b1}; driver_req[0].wvalid = 1;
     do @(posedge clk); while (!mp[0].wready);
-    @(negedge clk); mq[0].wvalid = 0; mq[0].bready = 1;
+    @(negedge clk); driver_req[0].wvalid = 0; driver_req[0].bready = 1;
     do @(posedge clk); while (!mp[0].bvalid);
-    @(negedge clk); mq[0].bready = 0;
+    @(negedge clk); driver_req[0].bready = 0;
 
     // A next address can remain VALID while the current transaction is busy.
     stage="next address";
     // It must not reserve the other slave merely because allow is still high.
     send_aw(1);
-    mq[0].aw = address(1,40,1,1); mq[0].awvalid = 1;
+    driver_req[0].aw = address(1,40,1,1); driver_req[0].awvalid = 1;
     send_w(1);
     repeat (8) begin
       @(negedge clk);
       if (sq[1].awvalid || mp[0].awready) $fatal(1,"Next AW bypassed active transaction");
     end
-    mq[0].bready = 1;
+    driver_req[0].bready = 1;
     do @(posedge clk); while (!mp[0].bvalid);
-    @(negedge clk); mq[0].bready = 0;
+    @(negedge clk); driver_req[0].bready = 0;
     do @(posedge clk); while (!mp[0].awready);
-    @(negedge clk); mq[0].awvalid = 0;
-    mq[0].w = {2'd1,128'd0,16'd0,1'b1}; mq[0].wvalid = 1;
+    @(negedge clk); driver_req[0].awvalid = 0;
+    driver_req[0].w = {2'd1,128'd0,16'd0,1'b1}; driver_req[0].wvalid = 1;
     do @(posedge clk); while (!mp[0].wready);
-    @(negedge clk); mq[0].wvalid = 0; mq[0].bready = 1;
+    @(negedge clk); driver_req[0].wvalid = 0; driver_req[0].bready = 1;
     do @(posedge clk); while (!mp[0].bvalid);
-    @(negedge clk); mq[0].bready = 0;
+    @(negedge clk); driver_req[0].bready = 0;
     send_ar(1);
-    mq[0].ar = address(1,40,1,2); mq[0].arvalid = 1;
+    driver_req[0].ar = address(1,40,1,2); driver_req[0].arvalid = 1;
     repeat (8) begin
       @(negedge clk);
       if (sq[1].arvalid || mp[0].arready) $fatal(1,"Next AR bypassed active transaction");
     end
-    mq[0].rready = 1;
+    driver_req[0].rready = 1;
     do @(posedge clk); while (!mp[0].rvalid);
-    @(negedge clk); mq[0].rready = 0;
+    @(negedge clk); driver_req[0].rready = 0;
     do @(posedge clk); while (!mp[0].arready);
-    @(negedge clk); mq[0].arvalid = 0; mq[0].rready = 1;
+    @(negedge clk); driver_req[0].arvalid = 0; driver_req[0].rready = 1;
     do @(posedge clk); while (!mp[0].rvalid);
-    @(negedge clk); mq[0].rready = 0;
+    @(negedge clk); driver_req[0].rready = 0;
 
     // Concurrent reads/writes hit both slaves and compete for the same slots.
     stage="concurrent/random traffic";
@@ -385,18 +390,18 @@ module tb_axi_interconnect;
     stage="invalid address";
     for (int bad=0;bad<7;bad++) begin
       reset_fabric();
-      mq[0].aw = address(0,4,1,0);
+      driver_req[0].aw = address(0,4,1,0);
       case (bad)
-        0: mq[0].aw.addr = 32'h00020000;
-        1: mq[0].aw.addr = 32'h00000001;
-        2: mq[0].aw.size = 3'd3;
-        3: mq[0].aw.burst = 2'd0;
-        4: mq[0].aw.len = 4'd2;
-        5: begin mq[0].aw.addr = 32'h00000ff0; mq[0].aw.len = 1; end
-        6: begin mq[0].aw.addr = 32'h0000fff0; mq[0].aw.len = 1; end
+        0: driver_req[0].aw.addr = 32'h00020000;
+        1: driver_req[0].aw.addr = 32'h00000001;
+        2: driver_req[0].aw.size = 3'd3;
+        3: driver_req[0].aw.burst = 2'd0;
+        4: driver_req[0].aw.len = 4'd2;
+        5: begin driver_req[0].aw.addr = 32'h00000ff0; driver_req[0].aw.len = 1; end
+        6: begin driver_req[0].aw.addr = 32'h0000fff0; driver_req[0].aw.len = 1; end
       endcase
-      mq[1].ar = mq[0].aw;
-      mq[0].awvalid = 1; mq[1].arvalid = 1;
+      driver_req[1].ar = driver_req[0].aw;
+      driver_req[0].awvalid = 1; driver_req[1].arvalid = 1;
       repeat (12) begin
         @(negedge clk);
         if (mp[0].awready || mp[1].arready || sq[0].awvalid || sq[1].awvalid || sq[0].arvalid || sq[1].arvalid)
@@ -408,7 +413,7 @@ module tb_axi_interconnect;
     reset_fabric();
     force_aw_stall = 1;
     repeat (3) @(negedge clk);
-    mq[0].aw = address(0,4,1,0); mq[0].awvalid = 1;
+    driver_req[0].aw = address(0,4,1,0); driver_req[0].awvalid = 1;
     repeat (6) @(negedge clk);
     if (!sq[0].awvalid) $fatal(1,"Missing stalled offer");
     reset_fabric();
@@ -430,14 +435,14 @@ module tb_axi_interconnect;
     // Malformed traffic is intentionally isolated: check containment, then
     // reset instead of promising recovery from an endpoint contract violation.
     send_aw(1);
-    mq[0].w = {2'd1,128'd0,16'd0,1'b1}; mq[0].wvalid = 1;
+    driver_req[0].w = {2'd1,128'd0,16'd0,1'b1}; driver_req[0].wvalid = 1;
     repeat (5) begin
       @(negedge clk);
       if (mp[0].wready || sq[0].wvalid) $fatal(1,"Wrong WID escaped");
     end
     reset_fabric();
     send_aw(1);
-    mq[0].w = {2'd0,128'd0,16'd0,1'b0}; mq[0].wvalid = 1;
+    driver_req[0].w = {2'd0,128'd0,16'd0,1'b0}; driver_req[0].wvalid = 1;
     repeat (5) begin
       @(negedge clk);
       if (mp[0].wready || sq[0].wvalid) $fatal(1,"Wrong WLAST escaped");
