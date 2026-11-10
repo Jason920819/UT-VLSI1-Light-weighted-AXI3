@@ -25,6 +25,8 @@ module tb_axi_interconnect;
   int cycle;
   int seed;
   int unused_seed;
+  string stage;
+  string driver_stage [0:1];
   logic force_aw_stall, force_ar_stall;
   logic bad_bid, bad_rid, bad_rlast;
   int stall_aw, stall_w, stall_b, stall_ar, stall_r;
@@ -96,7 +98,15 @@ module tb_axi_interconnect;
   // Simultaneous AR/AW acceptance or an address while busy is an error.
   always @(posedge clk) begin
     cycle <= cycle+1;
-    if (cycle > 30000) $fatal(1,"Watchdog timeout");
+    if (cycle > 30000) begin
+      $display("TIMEOUT stage=%s driver0=%s driver1=%s",stage,driver_stage[0],driver_stage[1]);
+      $display("tracker=%p read phase=%p owned=%b owner=%b write phase=%p owned=%b owner=%b",
+        dut.u_tracker.state_q,dut.u_read.phase_q,dut.u_read.owned,dut.u_read.owner,
+        dut.u_write.phase_q,dut.u_write.owned,dut.u_write.owner);
+      for (int p=0;p<2;p++)
+        $display("port%0d mq=%h mp=%h sq=%h sp=%h",p,mq[p],mp[p],sq[p],sp[p]);
+      $fatal(1,"Watchdog timeout");
+    end
     for (int m=0;m<2;m++) begin
       if (!rst_n) active[m] = 0;
       else begin
@@ -184,6 +194,7 @@ module tb_axi_interconnect;
   task automatic write_tx(input int m,s,index,beats,id,early);
     logic [127:0] data;
     logic [15:0] mask;
+    driver_stage[m] = $sformatf("write m%0d s%0d index%0d: AW",m,s,index);
     @(negedge clk);
     mq[m].aw = address(s,index,beats,id);
     mq[m].awvalid = 1;
@@ -196,6 +207,7 @@ module tb_axi_interconnect;
     if (mp[m].wready) $fatal(1,"W accepted before registered AW");
     @(negedge clk);
     mq[m].awvalid = 0;
+    driver_stage[m] = "write: W";
     for (int beat=0;beat<beats;beat++) begin
       if (beat != 0 || early == 0) begin
         repeat ($urandom_range(0,4)) @(negedge clk);
@@ -216,6 +228,7 @@ module tb_axi_interconnect;
     end
     repeat (5) @(negedge clk);
     mq[m].bready = 1;
+    driver_stage[m] = "write: B";
     do @(posedge clk); while (!mp[m].bvalid);
     if (mp[m].b.id != 2'(id) || mp[m].b.resp != ((id & 1) != 0 ? RESP_SLVERR : RESP_OKAY))
       $fatal(1,"B ID/response mismatch");
@@ -224,12 +237,14 @@ module tb_axi_interconnect;
   endtask
 
   task automatic read_tx(input int m,s,index,beats,id);
+    driver_stage[m] = $sformatf("read m%0d s%0d index%0d: AR",m,s,index);
     @(negedge clk);
     mq[m].ar = address(s,index,beats,id);
     mq[m].arvalid = 1;
     do @(posedge clk); while (!mp[m].arready);
     @(negedge clk);
     mq[m].arvalid = 0;
+    driver_stage[m] = "read: R";
     for (int beat=0;beat<beats;beat++) begin
       repeat (5) @(negedge clk);
       mq[m].rready = 1;
@@ -262,6 +277,7 @@ module tb_axi_interconnect;
     bad_bid=0; bad_rid=0; bad_rlast=0;
     stall_aw=0; stall_w=0; stall_b=0; stall_ar=0; stall_r=0;
     mq[0]='0; mq[1]='0;
+    stage="AW-first"; driver_stage[0]="idle"; driver_stage[1]="idle";
     if ($value$plusargs("SEED=%d",seed)) begin end
     unused_seed = $urandom(seed);
     for (int s=0;s<2;s++) for (int a=0;a<4096;a++) begin
@@ -284,6 +300,7 @@ module tb_axi_interconnect;
     @(negedge clk); mq[0].rready = 0;
 
     // A reserved, stalled AR must survive a later AW from the same master.
+    stage="late AW";
     force_ar_stall = 1;
     repeat (3) @(negedge clk);
     mq[0].ar = address(0,16,1,1); mq[0].arvalid = 1;
@@ -308,6 +325,7 @@ module tb_axi_interconnect;
     @(negedge clk); mq[0].bready = 0;
 
     // A next address can remain VALID while the current transaction is busy.
+    stage="next address";
     // It must not reserve the other slave merely because allow is still high.
     send_aw(1);
     mq[0].aw = address(1,40,1,1); mq[0].awvalid = 1;
@@ -341,16 +359,19 @@ module tb_axi_interconnect;
     @(negedge clk); mq[0].rready = 0;
 
     // Concurrent reads/writes hit both slaves and compete for the same slots.
+    stage="concurrent/random traffic";
     fork write_tx(0,0,32,2,0,1); read_tx(1,0,600,2,0); join
     fork read_tx(0,1,32,2,2); read_tx(1,1,600,2,2); join
     fork traffic(0); traffic(1); join
     // Deterministically visit every master/slave/length/local-ID combination.
+    stage="matrix";
     for (int m=0;m<2;m++) for (int s=0;s<2;s++)
       for (int beats=1;beats<=2;beats++) for (int id=0;id<4;id++) begin
         write_tx(m,s,800+id*2,beats,id,id%2);
         read_tx(m,s,800+id*2,beats,id);
       end
     // Legal boundary cases: two beats at FE0 and one beat at FF0.
+    stage="boundary";
     write_tx(0,0,254,2,0,0); read_tx(0,0,254,2,0);
     write_tx(1,1,255,1,3,1); read_tx(1,1,255,1,3);
     repeat (3) @(negedge clk);
@@ -361,6 +382,7 @@ module tb_axi_interconnect;
     $display("STALL COVERAGE AW=%0d W=%0d B=%0d AR=%0d R=%0d",stall_aw,stall_w,stall_b,stall_ar,stall_r);
 
     // Every unsupported address case must stall without a downstream offer.
+    stage="invalid address";
     for (int bad=0;bad<7;bad++) begin
       reset_fabric();
       mq[0].aw = address(0,4,1,0);
@@ -382,6 +404,7 @@ module tb_axi_interconnect;
       end
     end
     // Reset must flush a reserved downstream offer while READY is low.
+    stage="reset and negative data";
     reset_fabric();
     force_aw_stall = 1;
     repeat (3) @(negedge clk);
