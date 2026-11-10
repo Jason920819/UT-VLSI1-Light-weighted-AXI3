@@ -1,6 +1,7 @@
 # Module Interface Specifications
 
-Status: baseline declarations, with Proposed policies in specifications.md.
+Status: implemented baseline ports, unchanged from main's declarations, with
+Proposed policies in specifications.md implemented as documented assumptions.
 
 ## Types and external signals
 
@@ -134,9 +135,10 @@ eligibility and eventual completion, contenders alternate at this slot; no cycle
 latency bound is promised for stalled endpoints. Tracker AW-first admission is
 a separate, unchanged policy.
 
-## Current stub behavior
+## Implemented behavior
 
-Every leaf output is tied to zero. Decoder/arbiter/tracker ports are declarations
-of future contracts only; the paths instantiate them but keep arbitration requests
-and releases zero. The top is wired to those inert paths. Compilation can check
-types and connectivity; no traffic test can pass until functionality is implemented.
+Decoder, arbiter, tracker and both paths implement the contracts above. The top
+combines functional outputs without changing its ports. Wrong WID/WLAST or
+response ID/RLAST is contained by stalling that phase; no synthetic completion
+or malformed-traffic recovery is promised. See read_write_design_and_integration.md
+for FSMs, cycle timing, wiring and compatibility with the open structure_rework PR.

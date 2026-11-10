@@ -1,5 +1,4 @@
-// Interface skeleton only: no transaction processing is implemented.
-// Constant outputs deliberately prevent handshakes; see docs/interfaces.md.
+// Functional restricted AXI3 fabric; see docs/read_write_design_and_integration.md.
 `default_nettype none
 module axi_interconnect_top (
   input  logic            clk,

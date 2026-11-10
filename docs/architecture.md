@@ -1,6 +1,7 @@
 # AXI3 Interconnect Architecture
 
-Status: structural wiring exists; every leaf remains an inert skeleton.
+Status: functional decoder, arbiter, tracker and read/write paths are implemented.
+Detailed operation and handoff: read_write_design_and_integration.md.
 
 ## Hierarchy and ownership
 
@@ -28,7 +29,8 @@ The package defines every exported field; see [interfaces](interfaces.md).
    appear before this reservation exists.
 3. The path qualifies its address using the decoder, legal burst checks and
    allow bit. For each slave it forms request[m] = address VALID && allow[m]
-   && legal && decode_select[m][slave].
+   && legal && decode_select[m][slave] && !master_owned[m]. The last term
+   prevents a pending next address from acquiring another slave while active.
 4. Each idle arbiter selects its preferred eligible master, otherwise the other,
    using its independent round-robin pointer (reset preference M0). Its one-hot grant,
    owner and owner_valid remain fixed through completion, even before address
@@ -66,16 +68,17 @@ The two masters can target different slaves in parallel. Different masters may
 use the read and write slots of one slave concurrently. A single master holds
 only one reservation total, so it never has overlapping read/write transactions.
 Admission and arbitration do not rely on response READY to produce VALID.
-All state uses one clock and synchronous active-low reset. Exact latency and
-timing closure remain implementation work. Round robin prevents repeated bypass
+All state uses one clock and synchronous active-low reset. Earliest no-stall
+latency is documented in the integration guide; timing closure requires course-tool signoff.
+Round robin prevents repeated bypass
 at a slot under continuous eligibility and eventual completion; endpoint stalls
 prevent an unconditional cycle bound. Data is 128 bits (16 bytes) per beat, with
 16-byte alignment, AxSIZE=100 and 16-bit WSTRB; address width remains 32 bits.
 
 ## Implementation boundary
 
-Decoder outputs, arbiter grants, tracker allows, path requests, READY, VALID and
-events are all constant zero in this revision. Top wiring and leaf instantiation
-are real, but no placeholder is a working decoder, arbiter, tracker or datapath.
-Implementation must replace those assignments and add state/assertions according
-to [specifications](specifications.md) and [verification plan](verification_plan.md).
+All fabric leaves are functional and preserve the baseline interface. The
+regression checks forwarding, ownership, admission, bursts, backpressure and reset.
+External endpoint adapters, reconciliation with PR #2 and physical signoff remain
+integration work. No locked/exclusive, CDC, burst splitting or DECERR responder
+is added. See [specifications](specifications.md) and [verification plan](verification_plan.md).

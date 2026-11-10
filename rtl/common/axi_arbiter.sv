@@ -1,5 +1,3 @@
-// Interface skeleton only: no transaction processing is implemented.
-// Constant outputs deliberately prevent handshakes; see docs/interfaces.md.
 `default_nettype none
 module axi_arbiter (
   input  logic       clk,
@@ -10,15 +8,27 @@ module axi_arbiter (
   output logic       owner_o,   // Meaningful only while owner_valid_o is high.
   output logic       owner_valid_o
 );
-  // TODO: implement transaction-level round robin with a next-owner bit.
-  // Reset next-owner to M0. Idle: choose the preferred eligible master,
-  // or the other master if preferred is absent. Keep the pointer when idle.
-  // Retain grant/owner through stalls and the whole transaction.
-  // On a valid release, set next-owner to the opposite of the served owner.
-  // Never rotate on address/W beats; no completion-edge regrant.
-  // Each slave/direction instance maintains an independent pointer.
-  assign grant_o = '0;
-  assign owner_o = '0;
-  assign owner_valid_o = 1'b0;
+  logic owner_q, valid_q, next_q;
+  // The registered grant cannot change when a new contender arrives.
+  assign owner_o = owner_q;
+  assign owner_valid_o = rst_n && valid_q;
+  assign grant_o = owner_valid_o ? (2'b01 << owner_q) : 2'b00;
+  always_ff @(posedge clk) begin
+    if (!rst_n) begin
+      owner_q <= 1'b0;
+      valid_q <= 1'b0;
+      next_q <= 1'b0;
+    end else if (valid_q) begin
+      // Rotate only after the final response, never on an address or data beat.
+      if (release_i) begin
+        valid_q <= 1'b0;
+        next_q <= ~owner_q;
+      end
+    end else if (|request_i) begin
+      owner_q <= request_i[next_q] ? next_q : ~next_q;
+      valid_q <= 1'b1;
+    end
+  end
+
 endmodule
 `default_nettype wire

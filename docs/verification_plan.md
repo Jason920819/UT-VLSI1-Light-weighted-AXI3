@@ -1,20 +1,27 @@
 # Verification Plan
 
-## Checks applicable to this skeleton
+## Current automated checks
+
+Run `python3 scripts/run_regression.py` for fatal-warning RTL lint, assertion-enabled
+builds, directed control tests and five seeded end-to-end simulations. See
+[validation results](validation_results.md) for the actual run and limits, and
+[integration guide](read_write_design_and_integration.md) for test details.
+The table below remains the broader signoff plan; it is not a claim of exhaustive
+functional/code coverage or course-tool signoff.
 
 Run `python scripts/check_syntax.py` from the repository root with pyslang 12.1.0.
 The checker parses all files in rtl/files.f, elaborates axi_interconnect_top,
 rejects semantic errors, checks module instance counts and record widths, and
 scans tracked SV/Markdown/Python/file-list text for CJK characters. The scanner
 is a language guard, not a complete natural-language detector. No functional
-behavior is asserted by a successful parse. Unused input/internal signals in
-inert stubs are expected; no broad warning suppression is added to RTL.
+behavior is asserted by a successful parse. Unused bundled channel fields and
+package constants are expected; no broad warning suppression is added to RTL.
 
 Optional independent lint: `verilator --lint-only -Wno-fatal --top-module
 axi_interconnect_top -f rtl/files.f`. Record the actual tools run; do not claim
 Verilator, simulation, synthesis or protocol tests passed without running them.
 
-## Functional tests required after implementation
+## Functional signoff checklist
 
 | Area | Stimulus | Required observation |
 | --- | --- | --- |
@@ -70,7 +77,7 @@ eventual endpoint progress and continuous eligibility for local round-robin fair
 Use bounded timeouts only with explicit endpoint delay and arbitration bounds.
 Do not treat an unstated service latency as a verified guarantee.
 
-## Recorded skeleton validation
+## Historical skeleton validation
 
 On 2026-11-01, pyslang 12.1.0 parsed and semantically elaborated all seven SV
 files for the 128-bit/round-robin skeleton with zero diagnostics. The top and
@@ -82,7 +89,9 @@ the inert skeleton milestone only.
 
 ## Exit criteria
 
-Functional baseline completion requires all supported directed/random tests, all
-assertions, coverage review, zero scoreboard errors, and no lost/duplicated/misrouted
-traffic. Syntax/elaboration alone meets only the skeleton milestone. Physical design
-results follow working RTL and appropriate synthesis checks.
+The current regression passes its supported directed/random tests and assertions,
+with zero scoreboard errors and balanced transaction accounting. Formal proof,
+quantitative code coverage, exhaustive malformed-source testing, every reset
+interleaving and all single-lane strobe patterns remain signoff extensions.
+Syntax/elaboration alone is insufficient. Physical design results require
+appropriate synthesis, timing and implementation checks.

@@ -1,6 +1,7 @@
 # AXI3 Restricted-Subset Specifications
 
-Status: reviewable interface baseline; implementation is pending.
+Status: functional RTL implements this baseline; Proposed policies remain assumptions
+for team review. See read_write_design_and_integration.md and validation_results.md.
 
 ## Scope and authority
 

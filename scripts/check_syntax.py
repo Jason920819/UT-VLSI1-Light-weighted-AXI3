@@ -1,4 +1,4 @@
-"""Static checks for the interface skeleton; not functional verification."""
+"""Static interface checks; run run_regression.py for functional verification."""
 
 from collections import Counter
 from pathlib import Path
@@ -74,7 +74,7 @@ def main():
     print(f'PASS: pyslang {pyslang.__version__}; {len(sources)} SV files; '
           f'{len(diagnostics)} diagnostics; 1 top and 11 descendant instances; '
           'record widths and CJK scan checked.')
-    print('No functional simulation, independent lint or synthesis was performed.')
+    print('This command checks syntax only; run scripts/run_regression.py for simulation.')
 
 
 if __name__ == '__main__':
