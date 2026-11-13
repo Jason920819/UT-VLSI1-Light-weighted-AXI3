@@ -1,0 +1,48 @@
+{
+  "version": "baseline-v1.0.0",
+  "immutable_tag": "baseline-v1.0.0",
+  "delivery_branch": "baseline/axi3-v1",
+  "date": "2026-11-13",
+  "starting_commit": "26f9ca432ba783d120f108c409ed477c30ba5e38",
+  "classification": "Conservative functional baseline; no architectural performance optimization",
+  "public_top": "axi_interconnect_if_top",
+  "synthesis_top": "axi_interconnect_top",
+  "file_list": "rtl/files.f",
+  "configuration": {
+    "masters": 2,
+    "slaves": 2,
+    "address_bits": 32,
+    "data_bits": 128,
+    "master_id_bits": 2,
+    "slave_id_bits": 3,
+    "successful_burst_beats": [
+      1,
+      2
+    ],
+    "max_total_outstanding_per_master": 1,
+    "slave_slots": "one read and one write per slave",
+    "buffer_entries": 1,
+    "simultaneous_pop_refill": false,
+    "read_write_admission": "round robin",
+    "errors": "unmapped DECERR; mapped unsupported SLVERR; complete AxLEN+1 beats"
+  },
+  "rtl_sha256": {
+    "rtl/common/axi3_pkg.sv": "04ddd73cdd344bddc413a39efec3538b7a4c043e41bd737cdb2071f1c06e3af1",
+    "rtl/common/axi3_if.sv": "9b77615164d89415f2de9f54cac6f85df3d42d16157facb27176e60048c19ee0",
+    "rtl/common/axi_addr_decoder.sv": "ef9439319b3deb561494290bda67c0ec6bc8ff896d44b1bf244c007a716f8d45",
+    "rtl/common/axi_arbiter.sv": "a14897e2f10169366c3693c6ec8dd7e87106dc4533e95bf85f8a499c36bdbfbd",
+    "rtl/common/axi_master_tracker.sv": "677aae5c0b75b3a12cc86912f340c00db6e3c66ed8ae89086be1e3c476c6529f",
+    "rtl/read/axi_read_path.sv": "fddf4063ea8914e3c75352e48edc36f3a71dde999c88e505752eedcadc1fadb0",
+    "rtl/write/axi_write_path.sv": "b01eea1493808d7cd3f65b5a4d598d5d268aa83c39dda4a89bb865def333e837",
+    "rtl/axi_interconnect_top.sv": "3488246db12ee9aba3ec62e8f4a9a5f38590396c7b148ed4392eb60c4da06fba",
+    "rtl/axi_interconnect_if_top.sv": "e73dabeaceffc27c35bde9f99c672b5e4b1f9a10dc7621cdca755dd26a1b3a83",
+    "rtl/files.f": "0a9e2a8543641ac1b853f2f184fbc8ca73c511024db1d96282fbfea25c75dc81"
+  },
+  "records": [
+    "benchmark.json",
+    "synthesis.json",
+    "test_summary.json"
+  ],
+  "preservation": "Resolve the immutable annotated tag for the exact final commit; never move the tag",
+  "ppa": "Not measured in a technology library; null fields are intentional, not estimated values"
+}

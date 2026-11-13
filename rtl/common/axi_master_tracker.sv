@@ -15,6 +15,7 @@ module axi_master_tracker (
   typedef enum logic [2:0] {IDLE, WRITE_RESERVED, WRITE_ACTIVE,
                             READ_RESERVED, READ_ACTIVE} state_t;
   state_t state_q [0:1];
+  logic [1:0] prefer_read_q;
   for (genvar m=0; m<2; m++) begin : g_master
     // A reservation is taken before the path can offer a downstream VALID.
     assign aw_allow_o[m] = rst_n && ((state_q[m] == WRITE_RESERVED) ||
@@ -23,17 +24,29 @@ module axi_master_tracker (
                                                (state_q[m] == READ_ACTIVE));
     assign busy_o[m] = rst_n && (state_q[m] != IDLE);
     always_ff @(posedge clk) begin
-      if (!rst_n) state_q[m] <= IDLE;
+      if (!rst_n) begin
+        state_q[m] <= IDLE;
+        prefer_read_q[m] <= 1'b0;
+      end
       else case (state_q[m])
         IDLE: begin
-          // AW wins a simultaneous request; a later AW cannot cancel a read.
-          if (aw_request_i[m]) state_q[m] <= WRITE_RESERVED;
+          // Only an idle tie uses this preference. A later opposite request
+          // cannot cancel a reservation or change a stalled address offer.
+          if (aw_request_i[m] && ar_request_i[m])
+            state_q[m] <= prefer_read_q[m] ? READ_RESERVED : WRITE_RESERVED;
+          else if (aw_request_i[m]) state_q[m] <= WRITE_RESERVED;
           else if (ar_request_i[m]) state_q[m] <= READ_RESERVED;
         end
         WRITE_RESERVED: if (aw_accept_i[m]) state_q[m] <= WRITE_ACTIVE;
-        WRITE_ACTIVE: if (write_done_i[m]) state_q[m] <= IDLE;
+        WRITE_ACTIVE: if (write_done_i[m]) begin
+          state_q[m] <= IDLE;
+          prefer_read_q[m] <= 1'b1;
+        end
         READ_RESERVED: if (ar_accept_i[m]) state_q[m] <= READ_ACTIVE;
-        READ_ACTIVE: if (read_done_i[m]) state_q[m] <= IDLE;
+        READ_ACTIVE: if (read_done_i[m]) begin
+          state_q[m] <= IDLE;
+          prefer_read_q[m] <= 1'b0;
+        end
         default: state_q[m] <= IDLE;
       endcase
     end

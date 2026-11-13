@@ -11,106 +11,141 @@ module axi_write_path (
   output logic [1:0]           write_done_o
 );
   import axi3_pkg::*;
+  // Separate address, W and B registers preserve channel independence. Each
+  // master can own only one write transaction, enforced by has_q and tracker.
+  m_a_t address_q [0:1];
+  m_w_t w_q [0:1];
+  m_b_t b_q [0:1];
+  logic [1:0] has_q, wfull_q, wbad_q, bfull_q, bbad_q, legal, data_enabled;
+  logic [4:0] input_left_q [0:1];
   logic [1:0] select [0:1];
-  logic [1:0] hit, legal;
   logic [1:0] request [0:1];
   logic [1:0] release_slot, owner, owned;
-  logic [1:0] master_owned;
-  logic [1:0] grant [0:1];
-  // Each slave has its own phase, saved ID and remaining-beat counter.
-  typedef enum logic [1:0] {ADDRESS, DATA, RESPONSE} phase_t;
+  typedef enum logic [1:0] {ADDRESS, DATA, RESPONSE, DRAIN} phase_t;
   phase_t phase_q [0:1];
-  logic [MASTER_ID_WIDTH-1:0] id_q [0:1];
-  logic [1:0] remaining_q [0:1];
+  logic [4:0] remaining_q [0:1];
 
   for (genvar m=0; m<2; m++) begin : g_decode
-    // Allow stays high while active. Block a pending next AW from acquiring
-    // the other slave before this master's current slot has been released.
-    assign master_owned[m] = (owned[0] && (owner[0] == 1'(m))) ||
-                             (owned[1] && (owner[1] == 1'(m)));
-    axi_addr_decoder u_decoder (.addr_i(m_req_i[m].aw.addr),
-      .select_o(select[m]), .hit_o(hit[m]));
-    // With aligned 16-byte beats, only a two-beat start at 0xFF0 crosses 4 KiB.
-    // The 64 KiB windows are page aligned, so this also prevents window crossing.
-    assign legal[m] = hit[m] && (m_req_i[m].aw.len <= 4'd1) &&
-      (m_req_i[m].aw.size == SIZE_FULL) &&
-      (m_req_i[m].aw.burst == BURST_INCR) &&
-      (m_req_i[m].aw.addr[3:0] == 4'b0) &&
-      !((m_req_i[m].aw.len == 4'd1) &&
-        (m_req_i[m].aw.addr[11:0] == 12'hff0));
+    axi_addr_decoder u_decoder (.addr_i(address_q[m].addr),
+      .select_o(select[m]), .hit_o());
+    assign legal[m] = address_supported(address_q[m]);
   end
   for (genvar s=0; s<2; s++) begin : g_slave
     for (genvar m=0; m<2; m++) begin : g_request
-      assign request[s][m] = rst_n && aw_allow_i[m] && !master_owned[m] &&
-        m_req_i[m].awvalid && legal[m] && select[m][s];
+      assign request[s][m] = has_q[m] && legal[m] && select[m][s];
     end
     axi_arbiter u_arbiter (.clk(clk), .rst_n(rst_n),
       .request_i(request[s]), .release_i(release_slot[s]),
-      .grant_o(grant[s]), .owner_o(owner[s]), .owner_valid_o(owned[s]));
-    always_ff @(posedge clk) begin
-      if (!rst_n) begin
-        phase_q[s] <= ADDRESS;
-        id_q[s] <= '0;
-        remaining_q[s] <= '0;
-      end else if (owned[s]) begin
-        case (phase_q[s])
+      .grant_o(), .owner_o(owner[s]), .owner_valid_o(owned[s]));
+  end
+
+  always_comb begin
+    // Legal W traffic waits for the downstream AW handshake. Rejected AW
+    // traffic instead drains into the internal error responder.
+    for (int m=0; m<2; m++) data_enabled[m] = has_q[m] && !legal[m];
+    for (int s=0; s<2; s++)
+      if (owned[s] && (phase_q[s] == DATA)) data_enabled[owner[s]] = 1'b1;
+    for (int m=0; m<2; m++) begin
+      m_rsp_o[m] = '0;
+      m_rsp_o[m].awready = rst_n && aw_allow_i[m] && !has_q[m];
+      m_rsp_o[m].wready = rst_n && data_enabled[m] && !wfull_q[m] && (input_left_q[m] != 0);
+      m_rsp_o[m].b = rst_n ? b_q[m] : m_b_t'('0);
+      m_rsp_o[m].bvalid = rst_n && bfull_q[m] && !bbad_q[m];
+      aw_accept_o[m] = m_req_i[m].awvalid && m_rsp_o[m].awready;
+      write_done_o[m] = m_rsp_o[m].bvalid && m_req_i[m].bready;
+    end
+    release_slot = '0;
+    for (int s=0; s<2; s++) begin
+      s_req_o[s] = '0;
+      if (rst_n && owned[s]) begin
+        if (phase_q[s] == ADDRESS) begin
+          s_req_o[s].aw = {owner[s],address_q[owner[s]]};
+          s_req_o[s].awvalid = has_q[owner[s]];
+        end
+        if (phase_q[s] == DATA) begin
+          s_req_o[s].w = {owner[s],w_q[owner[s]]};
+          s_req_o[s].wvalid = wfull_q[owner[s]] && !wbad_q[owner[s]];
+        end
+        s_req_o[s].bready = (phase_q[s] == RESPONSE) && !bfull_q[owner[s]];
+        release_slot[s] = (phase_q[s] == DRAIN) && write_done_o[owner[s]];
+      end
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    if (!rst_n) begin
+      has_q <= '0; wfull_q <= '0; wbad_q <= '0; bfull_q <= '0; bbad_q <= '0;
+      for (int m=0; m<2; m++) begin
+        address_q[m] <= '0; w_q[m] <= '0; b_q[m] <= '0; input_left_q[m] <= '0;
+      end
+      for (int s=0; s<2; s++) begin
+        phase_q[s] <= ADDRESS; remaining_q[s] <= '0;
+      end
+    end else begin
+      for (int m=0; m<2; m++) begin
+        if (aw_accept_o[m]) begin
+          address_q[m] <= m_req_i[m].aw;
+          has_q[m] <= 1'b1;
+          input_left_q[m] <= {1'b0,m_req_i[m].aw.len} + 5'd1;
+        end
+        if (m_req_i[m].wvalid && m_rsp_o[m].wready) begin
+          w_q[m] <= m_req_i[m].w;
+          wfull_q[m] <= 1'b1;
+          wbad_q[m] <= (m_req_i[m].w.id != address_q[m].id) ||
+                       (m_req_i[m].w.last != (input_left_q[m] == 5'd1));
+          input_left_q[m] <= input_left_q[m] - 5'd1;
+`ifndef SYNTHESIS
+          assert (m_req_i[m].w.id == address_q[m].id)
+            else $error("AXI_PROTOCOL_WID: WID must match the accepted AWID");
+          assert (m_req_i[m].w.last == (input_left_q[m] == 5'd1))
+            else $error("AXI_PROTOCOL_WLAST: WLAST must match AWLEN");
+`endif
+        end
+        if (write_done_o[m]) begin
+          has_q[m] <= 1'b0;
+          bfull_q[m] <= 1'b0;
+        end
+        // A rejected AW must consume every declared W beat before returning
+        // B. It never writes to a real slave, including for a 16-beat request.
+        if (has_q[m] && !legal[m] && wfull_q[m] && !wbad_q[m]) begin
+          wfull_q[m] <= 1'b0;
+          if (w_q[m].last) begin
+            b_q[m] <= {address_q[m].id,address_error(address_q[m])};
+            bfull_q[m] <= 1'b1;
+            bbad_q[m] <= 1'b0;
+          end
+        end
+      end
+      for (int s=0; s<2; s++) begin
+        if (owned[s]) case (phase_q[s])
           ADDRESS: if (s_req_o[s].awvalid && s_rsp_i[s].awready) begin
-            // Address acceptance is simultaneous at both boundaries; no queue.
-            id_q[s] <= m_req_i[owner[s]].aw.id;
-            remaining_q[s] <= {1'b0, m_req_i[owner[s]].aw.len[0]} + 2'd1;
+            remaining_q[s] <= {1'b0,address_q[owner[s]].len} + 5'd1;
             phase_q[s] <= DATA;
           end
           DATA: if (s_req_o[s].wvalid && s_rsp_i[s].wready) begin
-            remaining_q[s] <= remaining_q[s] - 2'd1;
-            if (remaining_q[s] == 2'd1) phase_q[s] <= RESPONSE;
+            wfull_q[owner[s]] <= 1'b0;
+            remaining_q[s] <= remaining_q[s] - 5'd1;
+            if (remaining_q[s] == 5'd1) phase_q[s] <= RESPONSE;
           end
-          RESPONSE: if (release_slot[s]) phase_q[s] <= ADDRESS;
+          RESPONSE: if (s_rsp_i[s].bvalid && s_req_o[s].bready) begin
+            b_q[owner[s]] <= {s_rsp_i[s].b.id[MASTER_ID_WIDTH-1:0],s_rsp_i[s].b.resp};
+            bfull_q[owner[s]] <= 1'b1;
+            bbad_q[owner[s]] <= (s_rsp_i[s].b.id != {owner[s],address_q[owner[s]].id}) ||
+                              (s_rsp_i[s].b.resp == 2'b01);
+`ifndef SYNTHESIS
+            assert (s_rsp_i[s].b.id == {owner[s],address_q[owner[s]].id})
+              else $error("AXI_PROTOCOL_BID: slave returned the wrong transaction ID");
+            assert (s_rsp_i[s].b.resp != 2'b01)
+              else $error("AXI_PROTOCOL_BRESP: exclusive responses are outside baseline scope");
+`endif
+            phase_q[s] <= DRAIN;
+          end
+          // Releasing at the slave B handshake would allow premature reuse.
+          DRAIN: if (release_slot[s]) phase_q[s] <= ADDRESS;
           default: phase_q[s] <= ADDRESS;
         endcase
       end
     end
   end
-
-  always_comb begin
-    // Set every unowned channel to zero so the top can combine paths safely.
-    for (int m=0; m<2; m++) m_rsp_o[m] = '0;
-    for (int s=0; s<2; s++) s_req_o[s] = '0;
-    aw_accept_o = '0;
-    write_done_o = '0;
-    release_slot = '0;
-    for (int s=0; s<2; s++) begin
-      if (rst_n && owned[s]) begin
-        if (phase_q[s] == ADDRESS) begin
-          // The source must hold its address until READY. Ownership and allow
-          // remain sticky, so a READY stall cannot retract or change this offer.
-          s_req_o[s].aw = {owner[s], m_req_i[owner[s]].aw};
-          s_req_o[s].awvalid = m_req_i[owner[s]].awvalid;
-          m_rsp_o[owner[s]].awready = s_rsp_i[s].awready;
-          aw_accept_o[owner[s]] = s_req_o[s].awvalid && s_rsp_i[s].awready;
-        end
-        if (phase_q[s] == DATA) begin
-          // W may arrive before AW; keep WREADY low until AW was accepted.
-          // Wrong WID or WLAST stalls the offending beat (legal-input baseline).
-          s_req_o[s].w = {owner[s], m_req_i[owner[s]].w};
-          s_req_o[s].wvalid = m_req_i[owner[s]].wvalid &&
-            (m_req_i[owner[s]].w.id == id_q[s]) &&
-            (m_req_i[owner[s]].w.last == (remaining_q[s] == 2'd1));
-          m_rsp_o[owner[s]].wready = s_rsp_i[s].wready &&
-            (m_req_i[owner[s]].w.id == id_q[s]) &&
-            (m_req_i[owner[s]].w.last == (remaining_q[s] == 2'd1));
-        end
-        if ((phase_q[s] == RESPONSE) &&
-            (s_rsp_i[s].b.id == {owner[s], id_q[s]})) begin
-          // Route by the saved owner, not by a possibly incorrect slave ID.
-          m_rsp_o[owner[s]].b = {s_rsp_i[s].b.id[MASTER_ID_WIDTH-1:0], s_rsp_i[s].b.resp};
-          m_rsp_o[owner[s]].bvalid = s_rsp_i[s].bvalid;
-          s_req_o[s].bready = m_req_i[owner[s]].bready;
-          release_slot[s] = s_rsp_i[s].bvalid && s_req_o[s].bready;
-          write_done_o[owner[s]] = release_slot[s];
-        end
-      end
-    end
-  end
-
 endmodule
 `default_nettype wire

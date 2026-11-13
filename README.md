@@ -1,46 +1,61 @@
-# UT-VLSI1-Light-weighted-AXI3
+# Lightweight AXI3 Interconnect - Baseline v1
 
-Course final project: a lightweight 2-master / 2-slave AXI3 restricted-subset interconnect.
+Functional, deliberately conservative 2-master x 2-slave AXI3 **restricted subset**.
+The frozen reference is the annotated tag `baseline-v1.0.0`; develop optimizations
+on separate branches. A baseline is a correct reference implementation, not a
+claim that synthesis tools must disable their normal logic optimizations.
 
-**Current status: functional baseline read/write RTL with self-checking regression.**
-Decoding, retained-owner round robin, shared admission tracking and all five
-channel paths are implemented. Verilator lint, compilation and assertion-enabled
-simulation pass. Course-tool synthesis, timing and physical signoff remain open.
+The fabric provides 32-bit addresses, 128-bit data, 1/2-beat INCR bursts,
+16-bit byte strobes, local/extended IDs of 2/3 bits, one total transaction per
+master, independent read/write slave slots, two levels of round-robin scheduling,
+registered channel storage, and complete error responses for rejected requests.
+It contains no CPU, DMA or memory macro; those are external endpoints.
 
-The baseline uses 32-bit addresses and 128-bit data, AW/W/B/AR/R, AXI3 WID and 4-bit AxLEN,
-1/2-beat INCR bursts, backpressure and one outstanding transaction total per master.
-Round-robin arbitration is confirmed. Each beat carries 16 bytes with a 16-bit
-WSTRB; full-width transfers use AxSIZE=100 and 16-byte-aligned addresses.
-Additional engineering choices are explicitly marked **Proposed** for team review.
-The existing docs are the project specification source; there is no separate proposal.
+## Start here
 
-## Reading order
+- [Chinese delivery report](docs/baseline_v1_report_zh-TW.md): what was built,
+  how the system operates, validation, remaining work and future improvements.
+- [English design and integration guide](docs/read_write_design_and_integration.md).
+- [Frozen specifications](docs/specifications.md) and [interfaces](docs/interfaces.md).
+- [Architecture decision](docs/decisions/0001-baseline-v1.md).
+- [Validation record](docs/validation_results.md).
+- [Comparison and preservation procedure](docs/baseline_comparison.md).
+- [Recorded machine-readable reference](results/baseline_v1/).
 
-1. [Specifications](docs/specifications.md): supported traffic and pending choices.
-2. [Architecture](docs/architecture.md): ownership and transaction lifecycle.
-3. [Interfaces](docs/interfaces.md): ports, channel fields and control signals.
-4. [Task distribution](docs/task_distribution.md): proposed module ownership.
-5. [Verification plan](docs/verification_plan.md): current checks and future tests.
-6. [Read/write integration guide](docs/read_write_design_and_integration.md):
-   cycle examples, FSMs, wiring tables, assumptions and PR #2 compatibility.
-7. [Validation results](docs/validation_results.md): actual tools and test outcomes.
-
-## RTL and checks
-
-Compile from the repository root in the order listed in `rtl/files.f`. The package
-must precede every module. Ports use packed channel records in unpacked arrays
-indexed `[0:1]`. Simulation-only master/slave models are in `tb/`.
+## Reproduce
 
 ```sh
-# Requires Verilator 5.x, GNU make and a C++20 compiler on PATH.
-python3 scripts/run_regression.py
-# Optional independent static interface check:
-python3 -m pip install pyslang==12.1.0
+# Python 3.9+, Verilator 5.x, GNU make and a suitable C++ compiler.
 python3 scripts/check_syntax.py
+python3 scripts/run_regression.py
+# Optional local generic synthesis: Yosys with the slang frontend.
+python3 scripts/run_synthesis.py
+python3 scripts/compare_results.py
 ```
 
-The regression performs fatal-warning RTL lint, builds two testbenches and runs
-directed control tests plus five end-to-end seeds. Failures return a nonzero exit
-status. Logs/builds stay in ignored `build/`; GitHub Actions uses the same runner.
-The optional syntax checker also verifies hierarchy, record widths and English-only
-source/doc text. See the integration guide for assumptions and unsupported traffic.
+`VERILATOR` and `YOSYS` may select portable tool executables. Set their tool
+environments as required by the distribution. Builds and logs stay in `build/`.
+GitHub Actions runs lint, controls, interface-isolation checks, five seeded
+scoreboard tests, seven expected-failure protocol checks and deterministic
+benchmarks, and uploads the logs. Generic synthesis is a separate local check.
+
+The public integration top is `axi_interconnect_if_top` with `axi3_if` modports.
+The equivalent `axi_interconnect_top` uses packed records in ascending unpacked
+arrays `[0:1]` and is the synthesis/comparison top. Compile `rtl/files.f` in order.
+Both forms are tested in lockstep. Instantiate master-side interfaces with
+2-bit IDs and slave-side interfaces with 3-bit IDs.
+
+This baseline chooses the streaming core derived from PR #3 and a thin interface
+wrapper. It does not adopt PR #2's 4/5-bit IDs, 16-beat endpoint buffering or
+alternative top. Do not merge those architectures without an explicit porting
+change. The new baseline PR supersedes the earlier implementation proposals.
+
+## Limits
+
+No multi-outstanding, write interleaving, locked/exclusive accesses, narrow or
+unaligned successful transfers, CDC, burst splitting, speculative bypass or
+same-cycle queue refill. Rejected addresses finish with DECERR or SLVERR;
+malformed endpoint ID/LAST traffic triggers simulation assertions and requires
+coordinated reset in hardware. This is not a full AXI3 compliance claim.
+Technology-mapped area, achieved Fmax, power, VCS and physical signoff remain
+course-environment work. A 10 ns simulation clock is not a timing result.

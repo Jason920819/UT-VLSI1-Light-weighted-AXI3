@@ -1,73 +1,78 @@
-# Functional Baseline Validation Results
+# Baseline v1 Validation Record
 
-Validation date: 2026-11-09 (America/Chicago).
+Date: 2026-11-13 (America/Chicago). Reference: immutable tag baseline-v1.0.0.
+Raw reproducible summaries: results/baseline_v1/; full local logs: ignored build/.
 
-## Environment and command
+## Actual tools and checks
 
-Windows x64, Python 3.12.14, portable OSS CAD Suite 2026-11-09,
-Verilator 5.055 devel revision `v5.054-161-g0872abe09`, GNU make and
-w64devkit GCC 16.2.0. The tool distributions are outside the repository.
+- Windows x64, Python 3.12.14, OSS CAD Suite 2026-11-09, w64devkit GCC 16.2.0.
+- Verilator 5.055 devel rev v5.054-161-g0872abe09 (mod).
+- Yosys 0.70+360 (git sha1 5e740962d, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1) with slang frontend for generic synthesis.
+- Strict core and correctly instantiated interface-wrapper lint: PASS.
+- Control tests, wrapper lockstep, registered isolation and five seeded scoreboards: PASS.
+- Seven separate expected-failure protocol assertion checks: PASS.
+- Generic synthesis/check, no latch cells, zero combinational SCCs: PASS.
+- Flattened netlist boundary traversal: all 766 output bits have no combinational
+  dependency on external data inputs; rst_n is the only allowed primary dependency.
 
-Command from repository root: `python scripts/run_regression.py`.
-On this Windows machine, `VERILATOR=verilator_bin.exe`, `VERILATOR_ROOT` points
-to the suite's share/verilator folder, and the suite/compiler bin directories
-are on PATH. The runner records full output in ignored `build/*.log`.
+## Seeded transaction accounting
 
-## Results
+| Seed | Total cycles including reset/negative phases | Regular accepted addresses | Accepted addresses after completed error/concurrency tests |
+| --- | --- | --- | --- |
+| 1 | 6719 | 414 | 605 |
+| 7 | 6695 | 414 | 605 |
+| 42 | 6683 | 414 | 605 |
+| 2026 | 6781 | 414 | 605 |
+| 920819 | 6742 | 414 | 605 |
 
-| Check | Result |
-| --- | --- |
-| RTL-only lint, -Wall with fatal warnings | PASS |
-| Width/latch/multiple-driver/combinational-loop warnings | None reported |
-| Control testbench build and assertion-enabled simulation | PASS |
-| End-to-end testbench build and assertion-enabled simulation | PASS |
-| Seeds 1, 7, 42, 2026, 920819 | All PASS |
-| Balanced legal-traffic count per seed | 360 addresses = 179 writes + 181 reads |
-| Master/slave/length/local-ID matrix | All 2 x 2 x 2 x 4 combinations explicitly driven for read and write |
-| Channel backpressure | Nonzero stall observations on AW/W/B/AR/R in every seed |
-| Invalid address tests | Seven classes, both read/write, correctly stalled |
-| Invalid WID/WLAST/BID/RID/RLAST | Contained without misrouting, followed by coordinated reset |
-| Pending next AW/AR during active B/R | No second slot or premature address handshake |
-| Reset | Reserved AW, partial W, stalled B, intermediate/final R and clean subsequent transfer PASS |
+Each regular phase balances 414 = 206 writes + 208 reads. The error/concurrency
+phase balances 605 = 302 writes + 303 reads, including 51 rejected requests and
+140 additional normal transactions. Reset-abort traffic later in each test is
+intentionally excluded from those balanced snapshots. The final clean write/read
+proves recovery after coordinated reset, not automatic malformed-traffic recovery.
 
-Legal-traffic totals are measured before negative/reset-abort tests. Those tests
-deliberately abandon some transactions and do not contribute to the balanced
-completion assertion. One final write/read pair proves progress after reset.
+The regular tests include the full master/slave/length/ID matrix, every single-
+byte strobe plus five mask patterns, all five channel stall observations, stable
+payload assertions, concurrent traffic, pending-next-address capacity and six
+alternating read/write ties. Error tests verify exact beats/IDs/LAST and no real-
+slave offers for the rejected master's request, even during other-master traffic.
 
-| Seed | Total cycles | AW stalls | W stalls | B stalls | AR stalls | R stalls |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | 3485 | 76 | 187 | 888 | 75 | 1020 |
-| 7 | 3447 | 58 | 188 | 888 | 57 | 972 |
-| 42 | 3466 | 61 | 190 | 888 | 76 | 978 |
-| 2026 | 3458 | 47 | 204 | 888 | 79 | 970 |
-| 920819 | 3460 | 58 | 217 | 888 | 80 | 934 |
+## Fixed benchmark measurements
 
-Stall counts are observed VALID-and-not-READY cycles before the negative tests,
-not percentages of formal coverage. Random sequences and exact counts can vary
-with simulator versions. The deterministic matrix and required checks still run.
+| Scenario | Transactions | Elapsed cycles | Mean read latency (cycles) | Mean write latency (cycles) | Aggregate bytes/cycle |
+| --- | --- | --- | --- | --- | --- |
+| single_master_1beat | 32 | 272 | 5.00 | 6.00 | 1.882 |
+| single_master_2beat | 32 | 336 | 7.00 | 8.00 | 3.048 |
+| parallel_slaves_2beat | 64 | 336 | 7.00 | 8.00 | 6.095 |
+| contended_slave_2beat | 64 | 344 | 7.00 | 8.25 | 5.953 |
 
-## Warnings and limits
+Latency is upstream address acceptance to upstream final response. Elapsed
+scenario cycles also include identical driver submission/turnaround. Throughput
+counts both write and read bytes. No deliberate endpoint stalls or source gaps
+are added, and benchmark slaves can supply consecutive R beats. These are four
+specific workloads, not general peak-throughput or achieved-clock guarantees.
 
-The same full regression also passes on GitHub Actions Ubuntu 24.04 with its
-distribution Verilator 5.020. See the
-[successful Linux run](https://github.com/Jason920819/UT-VLSI1-Light-weighted-AXI3/actions/runs/42747106457).
-Initial Linux runs exposed an older-simulator testbench issue: task updates to an
-unpacked request array did not propagate to the DUT input. The testbench now
-drives a packed stimulus vector through explicit unpacked-array assignments,
-preserving the public RTL ports. Timeout diagnostics show stage, driver and
-fabric state for future failures. The runner supplies both the test's SEED label
-and Verilator's runtime seed option, because older versions ignore `$urandom`'s
-seed argument. Exact random counts above describe the recorded Windows run.
+## Generic synthesis
 
-The runner waives unused package constants, bundled channel fields and empty
-optional connections. Testbench builds additionally waive mixed timescales and
-blocking assignments in procedural scoreboards. RTL warnings otherwise remain
-fatal. On this portable Windows toolchain a Verilator runtime header produces a
-`STDOUT_FILENO` macro redefinition warning during C++ compilation; no RTL fix or
-broad warning suppression is applied for it.
+The flattened generic netlist has 4770 cells, including 828 one-bit DFF-family
+cells, and no memories or inferred latches. These counts depend on the exact
+Yosys/slang version and script. They are not standard-cell area, transistor count,
+physical timing or power. No technology library was loaded. See synthesis.json
+for the cell breakdown, tool version, flow and source hashes.
 
-No VCS, Icarus, synthesis, STA, gate-level, formal or physical PPA pass is claimed.
-The GitHub Actions configuration runs the same checks on every push/PR.
-No full AXI3 compliance claim is made for this restricted subset.
-Endpoint integration and PR #2 interface reconciliation remain the integration
-owner's work, as detailed in read_write_design_and_integration.md.
+## Reproduction and limits
+
+Run scripts/check_syntax.py, scripts/run_regression.py and scripts/run_synthesis.py.
+The regression supplies SEED plus Verilator's runtime seed option. The packed
+stimulus/unpacked-port bridge supports old/current simulator task behavior.
+GitHub Actions reruns regression and uploads logs; inspect the PR checks for its
+current remote outcome. The checked-in measurements here describe the local run.
+
+Unused fields/constants and empty optional connections are waived, as are
+testbench-only blocking-scoreboard/mixed-timescale warnings. Width/latch/multiple-
+driver/loop warnings remain fatal. The portable Windows C++ build emits runtime
+header macro redefinition warnings outside RTL. No RTL suppression hides them.
+
+This is not exhaustive formal/coverage or full AXI3 signoff. Course VCS, actual
+endpoint integration, technology-mapped synthesis, STA, gate-level simulation
+and physical area/power remain unverified. A 10 ns testbench clock is not Fmax.

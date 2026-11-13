@@ -20,3 +20,11 @@ obj_dir/
 # Temporary files
 *.swp
 *~
+
+# Expected-failure assertion tests may produce simulator crash dumps.
+core
+core.*
+
+# Python helper caches
+__pycache__/
+*.pyc
