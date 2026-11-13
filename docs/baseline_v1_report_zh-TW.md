@@ -53,6 +53,10 @@ W 先進一筆暫存區，再逐 beat 送到 Slave；WID 必須符合先前的 A
 只有 Master 接受 B 才算完成，不是送完 W 就完成。
 W 可以提早提出，但必須保持內容等待 WREADY，不能要求 WREADY 先出現才提出 AW。
 
+另一個整合條件是 Slave 必須能先接受 AW，不能一定看到下游 WVALID 才提出 AWREADY。
+若組員的 Slave 採用後者，需要 adapter 或後續獨立 AW/W 轉送設計，否則這份保守的
+AW-first baseline 會一直等待；目前沒有宣稱相容所有 AXI 裝置的通道相依選擇。
+
 ## 5. ID、地址與錯誤
 
 Master 0 的 ID 10 送出去變成 010；Master 1 的 ID 10 變成 110。

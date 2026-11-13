@@ -101,6 +101,12 @@ capturing a beat. That check sets stored bad state and assertions; raw W payload
 does not drive WREADY. The saved W is forwarded with owner prefix and the exact
 128-bit data/16-bit strobe. The slave, not the fabric, applies byte enables.
 
+Real slaves must eventually accept AW without first requiring downstream WVALID.
+An endpoint that waits for WVALID before AWREADY needs an adapter or an independent
+AW/W forwarding extension; the baseline's AW-first sequence would otherwise wait
+indefinitely. This is an explicit restricted-endpoint contract, not a claim that
+all broader AXI endpoint dependency choices are supported.
+
 The downstream remaining counter advances only when the slave accepts W. This
 separate counter is essential because upstream W acceptance fills a register
 and is not the same event. Slave B must remain VALID until accepted; BREADY is

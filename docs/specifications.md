@@ -53,6 +53,13 @@ acceptance is a later, distinct event. The saved slot blocks any next upstream
 address until final response completion. W may be offered early but remains
 stalled until legal downstream AW acceptance. WID must equal saved AWID.
 
+The downstream endpoint contract is deliberately AW-first: a real slave must
+eventually accept AW without requiring this fabric to assert WVALID first.
+Some broader AXI implementations can wait for both channels; such endpoints
+need an adapter or a later independently tracked AW/W forwarding extension.
+This baseline does not claim interoperability with every AXI-permitted channel
+dependency. Its test slaves accept addresses independently of write data.
+
 Each slave arbiter registers its owner before an address offer, retains it
 through final upstream response, then rotates preference to the opposite master.
 Address stalls, intermediate beats and idle releases do not rotate preference.
