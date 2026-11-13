@@ -13,7 +13,7 @@ It contains no CPU, DMA or memory macro; those are external endpoints.
 
 ## Start here
 
-- [Chinese delivery report](docs/baseline_v1_report_zh-TW.md): what was built,
+- [Delivery report](docs/baseline_v1_report.md): what was built,
   how the system operates, validation, remaining work and future improvements.
 - [English design and integration guide](docs/read_write_design_and_integration.md).
 - [Frozen specifications](docs/specifications.md) and [interfaces](docs/interfaces.md).

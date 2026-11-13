@@ -1,4 +1,4 @@
-"""Strict syntax/elaboration checks; translated *_zh-TW.md reports are exempt from English scan."""
+"""Strict syntax/elaboration checks and a repository-wide Chinese-text guard."""
 import os
 from pathlib import Path
 import re
@@ -14,9 +14,15 @@ files=subprocess.check_output(["git","ls-files","--cached","--others","--exclude
 cjk=re.compile('[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]')
 for name in sorted(set(files)-{''}):
     path=Path(name)
-    if not path.is_file() or path.suffix not in ('.sv','.md','.py','.f') or name.endswith('_zh-TW.md'):
+    if cjk.search(name):
+        raise SystemExit(f'Chinese characters in filename: {name}')
+    if not path.is_file():
         continue
-    for line,text in enumerate(path.read_text(encoding='utf-8').splitlines(),1):
+    try:
+        content=path.read_text(encoding='utf-8')
+    except UnicodeDecodeError:
+        continue  # Binary artifacts are outside the text-language scan.
+    for line,text in enumerate(content.splitlines(),1):
         if cjk.search(text):
             raise SystemExit(f'Non-English source/document text: {name}:{line}')
-print('PASS strict core/wrapper lint and English source/document scan; translated report exempt.')
+print('PASS strict core/wrapper lint and repository-wide Chinese-text scan; no exemptions.')
