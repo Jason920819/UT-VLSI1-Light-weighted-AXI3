@@ -28,3 +28,11 @@ core.*
 # Python helper caches
 __pycache__/
 *.pyc
+
+# VCS coverage metadata and databases remain local.
+.fsm.sch.verilog.xml
+*.vdb/
+urgReport/
+
+# Preserve compact, auditable LRC simulation logs only.
+!results/lrc_simulation/**/*.log
