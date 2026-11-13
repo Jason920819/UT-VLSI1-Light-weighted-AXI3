@@ -57,7 +57,7 @@ module tb_axi_isolation;
     while (!sq[0].awvalid) tick();
     tick(); drive_s[0].awready=0;
     for (int beat=0;beat<2;beat++) begin
-      drive_m[0].w={2'd2,128'(beat+1),16'hffff,(beat == 1)};
+      drive_m[0].w={2'd2,{96'd0,32'(beat+1)},16'hffff,(beat == 1)};
       drive_m[0].wvalid=1;
       while (!mp[0].wready) tick();
       tick(); drive_m[0].wvalid=0;
@@ -81,7 +81,7 @@ module tb_axi_isolation;
     while (!sq[1].arvalid) tick();
     tick(); drive_s[1].arready=0;
     for (int beat=0;beat<2;beat++) begin
-      drive_s[1].r={3'b101,128'(beat+100),RESP_OKAY,(beat == 1)};
+      drive_s[1].r={3'b101,{96'd0,32'(beat+100)},RESP_OKAY,(beat == 1)};
       drive_s[1].rvalid=1;
       while (!sq[1].rready) tick();
       tick(); drive_s[1].rvalid=0;
