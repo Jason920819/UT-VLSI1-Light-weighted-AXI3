@@ -1,0 +1,51 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                     
+ 86.56  97.73  86.00  69.95  77.78  87.88 100.00 tb_axi_interconnect 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT     
+   86.56  97.73  86.00  69.95  77.78  87.88 100.00 dut 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+     90.71  98.73  86.67  71.37  87.50 100.00 100.00 u_read 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                       
+       40.00 --     --      40.00 --     --     --     g_decode[0].u_decoder 
+       91.43 --     --      91.43 --     --     --     g_decode[1].u_decoder 
+      100.00 100.00 100.00 100.00 --     100.00 --     g_slave[0].u_arbiter  
+       96.43 100.00  85.71 100.00 --     100.00 --     g_slave[1].u_arbiter  
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT           
+     85.24  92.86  85.00 100.00  75.00  73.33 --     u_tracker 
+     89.08  98.99  86.67  73.82  75.00 100.00 100.00 u_write   
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                       
+       91.43 --     --      91.43 --     --     --     g_decode[0].u_decoder 
+       40.00 --     --      40.00 --     --     --     g_decode[1].u_decoder 
+      100.00 100.00 100.00 100.00 --     100.00 --     g_slave[0].u_arbiter  
+       96.43 100.00  85.71 100.00 --     100.00 --     g_slave[1].u_arbiter  
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT               
+  100.00 --     --     --     --     --     100.00 wrapper_check 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT           
+    100.00 --     --     --     --     --     100.00 u_wrapper 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+      100.00 --     --     --     --     --     100.00 u_core 
+        
+        ----------------
+        SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT         
+        100.00 --     --     --     --     --     100.00 u_read  
+        100.00 --     --     --     --     --     100.00 u_write 
+

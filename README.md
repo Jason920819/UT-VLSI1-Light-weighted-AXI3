@@ -58,4 +58,21 @@ same-cycle queue refill. Rejected addresses finish with DECERR or SLVERR;
 malformed endpoint ID/LAST traffic triggers simulation assertions and requires
 coordinated reset in hardware. This is not a full AXI3 compliance claim.
 Technology-mapped area, achieved Fmax, power, VCS and physical signoff remain
-course-environment work. A 10 ns simulation clock is not a timing result.
+course-environment work in the original reference. VCS functional simulation
+has since been completed on LRC; see [the LRC report](docs/lrc_simulation_report.md)
+and its archived logs. A 10 ns simulation clock is not a timing result.
+
+## LRC functional simulation
+
+```sh
+bash scripts/run_lrc_simulation.sh --coverage
+# Use a fresh destination when repeating; existing results are never overwritten.
+bash scripts/run_lrc_simulation.sh --coverage --output build/lrc_repeat \
+  --archive results/lrc_simulation/run_repeat
+```
+
+The wrapper loads `synopsys/2022`. VCS and its runtime need access to the LRC
+license server. The Python runner works with LRC's Python 3.6.8, preserves the
+frozen DUT/testbenches, checks baseline input hashes, uses VCS runtime seeds and
+keeps all assertions enabled. Coverage is optional and uses VCS/URG; it requires
+the corresponding licenses. No synthesis, STA, power or physical flow is run.

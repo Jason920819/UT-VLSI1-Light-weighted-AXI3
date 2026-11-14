@@ -1,0 +1,10 @@
+
+Error-[RA-EHNCT] enable_hier option required
+  Option "-assert finish_maxfail" at runtime is enabled only when "-assert 
+  enable_hier" is given at compile time.
+  Please recompile and provide "-assert enable_hier" at compile time.
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 0 ps
+CPU Time:      0.210 seconds;       Data structure size:   0.0Mb
+Fri Nov 13 11:47:59 2026

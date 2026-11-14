@@ -4,3 +4,7 @@
 *.md text eol=lf
 *.json text eol=lf
 *.yml text eol=lf
+
+# Preserve original VCS/URG formatting in archived tool output.
+results/lrc_simulation/**/*.log -whitespace
+results/lrc_simulation/**/*.txt -whitespace
