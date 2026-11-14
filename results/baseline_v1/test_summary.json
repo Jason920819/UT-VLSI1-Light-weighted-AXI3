@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-13",
+  "simulator": "Verilator 5.055 devel rev v5.054-161-g0872abe09 (mod)",
+  "seeds": [
+    {
+      "seed": 1,
+      "total_cycles": 6719,
+      "regular": {
+        "addresses": 414,
+        "writes": 206,
+        "reads": 208
+      },
+      "after_errors": {
+        "addresses": 605,
+        "writes": 302,
+        "reads": 303
+      }
+    },
+    {
+      "seed": 7,
+      "total_cycles": 6695,
+      "regular": {
+        "addresses": 414,
+        "writes": 206,
+        "reads": 208
+      },
+      "after_errors": {
+        "addresses": 605,
+        "writes": 302,
+        "reads": 303
+      }
+    },
+    {
+      "seed": 42,
+      "total_cycles": 6683,
+      "regular": {
+        "addresses": 414,
+        "writes": 206,
+        "reads": 208
+      },
+      "after_errors": {
+        "addresses": 605,
+        "writes": 302,
+        "reads": 303
+      }
+    },
+    {
+      "seed": 2026,
+      "total_cycles": 6781,
+      "regular": {
+        "addresses": 414,
+        "writes": 206,
+        "reads": 208
+      },
+      "after_errors": {
+        "addresses": 605,
+        "writes": 302,
+        "reads": 303
+      }
+    },
+    {
+      "seed": 920819,
+      "total_cycles": 6742,
+      "regular": {
+        "addresses": 414,
+        "writes": 206,
+        "reads": 208
+      },
+      "after_errors": {
+        "addresses": 605,
+        "writes": 302,
+        "reads": 303
+      }
+    }
+  ],
+  "controls": "PASS: slave arbitration and per-master direction fairness",
+  "boundary_isolation": "PASS: 176 between-edge input perturbations",
+  "wrapper": "PASS: record core and interface wrapper lockstep on all seeded tests",
+  "negative_protocol_checks": [
+    "WID",
+    "WLAST",
+    "BID",
+    "RID",
+    "RLAST",
+    "BRESP",
+    "RRESP"
+  ],
+  "negative_test_meaning": "Each separate run failed with its expected assertion; not recovery tests",
+  "generic_synthesis": "PASS",
+  "registered_boundary": {
+    "checked_output_bits": 766,
+    "allowed_input_dependencies": [
+      "rst_n"
+    ],
+    "status": "PASS: no combinational external data-input/output paths"
+  },
+  "limits": [
+    "No VCS/formal/gate-level/technology-mapped STA or PPA signoff",
+    "External project endpoints still need integration"
+  ]
+}

@@ -1,81 +1,58 @@
-# AXI3 Interconnect Architecture
+# Baseline v1 Architecture
 
-Status: structural wiring exists; every leaf remains an inert skeleton.
-
-## Hierarchy and ownership
+The fabric is a registered streaming switch. It does not collect an entire
+burst before forwarding or contain the external masters/slaves themselves.
 
 ```text
+2 master AXI3 links (2-bit IDs)
+        |
+axi_interconnect_if_top: stateless interface/record adapter
+        |
 axi_interconnect_top
-  u_tracker : axi_master_tracker (shared across read and write)
-  u_read    : axi_read_path
-    g_decode[0:1].u_decoder : axi_addr_decoder
-    g_slave[0:1].u_arbiter : axi_arbiter
-  u_write   : axi_write_path
-    g_decode[0:1].u_decoder : axi_addr_decoder
-    g_slave[0:1].u_arbiter : axi_arbiter
+  |-- shared axi_master_tracker: one total transaction per master,
+  |                             fair read/write admission
+  |-- axi_read_path
+  |     |-- two saved AR slots and two one-beat R registers
+  |     |-- two decoders and two retained-owner read arbiters
+  |     |-- per-slave ADDRESS -> DATA -> DRAIN state
+  |     `-- per-master read error response generation
+  `-- axi_write_path
+        |-- two saved AW slots, two W registers and two B registers
+        |-- two decoders and two retained-owner write arbiters
+        |-- per-slave ADDRESS -> DATA -> RESPONSE -> DRAIN state
+        `-- per-master error W draining and B generation
+        |
+2 slave AXI3 links (3-bit IDs)
 ```
 
-The top receives two master request records and two slave response records. It
-combines path outputs field by field: AW/W/B belong only to the write path;
-AR/R belong only to the read path. Each path drives unused record fields to zero.
-The package defines every exported field; see [interfaces](interfaces.md).
+The record core is also usable directly. Buffers live inside the paths rather
+than separate generic FIFO modules. Each buffer's full flag is registered. The
+baseline deliberately has no fall-through, pop-and-refill or bypass logic.
+Consequently one buffer can move at most one beat every two clocks. Independent
+master buffers and slave slots still allow concurrent traffic.
 
-## Control flow (Proposed)
+The tracker reserves a direction, then upstream READY allows its address to be
+captured. A decoder classifies the saved address. A legal request competes for
+its real-slave slot; a rejected request uses its own internal error responder.
+The selected slave sees an address composed solely from stored address/owner.
 
-1. The top sends raw AWVALID/ARVALID vectors to the shared tracker.
-2. An idle master gets a registered, sticky read or write reservation (AW first
-   on a tie). Only its chosen allow bit is high. No slave address VALID may
-   appear before this reservation exists.
-3. The path qualifies its address using the decoder, legal burst checks and
-   allow bit. For each slave it forms request[m] = address VALID && allow[m]
-   && legal && decode_select[m][slave].
-4. Each idle arbiter selects its preferred eligible master, otherwise the other,
-   using its independent round-robin pointer (reset preference M0). Its one-hot grant,
-   owner and owner_valid remain fixed through completion, even before address
-   acceptance or while the slave stalls. Payload can remain at the master
-   because the source holds VALID and payload until acceptance.
-5. The owning path couples upstream and downstream address handshakes with
-   no queue, then retains the slave index, original ID, AxLEN and beat progress.
-   AW/AR accept pulses mark the one edge that starts the outstanding interval.
-6. The write path admits W only after accepted AW and retains ownership through
-   B; the read path retains ownership through the last R handshake. It forwards
-   backpressure and restores local response IDs using retained metadata.
-7. The final response handshake creates a per-master done pulse and the same
-   cycle's per-slave arbiter release. Both owner and reservation clear at that
-   edge. That arbiter also sets its next preference to the opposite of its
-   completed owner; there is no completion-edge refill or combinational regrant.
+Write data moves master -> W register -> selected slave after downstream AW.
+Write responses move slave -> B register -> master. Read data moves slave -> R
+register -> master. A slave-side final response handshake only fills a register;
+it does not free ownership. DRAIN retains ownership until that final response
+actually reaches the master. The same completion clears the saved address and
+tracker reservation and rotates arbitration preferences.
 
-The tracker lifecycle per master is IDLE -> RESERVED_READ/WRITE ->
-ACTIVE_READ/WRITE -> IDLE. busy covers both reserved and active states. Allow
-persists in both states, so paths must use their slot/accepted state to prevent
-duplicate acceptance. An unchosen address channel may remain VALID while the
-chosen transaction completes; its READY stays low. An illegal reserved request
-can stall indefinitely under the proposed legal-input-only contract.
+Both real-slave read/write directions can be active concurrently for different
+masters. Per-master slots plus the shared tracker prevent a second transaction,
+including one targeting the other slave while the first response is buffered.
+Read/write direction fairness and inter-master slot fairness are separate policies.
 
-There are four independent slave slots: S0 read/write and S1 read/write. A slot
-captures its owner before exposing address VALID and cannot be stolen by a
-later request, regardless of the round-robin preference. Release occurs at the owning master's final
-response handshake; with no response queue this is also the slave handshake.
-Each slot has its own round-robin history; rotating one does not affect the
-other three. Registered ownership/admission are control state, not added payload
-pipelines. The tracker AW-first tie rule remains separate from slot arbitration.
+All external payload/VALID/READY outputs have registered-state dependencies only,
+except reset gating. Simulation checks between-edge isolation; generic synthesis
+also walks the flattened netlist backward from every output, stopping at flip-flop
+Q pins, and allows only rst_n as a direct external dependency.
 
-## Concurrency and timing
-
-The two masters can target different slaves in parallel. Different masters may
-use the read and write slots of one slave concurrently. A single master holds
-only one reservation total, so it never has overlapping read/write transactions.
-Admission and arbitration do not rely on response READY to produce VALID.
-All state uses one clock and synchronous active-low reset. Exact latency and
-timing closure remain implementation work. Round robin prevents repeated bypass
-at a slot under continuous eligibility and eventual completion; endpoint stalls
-prevent an unconditional cycle bound. Data is 128 bits (16 bytes) per beat, with
-16-byte alignment, AxSIZE=100 and 16-bit WSTRB; address width remains 32 bits.
-
-## Implementation boundary
-
-Decoder outputs, arbiter grants, tracker allows, path requests, READY, VALID and
-events are all constant zero in this revision. Top wiring and leaf instantiation
-are real, but no placeholder is a working decoder, arbiter, tracker or datapath.
-Implementation must replace those assignments and add state/assertions according
-to [specifications](specifications.md) and [verification plan](verification_plan.md).
+See [the integration guide](read_write_design_and_integration.md) for wiring and
+cycle timing, and [the comparison procedure](baseline_comparison.md) for baseline
+preservation. VLSI timing closure and technology-mapped PPA remain separate work.

@@ -1,0 +1,348 @@
+{
+  "repository": "Jason920819/UT-VLSI1-Light-weighted-AXI3",
+  "source_branch": "baseline/axi3-v1",
+  "source_commit": "6470dc03908be2f28f6806bda0736ee13345aa9f",
+  "baseline_tag": "baseline-v1.0.0",
+  "tag_object": "ccc1c6c78682f37ab04a65986326b69600c01dcf",
+  "tag_commit": "2a1e8b627bee7cbfbe5aaac0ace28c454c413d0d",
+  "source_files": [
+    {
+      "path": ".gitattributes",
+      "git_blob_sha1": "8066bd499c1eb1ce86d090808d46ab131805f48d"
+    },
+    {
+      "path": ".github/workflows/rtl.yml",
+      "git_blob_sha1": "5c47efbfb7d6fb694ab2df38fa0e24c527165f47"
+    },
+    {
+      "path": ".gitignore",
+      "git_blob_sha1": "71ca78eb1b8ee31712f18b4ef334de3b103700dd"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "2220a52eecbc5eb7535910dbc899e43413bba6c3"
+    },
+    {
+      "path": "docs/architecture.md",
+      "git_blob_sha1": "fd22fb530df8dc8c700fd537197dac404e9caac3"
+    },
+    {
+      "path": "docs/baseline_comparison.md",
+      "git_blob_sha1": "1032dc6ed1cd46b980e3e7e51dd556a07d3f0bbe"
+    },
+    {
+      "path": "docs/baseline_v1_report.md",
+      "git_blob_sha1": "267a3159328da3a5380cb4feceec4b8699ebc816"
+    },
+    {
+      "path": "docs/decisions/0001-baseline-v1.md",
+      "git_blob_sha1": "058997014d832eec29b50a48f98d5c6bd2cb2cc0"
+    },
+    {
+      "path": "docs/interfaces.md",
+      "git_blob_sha1": "2c44a5f9bba361b17ad6b812823abd506c537b33"
+    },
+    {
+      "path": "docs/read_write_design_and_integration.md",
+      "git_blob_sha1": "0c5ed65ce694605967aee0c7357402bab4a73bec"
+    },
+    {
+      "path": "docs/specifications.md",
+      "git_blob_sha1": "b7f09cfc50941c7519b5c6dd8f547be29746b605"
+    },
+    {
+      "path": "docs/task_distribution.md",
+      "git_blob_sha1": "750011873271e63952224c2e1bde56772b5f7491"
+    },
+    {
+      "path": "docs/validation_results.md",
+      "git_blob_sha1": "0782cea92ff384b655d0f5e602b40f7cbd20a75f"
+    },
+    {
+      "path": "docs/verification_plan.md",
+      "git_blob_sha1": "13b5e5869dbb453adf0b3b14d02a9db3a1854c5d"
+    },
+    {
+      "path": "results/baseline_v1/benchmark.json",
+      "git_blob_sha1": "7ea3a326ed1d53a805f2b5fdb45b008035dbfe3d"
+    },
+    {
+      "path": "results/baseline_v1/manifest.json",
+      "git_blob_sha1": "70a29988486cab99636bf4190146f7084ac358b3"
+    },
+    {
+      "path": "results/baseline_v1/synthesis.json",
+      "git_blob_sha1": "105d270087a07eb7be14e97f064097dd53e12f84"
+    },
+    {
+      "path": "results/baseline_v1/test_summary.json",
+      "git_blob_sha1": "5adbb453c110a8378e7304aab277b10c3b0cd281"
+    },
+    {
+      "path": "rtl/axi_interconnect_if_top.sv",
+      "git_blob_sha1": "de873d4f028263ff9d99f6e080fb941f6b6bd8ac"
+    },
+    {
+      "path": "rtl/axi_interconnect_top.sv",
+      "git_blob_sha1": "38710b8bba3c756a7eef801feacd1106d183c5ed"
+    },
+    {
+      "path": "rtl/common/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "rtl/common/axi3_if.sv",
+      "git_blob_sha1": "6438d450a57ba4d9b6cc9a6ed3b0bd2c74d49b26"
+    },
+    {
+      "path": "rtl/common/axi3_pkg.sv",
+      "git_blob_sha1": "ef80fe786c82e0f33851a33fd556a201610bb505"
+    },
+    {
+      "path": "rtl/common/axi_addr_decoder.sv",
+      "git_blob_sha1": "d2a8abf627c9ad199edb5b06805a1b7ced598da6"
+    },
+    {
+      "path": "rtl/common/axi_arbiter.sv",
+      "git_blob_sha1": "bdb20697f8267abcb013f5d7af2b660f570d0ae1"
+    },
+    {
+      "path": "rtl/common/axi_master_tracker.sv",
+      "git_blob_sha1": "5cdf8d4c07156b280186aea5b9a863435b1a8aae"
+    },
+    {
+      "path": "rtl/files.f",
+      "git_blob_sha1": "4f1da739417ede0c0e932873fd57a4cbeb7c1226"
+    },
+    {
+      "path": "rtl/read/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "rtl/read/axi_read_path.sv",
+      "git_blob_sha1": "48fb615c1b0dd1d86f7d8ab48c27eff8b13b82da"
+    },
+    {
+      "path": "rtl/write/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "rtl/write/axi_write_path.sv",
+      "git_blob_sha1": "a9fde13edd409e9d82b4c6a1237ba0a93f8570e2"
+    },
+    {
+      "path": "scripts/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "scripts/check_registered_boundary.py",
+      "git_blob_sha1": "145b7174b27029e38660ee36e2d2990cbc0c3285"
+    },
+    {
+      "path": "scripts/check_syntax.py",
+      "git_blob_sha1": "9bacb9bf9373c714f320bd8e2a63f4c2e6ccd8a9"
+    },
+    {
+      "path": "scripts/compare_results.py",
+      "git_blob_sha1": "48912872a2243da01ac5f9f0406e4db6eb13f7a5"
+    },
+    {
+      "path": "scripts/run_regression.py",
+      "git_blob_sha1": "5d98d764a283d1e7f59625641ec8e6ab96908b27"
+    },
+    {
+      "path": "scripts/run_synthesis.py",
+      "git_blob_sha1": "338e6115eeb97ac85b8cad479708906d8d29c6c5"
+    },
+    {
+      "path": "tb/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tb/axi_if_record_harness.sv",
+      "git_blob_sha1": "36980fbad52995acecf334f85455bada4368ab1b"
+    },
+    {
+      "path": "tb/tb_axi_controls.sv",
+      "git_blob_sha1": "3db055b5717228be9462b0db9a924a2b6d2b4c67"
+    },
+    {
+      "path": "tb/tb_axi_interconnect.sv",
+      "git_blob_sha1": "1120bfce67287520b40c0b8e2226ec2778e9c737"
+    },
+    {
+      "path": "tb/tb_axi_isolation.sv",
+      "git_blob_sha1": "f5a0768fb4ca6c1e542e5038bbf7407c5c053ee3"
+    }
+  ],
+  "tag_files": [
+    {
+      "path": ".gitattributes",
+      "git_blob_sha1": "8066bd499c1eb1ce86d090808d46ab131805f48d"
+    },
+    {
+      "path": ".github/workflows/rtl.yml",
+      "git_blob_sha1": "656cb742a35a0e05003c57c8bb6a353fbdf52998"
+    },
+    {
+      "path": ".gitignore",
+      "git_blob_sha1": "71ca78eb1b8ee31712f18b4ef334de3b103700dd"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "cf414d471b01337b65b4d972f8d302f416fb73d8"
+    },
+    {
+      "path": "docs/architecture.md",
+      "git_blob_sha1": "fd22fb530df8dc8c700fd537197dac404e9caac3"
+    },
+    {
+      "path": "docs/baseline_comparison.md",
+      "git_blob_sha1": "1032dc6ed1cd46b980e3e7e51dd556a07d3f0bbe"
+    },
+    {
+      "path": "docs/baseline_v1_report_zh-TW.md",
+      "git_blob_sha1": "bd89f5933f7a30139fbe883e6220d15baa352768"
+    },
+    {
+      "path": "docs/decisions/0001-baseline-v1.md",
+      "git_blob_sha1": "058997014d832eec29b50a48f98d5c6bd2cb2cc0"
+    },
+    {
+      "path": "docs/interfaces.md",
+      "git_blob_sha1": "2c44a5f9bba361b17ad6b812823abd506c537b33"
+    },
+    {
+      "path": "docs/read_write_design_and_integration.md",
+      "git_blob_sha1": "0c5ed65ce694605967aee0c7357402bab4a73bec"
+    },
+    {
+      "path": "docs/specifications.md",
+      "git_blob_sha1": "b7f09cfc50941c7519b5c6dd8f547be29746b605"
+    },
+    {
+      "path": "docs/task_distribution.md",
+      "git_blob_sha1": "750011873271e63952224c2e1bde56772b5f7491"
+    },
+    {
+      "path": "docs/validation_results.md",
+      "git_blob_sha1": "0782cea92ff384b655d0f5e602b40f7cbd20a75f"
+    },
+    {
+      "path": "docs/verification_plan.md",
+      "git_blob_sha1": "13b5e5869dbb453adf0b3b14d02a9db3a1854c5d"
+    },
+    {
+      "path": "results/baseline_v1/benchmark.json",
+      "git_blob_sha1": "7ea3a326ed1d53a805f2b5fdb45b008035dbfe3d"
+    },
+    {
+      "path": "results/baseline_v1/manifest.json",
+      "git_blob_sha1": "70a29988486cab99636bf4190146f7084ac358b3"
+    },
+    {
+      "path": "results/baseline_v1/synthesis.json",
+      "git_blob_sha1": "105d270087a07eb7be14e97f064097dd53e12f84"
+    },
+    {
+      "path": "results/baseline_v1/test_summary.json",
+      "git_blob_sha1": "5adbb453c110a8378e7304aab277b10c3b0cd281"
+    },
+    {
+      "path": "rtl/axi_interconnect_if_top.sv",
+      "git_blob_sha1": "de873d4f028263ff9d99f6e080fb941f6b6bd8ac"
+    },
+    {
+      "path": "rtl/axi_interconnect_top.sv",
+      "git_blob_sha1": "38710b8bba3c756a7eef801feacd1106d183c5ed"
+    },
+    {
+      "path": "rtl/common/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "rtl/common/axi3_if.sv",
+      "git_blob_sha1": "6438d450a57ba4d9b6cc9a6ed3b0bd2c74d49b26"
+    },
+    {
+      "path": "rtl/common/axi3_pkg.sv",
+      "git_blob_sha1": "ef80fe786c82e0f33851a33fd556a201610bb505"
+    },
+    {
+      "path": "rtl/common/axi_addr_decoder.sv",
+      "git_blob_sha1": "d2a8abf627c9ad199edb5b06805a1b7ced598da6"
+    },
+    {
+      "path": "rtl/common/axi_arbiter.sv",
+      "git_blob_sha1": "bdb20697f8267abcb013f5d7af2b660f570d0ae1"
+    },
+    {
+      "path": "rtl/common/axi_master_tracker.sv",
+      "git_blob_sha1": "5cdf8d4c07156b280186aea5b9a863435b1a8aae"
+    },
+    {
+      "path": "rtl/files.f",
+      "git_blob_sha1": "4f1da739417ede0c0e932873fd57a4cbeb7c1226"
+    },
+    {
+      "path": "rtl/read/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "rtl/read/axi_read_path.sv",
+      "git_blob_sha1": "48fb615c1b0dd1d86f7d8ab48c27eff8b13b82da"
+    },
+    {
+      "path": "rtl/write/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "rtl/write/axi_write_path.sv",
+      "git_blob_sha1": "a9fde13edd409e9d82b4c6a1237ba0a93f8570e2"
+    },
+    {
+      "path": "scripts/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "scripts/check_registered_boundary.py",
+      "git_blob_sha1": "145b7174b27029e38660ee36e2d2990cbc0c3285"
+    },
+    {
+      "path": "scripts/check_syntax.py",
+      "git_blob_sha1": "282903361cb32d65c21033986f64c0943645aaa7"
+    },
+    {
+      "path": "scripts/compare_results.py",
+      "git_blob_sha1": "48912872a2243da01ac5f9f0406e4db6eb13f7a5"
+    },
+    {
+      "path": "scripts/run_regression.py",
+      "git_blob_sha1": "5d98d764a283d1e7f59625641ec8e6ab96908b27"
+    },
+    {
+      "path": "scripts/run_synthesis.py",
+      "git_blob_sha1": "338e6115eeb97ac85b8cad479708906d8d29c6c5"
+    },
+    {
+      "path": "tb/.gitkeep",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tb/axi_if_record_harness.sv",
+      "git_blob_sha1": "36980fbad52995acecf334f85455bada4368ab1b"
+    },
+    {
+      "path": "tb/tb_axi_controls.sv",
+      "git_blob_sha1": "3db055b5717228be9462b0db9a924a2b6d2b4c67"
+    },
+    {
+      "path": "tb/tb_axi_interconnect.sv",
+      "git_blob_sha1": "1120bfce67287520b40c0b8e2226ec2778e9c737"
+    },
+    {
+      "path": "tb/tb_axi_isolation.sv",
+      "git_blob_sha1": "f5a0768fb4ca6c1e542e5038bbf7407c5c053ee3"
+    }
+  ]
+}

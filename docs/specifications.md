@@ -1,131 +1,95 @@
-# AXI3 Restricted-Subset Specifications
+# Frozen Baseline v1 Specifications
 
-Status: reviewable interface baseline; implementation is pending.
+Status: selected by the project owner on 2026-11-13, implemented and tested.
+These choices supersede the earlier Proposed policies. Features outside this
+subset must be evaluated as separate extensions, not silently added to baseline.
 
-## Scope and authority
+| Item | Frozen contract |
+| --- | --- |
+| Topology | Two masters, two real slaves, one clock domain |
+| Address/data | 32/128 bits; 16 bytes per full-width beat |
+| Channels | AXI3 AW/W/B/AR/R with WID and four-bit AxLEN |
+| IDs | Master 2 bits; slave 3 bits = {physical_master, local_id} |
+| Successful bursts | INCR, AxLEN=0 or 1, AxSIZE=100, 16-byte alignment |
+| Boundaries | All burst bytes in one slave window and one 4 KiB page, no wrap |
+| Byte writes | Any 16-bit WSTRB, including zero; lane k selects DATA[8*k +: 8] |
+| Master capacity | At most one reserved/active read OR write, total |
+| Slave capacity | One read slot and one write slot per real slave |
+| Direction admission | Per-master round robin on idle AW/AR ties; reset prefers AW |
+| Slave arbitration | Independent round robin per slave/direction; reset prefers M0 |
+| Lifetime | Master/slot remain owned through upstream B or final R handshake |
+| Buffers | One address slot per master/direction; one W/B/R register per master |
+| Queue policy | Full buffer must drain before refill; no combinational lookahead |
+| Write ordering | Upstream AW before W; real-slave AW before accepting legal W |
+| Reset | Synchronous active-low rst_n, endpoints reset together and abandon traffic |
 
-The original project docs establish two masters, two slaves, AW/W/B/AR/R,
-VALID/READY, backpressure, 1/2-beat INCR and at most one outstanding transaction
-per master. The team has confirmed 128-bit data and round-robin arbitration.
-Address width remains 32 bits. Other concrete choices below are **Proposed**,
-not recorded team approval.
-This is a restricted AXI3 interface, not a full AXI3 implementation.
+## Address map
 
-## Channel format
+| Slave | Inclusive absolute range |
+| --- | --- |
+| S0 | 0x00000000-0x0000FFFF |
+| S1 | 0x00010000-0x0001FFFF |
 
-| Item | Baseline contract | Status |
-| --- | --- | --- |
-| Topology | 2 masters, 2 slaves | Project scope |
-| Address / data | 32 / 128 bits | Baseline address requirement / confirmed team data decision |
-| Channels | AW, W, B, AR, R; independent VALID/READY | Project scope |
-| Burst | INCR, 1 or 2 beats; AxLEN = 4'h0 or 4'h1 | Project scope |
-| Master / slave ID | 2 / 3 bits; slave ID = {master_index, local_id[1:0]} | Proposed |
-| Transfer size | AxSIZE = 3'b100 (16 bytes); 16-byte aligned only | Proposed full-width-only policy |
-| Strobes | WSTRB[15:0], any mask including zero, byte lane k controls DATA[8*k +: 8] | Proposed |
-| Clock / reset | Single clk; rst_n active low, synchronous | Proposed |
-| Master capacity | One read OR write total, never one of each | Proposed interpretation of project limit |
-| Slave capacity | One read slot and one write slot per slave | Proposed |
-| Arbitration | Transaction-level round robin, independent per slave/direction | Confirmed algorithm; detailed rotation policy below is Proposed |
-| Buffering | No payload queues or extra data pipeline; registered admission/ownership | Proposed |
-| Write ordering | AW handshake precedes W handshake; no write interleaving | Proposed |
+Forward addresses unchanged. Beat n is at start + 16*n. One beat at page offset
+FF0 and two at FE0 succeed; two at FF0 do not. A widened last-byte calculation
+checks page, window and 32-bit overflow before selecting a real slave.
 
-AxLEN stays four bits because this is AXI3. W carries WID; WID must match the
-accepted AWID on every beat. The interconnect adds the same master prefix to
-AWID, WID and ARID. Slaves echo the full extended ID in BID/RID. Routing uses
-retained owner metadata and checks the prefix/local ID; return IDs strip the
-prefix. An ID mismatch is a slave contract violation, not permission to reroute
-the response to another master. No reordering or multiple local ID contexts exist.
+## Admission and handshakes
 
-## Address map (Proposed)
+Every transfer is sampled on rising clk with VALID && READY && rst_n. Sources
+hold VALID and payload until accepted and never wait for READY to assert VALID.
+All fabric outputs depend on registered state/payload (and reset), not external
+data, VALID or READY in the current cycle. No output pipeline has READY lookahead.
 
-| Slave | Inclusive absolute range | Decode |
-| --- | --- | --- |
-| S0 | 0x0000_0000 - 0x0000_FFFF | (addr & 0xFFFF_0000) == 0x0000_0000 |
-| S1 | 0x0001_0000 - 0x0001_FFFF | (addr & 0xFFFF_0000) == 0x0001_0000 |
+An idle tracker reserves a direction before asserting upstream address READY.
+On a tie it uses its saved preference, initially write. Completion sets the
+preference to the opposite direction, even after sole-requester service. A
+reservation cannot be preempted. No reservation is refilled on completion edge.
+This prevents direction starvation under sustained requests and eventual progress;
+it cannot guarantee a cycle bound if an endpoint stops responding.
 
-Forward addresses unchanged. Beat n addresses addr + 16*n. Each beat is 16
-bytes; one/two beats carry 16/32 bytes. Address bits [3:0] must be zero. Every
-byte of the burst must remain in the selected window and the same 4 KiB page,
-with no 32-bit wrap. A two-beat burst at page offset 0xFF0 is illegal; offset
-0xFE0 is legal. A one-beat burst at offset 0xFF0 is legal.
+The upstream AW/AR handshake stores a full address record. Downstream address
+acceptance is a later, distinct event. The saved slot blocks any next upstream
+address until final response completion. W may be offered early but remains
+stalled until legal downstream AW acceptance. WID must equal saved AWID.
 
-WSTRB[k] selects byte DATA[8*k +: 8] for k=0..15. Sparse masks, single-byte
-masks and all-zero masks are allowed without changing AxSIZE or alignment.
-Partial writes do not imply support for narrow or unaligned transfers.
+The downstream endpoint contract is deliberately AW-first: a real slave must
+eventually accept AW without requiring this fabric to assert WVALID first.
+Some broader AXI implementations can wait for both channels; such endpoints
+need an adapter or a later independently tracked AW/W forwarding extension.
+This baseline does not claim interoperability with every AXI-permitted channel
+dependency. Its test slaves accept addresses independently of write data.
 
-## Handshake and lifecycle (Proposed details)
+Each slave arbiter registers its owner before an address offer, retains it
+through final upstream response, then rotates preference to the opposite master.
+Address stalls, intermediate beats and idle releases do not rotate preference.
+Read and write slots are independent; a single master still uses only one total.
 
-All transfers occur on rising clk with VALID && READY && rst_n. Sources hold
-VALID and the entire channel payload stable while stalled and must not wait for
-READY to assert VALID. Destinations may stall indefinitely; liveness assumes
-eventual READY, slave responses and legal source traffic. Do not introduce a
-combinational dependency from a READY input to a VALID output.
+## Error responses
 
-The shared tracker first reserves a direction per master, before the path may
-expose an address VALID to a slave. AW wins simultaneous AW/AR requests. A
-reservation is sticky; late AW cannot cancel a reserved AR. Each slave/direction
-then registers a round-robin owner and retains it through the final response.
-Only that owner's address is forwarded. With no address queue, master-side and
-slave-side address handshakes occur on the same edge. Allow adds eligibility;
-it is neither READY nor an acceptance event. Exact cycle latency is not a promise.
+| Request condition | Result |
+| --- | --- |
+| Unmapped start address, including high/wrapping unmapped starts | DECERR |
+| Mapped start but unsupported length/size/burst/alignment/page/window span | SLVERR |
+| Legal mapped request | Slave's OKAY/SLVERR/DECERR passes unchanged |
 
-AW acceptance starts a write outstanding interval. W may arrive before AW, but
-WREADY remains low until AW is accepted. The source must present AW independently
-of WREADY. Forward exactly AxLEN+1 beats; WLAST is asserted only on the final
-beat. B becomes eligible only after AW and every W beat have handshaken.
-The write completes only at master-side BVALID && BREADY, not at WLAST.
+Rejected addresses are accepted into their master slot and never reach a real
+slave. Each read error returns exactly AxLEN+1 beats of zero data, original ID,
+the error response on every beat, and RLAST only on the last beat. Each write
+error consumes exactly AxLEN+1 W beats with correct WID/LAST before returning one
+B response. Five-bit counters support draining/reporting all 1..16 AXI3 beats
+even though successful bursts are limited to 1/2. Errors use no real-slave slot.
 
-AR acceptance starts a read outstanding interval. Forward exactly AxLEN+1 R
-beats, with RLAST only on the final beat. Completion is master-side
-RVALID && RREADY && RLAST. Keep slots and master reservations through response
-backpressure. No response bypasses an unaccepted request. One-cycle accept/done
-events identify the physical master, not its local ID. No completion-edge refill:
-the next reservation starts no earlier than the following cycle.
+Wrong WID/WLAST or slave BID/RID/RLAST/EXOKAY is an endpoint protocol violation.
+Capture-side assertions identify it. Bad captured beats/responses are contained
+in their register and not forwarded; reset is required. No automatic recovery,
+timeout, fabricated success or error response for malformed sources is promised.
 
-Different masters can operate concurrently, including read/write to the same
-slave through its separate slots. One master's simultaneous read and write are
-serialized. The tracker AW-first tie rule is independent of slave round robin.
+## Scope boundaries
 
-Round-robin details (Proposed): each of the four slave/direction arbiters has an
-independent next-owner bit, reset to M0. When idle, select that master if eligible,
-otherwise select the other eligible master; if neither requests, keep the pointer.
-Hold grant/owner through address stalls and the entire transaction. Only a release
-while owner_valid is high advances next-owner to the opposite of the served
-owner. This applies even if only one master requested. Do not advance on address
-acceptance, W beats or non-final R beats, and do not regrant on the release edge.
-A release while idle has no effect. With two continuously eligible contenders and
-eventual transaction completion, service alternates; an eligible waiter can be
-bypassed by at most one other transaction at a new allocation. There is no fixed
-cycle bound when endpoints can stall indefinitely, and fairness is local to each
-slave/direction rather than a global read/write scheduling guarantee.
-
-## Unsupported traffic, sidebands and reset (Proposed)
-
-Only legal mapped requests are supported. Unmapped addresses, wrong AxSIZE,
-alignment, length, burst or boundary are not accepted: address READY stays low,
-no slave VALID is emitted and no synthetic error response is generated. Such a
-request can retain its master reservation indefinitely. This deliberate baseline
-limitation requires legal-input assumptions; a DECERR responder is a future
-alternative requiring team approval. Malformed W/R counts, WID, LAST and response
-IDs are protocol violations to detect in verification, without promised recovery.
-
-Pass slave OKAY (00), SLVERR (10) and DECERR (11) unchanged. EXOKAY (01) is
-unsupported. LOCK[1:0], CACHE[3:0], PROT[2:0] are omitted at both boundaries;
-external adapters must supply normal/non-exclusive LOCK=00, CACHE=0000,
-PROT=000 when connecting full AXI3 endpoints. QOS, REGION and USER are not
-exported. Exclusive/locked accesses, FIXED/WRAP, narrow/unaligned transfers,
-write data interleaving, CDC and burst splitting are outside scope.
-
-During reset hold all emitted VALID/READY and internal events low. A low rst_n
-on a rising edge clears reservations, slot ownership and beat state. Assert reset
-across at least one edge; all endpoints reset together and abandon in-flight
-transactions. Resume with empty state after reset is sampled deasserted. No
-reset-time response or transaction recovery is provided.
-
-## Decisions for team review
-
-Confirm every Proposed row above, the two address windows, AW-first admission,
-ownership through B/final R, no same-edge refill, omitted sidebands and legal-input
-stall policy. Confirm round-robin reset preference, independent pointers and
-completion-based rotation; data width and the round-robin algorithm are already
-confirmed. Review a DECERR responder before broad integration.
+LOCK, CACHE, PROT, QOS, REGION and USER are not present. Full-AXI endpoint adapters
+must restrict traffic to normal non-exclusive accesses and supply downstream
+LOCK=00, CACHE=0000 and PROT=000 as needed. Narrow/unaligned successful accesses,
+FIXED/WRAP success, interleaving, exclusives, multiple outstanding, CDC and burst
+splitting are outside scope. Reset is held low across a clock edge and shared
+with endpoints. No in-flight recovery or memory-content reset is performed.
