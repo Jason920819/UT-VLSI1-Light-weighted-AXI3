@@ -31,6 +31,13 @@ baseline commit. The PR targets `baseline/axi3-v1` as a focused follow-up to the
 still-open baseline PR #4; no merge or direct push to `main` is performed.
 Neither the source branch nor the baseline tag is moved by this delivery.
 
+The identifiers above record the original LRC execution. A subsequent,
+owner-authorized release-document alignment is described in
+[release notes](baseline_release_notes.md). The published tag reference changes
+for that alignment, while all frozen RTL/workload hashes remain identical. This
+report and its archived provenance/log inventories retain the original run-time
+identities; the document alignment is not a new LRC simulation claim.
+
 ## Environment and reproducible command
 
 - Host: `kamek.ece.utexas.edu`, Linux x86_64, RHEL 8 kernel.

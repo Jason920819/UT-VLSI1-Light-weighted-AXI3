@@ -176,5 +176,7 @@ multiple outstanding, interleaving, exclusives and CDC are separate extensions.
 Do not stack the alternative PR #2 architecture and old PR #3 directly onto this
 baseline. See [the integration guide](read_write_design_and_integration.md) for
 wiring and cycle rules, and [comparison rules](baseline_comparison.md) for
-experiments. A correctness fix requires a separately documented patch version;
-the original reference tag remains intact.
+experiments. Future correctness changes require a separately documented patch
+version. See
+[release notes](baseline_release_notes.md) for the owner-authorized delivery
+document alignment and preserved historical identities.

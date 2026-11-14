@@ -27,7 +27,9 @@ These simple choices are useful controlled optimization targets. Normal synthesi
 constant folding and logic optimization still apply and must use the same flow
 for baseline and candidate.
 
-The annotated tag baseline-v1.0.0 is immutable. Correctness bugs discovered later
-require a new baseline patch version, a documented reason and rerunning both
-reference/candidate experiments. Never move the original tag or compare a reduced-
-function candidate against it as though the result were a pure optimization.
+The project owner authorized the one-time documentation/reference alignment
+recorded in baseline_release_notes.md, with unchanged RTL and workload hashes.
+After that alignment, keep baseline-v1.0.0 fixed. Correctness bugs discovered
+later require a new baseline patch version, a documented reason and rerunning
+both reference/candidate experiments. Do not compare a reduced-function candidate
+against it as though the result were a pure optimization.

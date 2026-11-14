@@ -21,6 +21,7 @@ It contains no CPU, DMA or memory macro; those are external endpoints.
 - [Validation record](docs/validation_results.md).
 - [Comparison and preservation procedure](docs/baseline_comparison.md).
 - [Recorded machine-readable reference](results/baseline_v1/).
+- [Release notes and provenance](docs/baseline_release_notes.md).
 
 ## Reproduce
 

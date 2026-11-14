@@ -5,6 +5,10 @@ contract in specifications.md and recorded data in results/baseline_v1/. The
 baseline branch is for delivery/review; use the tag, not a moving branch head,
 to identify an experiment. Do not force-move or delete the tag.
 
+The one-time owner-authorized delivery-document alignment is recorded in
+baseline_release_notes.md. Historical run identities remain unchanged in their
+archived evidence; the refreshed release has identical frozen RTL/workload hashes.
+
 ```sh
 git switch -c optimization/one-change baseline-v1.0.0
 python3 scripts/run_regression.py
