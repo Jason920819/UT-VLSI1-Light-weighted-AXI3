@@ -1,0 +1,69 @@
+\begin{frame}{Architecture follow-on: three selectable changes}
+\begin{description}
+\item[FAST] Reserve an already waiting next transaction at completion;
+hand the slave to the other eligible master without an idle grant cycle.
+\item[EARLY] Release the slave once the final response is captured.
+Keep the master's existing response buffer and block stale address reissue.
+\item[SPLIT] Give each master one read slot and one write slot.
+Reuse the existing separate paths and data registers.
+\end{description}
+All eight combinations were tested. Profile 0 keeps the previous A reference;
+profile 7 enables all three. No extra 128-bit buffer is added.
+\end{frame}
+\begin{frame}{Architecture PPA: same 6 ns implementation flow}
+\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Profile & Configuration & Routed area (um$^2$) & FFs & Setup WNS\\
+\midrule
+0 & Reference A & 17735.32 & 824 & 0.138 ns\\
+1 & FAST & 17821.20 & 824 & 0.090 ns\\
+2 & EARLY & 17724.99 & 826 & 0.172 ns\\
+3 & FAST + EARLY & 17790.22 & 826 & 0.203 ns\\
+4 & SPLIT & 17643.80 & 824 & 0.072 ns\\
+5 & FAST + SPLIT & 17736.72 & 824 & 0.057 ns\\
+6 & EARLY + SPLIT & 17638.64 & 826 & 0.048 ns\\
+7 & All three & 17719.83 & 826 & 0.058 ns\\
+\bottomrule
+\end{tabular}
+\medskip
+
+Every profile passes final setup/hold, electrical, geometry DRC and connectivity
+checks. Tiny area differences are specific to this educational implementation.
+\end{frame}
+\begin{frame}{Architecture performance: identical added workloads}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Workload & Reference cycles & Profile 7 & Throughput gain\\
+\midrule
+One master, overlapping read/write & 457 & 264 & $+73.1\%$\\
+Two masters, one slave, mixed & 465 & 340 & $+36.8\%$\\
+One master, pending next write & 241 & 218 & $+10.6\%$\\
+One master, pending next read & 217 & 194 & $+11.9\%$\\
+Two masters, pipelined reads & 339 & 292 & $+16.1\%$\\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+\item The original fixed benchmark is unchanged: mostly the same cycle counts.
+\item Added workloads expose concurrency and pending-address handoff.
+\item Holding M0's response for 40 cycles: M1 read completes at cycle 14
+with EARLY, versus 52 in the reference; no response is overwritten.
+\end{itemize}
+\end{frame}
+\begin{frame}{Retained profiles and architecture trade-offs}
+\begin{itemize}
+\item Recommend profile 7 for general throughput; profile 3 keeps one total
+outstanding transaction; profile 6 is an area/queueing-latency alternative.
+\item Independent read/write changes ordering: wait for B before a dependent
+read of the written address. No coherency or atomicity is added.
+\item More concurrency can increase accepted-request queueing latency.
+Report request-VALID-to-completion latency as well as accepted-address latency.
+\item Profile 7 uses two more mapped flip-flops and has less setup margin
+than the reference, despite nearly identical cell area.
+\item Eight RTL profiles pass five seeds and exact fault assertions;
+profiles 0/3/6/7 also pass routed zero-delay gate regression.
+\item Baseline tests remain frozen. Split mode has a separate capacity-aware
+suite; it is not counted as passing incompatible one-total-capacity tests.
+\end{itemize}
+\end{frame}

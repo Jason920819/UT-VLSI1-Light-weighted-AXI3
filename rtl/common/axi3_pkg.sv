@@ -1,5 +1,15 @@
 // Shared wire-format contract for the restricted AXI3 baseline.
 package axi3_pkg;
+  // Experimental architecture controls: bit 0 handoff, bit 1 early release,
+  // bit 2 independent read/write admission. Zero preserves the reference.
+`ifdef AXI3_ARCH_PROFILE
+  localparam logic [2:0] ARCH_PROFILE = 3'(`AXI3_ARCH_PROFILE);
+`else
+  localparam logic [2:0] ARCH_PROFILE = 3'd0;
+`endif
+  localparam bit ARCH_FAST_HANDOFF = ARCH_PROFILE[0];
+  localparam bit ARCH_EARLY_RELEASE = ARCH_PROFILE[1];
+  localparam bit ARCH_SPLIT_RW = ARCH_PROFILE[2];
   localparam int unsigned NUM_MASTERS = 2;
   localparam int unsigned NUM_SLAVES = 2;
   localparam int unsigned ADDR_WIDTH = 32;

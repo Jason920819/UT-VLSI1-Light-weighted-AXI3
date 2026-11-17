@@ -13,7 +13,8 @@ module axi_interconnect_top (
   logic [1:0] aw_request, ar_request, aw_allow, ar_allow;
   logic [1:0] aw_accept, ar_accept, write_done, read_done, busy;
 
-  axi_master_tracker u_tracker (
+  axi_master_tracker #(.FAST_HANDOFF(axi3_pkg::ARCH_FAST_HANDOFF),
+                       .SPLIT_RW(axi3_pkg::ARCH_SPLIT_RW)) u_tracker (
     .clk(clk), .rst_n(rst_n), .aw_request_i(aw_request),
     .ar_request_i(ar_request), .aw_accept_i(aw_accept),
     .ar_accept_i(ar_accept), .write_done_i(write_done),

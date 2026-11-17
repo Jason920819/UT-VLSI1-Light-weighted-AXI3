@@ -9,5 +9,6 @@
 results/lrc_simulation/**/*.log -whitespace
 results/lrc_simulation/**/*.txt -whitespace
 results/lrc_implementation/** -whitespace
+results/lrc_architecture/** -whitespace
 experiments/patches/*.patch -whitespace
 docs/figures/*.svg -whitespace

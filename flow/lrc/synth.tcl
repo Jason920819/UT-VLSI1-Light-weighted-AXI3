@@ -20,6 +20,7 @@ foreach line [split [read $fp] \n] {
 close $fp
 set defines {SYNTHESIS}
 if {[info exists env(AXI3_MAX_BEATS)]} {lappend defines AXI3_MAX_BURST_BEATS=$env(AXI3_MAX_BEATS)}
+if {[info exists env(AXI3_ARCH_PROFILE)]} {lappend defines AXI3_ARCH_PROFILE=$env(AXI3_ARCH_PROFILE)}
 analyze -format sverilog -define $defines $sources
 elaborate axi_interconnect_top
 current_design axi_interconnect_top

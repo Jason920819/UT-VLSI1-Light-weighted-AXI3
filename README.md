@@ -97,3 +97,23 @@ no foundry signoff, achieved Fmax or power result is claimed.
 ```sh
 bash scripts/run_lrc_implementation.sh --clock-ns 6 --output /tmp/axi3-ppa
 ```
+
+## Architecture profiles
+
+The [architecture report](docs/lrc_architecture_report.md) measures fast
+handoff, early slave release and independent read/write admission, separately
+and in all eight combinations. Profile 7 improves the tested overlapping
+read/write workload by 73.1% and contended mixed throughput by 36.8%, at nearly
+the same area as A. Gains depend on workload; the original fixed benchmark
+is also preserved. Profile 0 remains the unconfigured compatibility default.
+
+```sh
+bash scripts/run_architecture.sh --profile 7 --coverage --output /tmp/axi3-arch7-rtl
+bash scripts/run_lrc_implementation.sh --arch-profile 7 --clock-ns 6 \
+  --output /tmp/axi3-arch7-ppa
+```
+
+Profile 3 keeps one total outstanding transaction per master. Profile 7 permits
+one read plus one write, so dependent read-after-write traffic must wait for B
+before issuing AR. The report documents other configuration choices, timing
+margin, queueing latency, coverage and reproducible routed gate checks.
