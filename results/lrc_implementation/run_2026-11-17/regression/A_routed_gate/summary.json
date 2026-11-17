@@ -1,0 +1,43 @@
+{
+  "netlist": "/tmp/axi3_lrc_artifacts_20261117/final_ppa/A/apr/routed.v",
+  "netlist_sha256": "4eae4df87321d63fa128aae3cfa4c7ebed3b2a7d23d5b501593d1ab2420ca5b7",
+  "mode": "zero-delay functional gate simulation",
+  "tests": [
+    {
+      "name": "compile",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "name": "seed_1",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "name": "seed_7",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "name": "seed_42",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "name": "seed_2026",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "name": "seed_920819",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "name": "benchmark",
+      "status": "PASS",
+      "returncode": 0
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,12 @@
+Tests
+
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 58.18  83.18  40.00  35.23  36.11  54.55 100.00 
+
+
+Total tests in report: 1
+-------------------------------------------------------------------------------
+Data from the following tests was used to generate this report
+/home/ecelrc/students/cc82986/side_project/axi3_feature_bursts/build/feature_disabled_regression/tb_axi_isolation/tb_axi_isolation_seed_1 
+

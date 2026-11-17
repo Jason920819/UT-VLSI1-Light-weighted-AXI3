@@ -8,3 +8,6 @@
 # Preserve original VCS/URG formatting in archived tool output.
 results/lrc_simulation/**/*.log -whitespace
 results/lrc_simulation/**/*.txt -whitespace
+results/lrc_implementation/** -whitespace
+experiments/patches/*.patch -whitespace
+docs/figures/*.svg -whitespace

@@ -1,0 +1,55 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer
+# command: vcs -full64 -sverilog -assert svaext+enable_hier -timescale=1ns/1ps -f rtl/files.f tb/axi_if_record_harness.sv tb/tb_axi_controls.sv -top tb_axi_controls -o /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls -Mdir=/home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls_csrc -cm line+cond+tgl+fsm+branch+assert -cm_dir /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls.vdb -cm_hier /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls_coverage.hier
+# returncode: 0
+# timed_out: False
+                         Chronologic VCS (TM)
+         Version T-2022.06_Full64 -- Tue Nov 17 03:30:39 2026
+
+                    Copyright (c) 1991 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Parsing design file 'rtl/common/axi3_pkg.sv'
+Parsing design file 'rtl/common/axi3_if.sv'
+Parsing design file 'rtl/common/axi_addr_decoder.sv'
+Parsing design file 'rtl/common/axi_arbiter.sv'
+Parsing design file 'rtl/common/axi_master_tracker.sv'
+Parsing design file 'rtl/read/axi_read_path.sv'
+Parsing design file 'rtl/write/axi_write_path.sv'
+Parsing design file 'rtl/axi_interconnect_top.sv'
+Parsing design file 'rtl/axi_interconnect_if_top.sv'
+Parsing design file 'tb/axi_if_record_harness.sv'
+Parsing design file 'tb/tb_axi_controls.sv'
+Top Level Modules:
+       tb_axi_controls
+
+Warning-[UII-L] Interface not instantiated
+rtl/common/axi3_if.sv, 5
+axi3_if
+  Interface 'axi3_if' defined in logic library 'work' is never instantiated in
+  design. It will be ignored.
+
+TimeScale is 1 ns / 1 ps
+VCS Coverage Metrics Release T-2022.06_Full64 Copyright (c) 1991-2022 by Synopsys Inc.
+Starting vcs inline pass...
+2 modules and 0 UDP read.
+recompiling package axi3_pkg
+recompiling module tb_axi_controls
+Both modules done.
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls ]; then chmod a-x /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls; fi
+g++  -o /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls      -rdynamic  -Wl,-rpath='$ORIGIN'/tb_axi_controls.daidir -Wl,-rpath=./tb_axi_controls.daidir -Wl,-rpath=/usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib -L/usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _2186603_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o           -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib/libBA.a -luclinative /usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive       ./../tb_axi_controls.daidir/vc_hdrs.o    /usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib/vcs_save_restore_new.o -ldl  -lc -lm -lpthread -ldl 
+/home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_controls up to date
+CPU time: .396 seconds to compile + .216 seconds to elab + .268 seconds to link

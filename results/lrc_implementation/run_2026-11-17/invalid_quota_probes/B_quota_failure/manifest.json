@@ -1,0 +1,47 @@
+{
+  "source_directory": "/home/ecelrc/students/cc82986/side_project/axi3_exp_routing",
+  "source_sha256": {
+    "rtl/common/axi3_pkg.sv": "04ddd73cdd344bddc413a39efec3538b7a4c043e41bd737cdb2071f1c06e3af1",
+    "rtl/common/axi3_if.sv": "9b77615164d89415f2de9f54cac6f85df3d42d16157facb27176e60048c19ee0",
+    "rtl/common/axi_addr_decoder.sv": "ef9439319b3deb561494290bda67c0ec6bc8ff896d44b1bf244c007a716f8d45",
+    "rtl/common/axi_arbiter.sv": "a14897e2f10169366c3693c6ec8dd7e87106dc4533e95bf85f8a499c36bdbfbd",
+    "rtl/common/axi_master_tracker.sv": "677aae5c0b75b3a12cc86912f340c00db6e3c66ed8ae89086be1e3c476c6529f",
+    "rtl/read/axi_read_path.sv": "b7867e3d1cc711e3678cc9ddc63ee994a9bdf4cf9e6f79dcb25daa15611ad8ec",
+    "rtl/write/axi_write_path.sv": "ddf827e9b582018c94214496b1cd93c003ab1a0cf1d5a858169e6622c5d966f8",
+    "rtl/axi_interconnect_top.sv": "3488246db12ee9aba3ec62e8f4a9a5f38590396c7b148ed4392eb60c4da06fba",
+    "rtl/axi_interconnect_if_top.sv": "e73dabeaceffc27c35bde9f99c672b5e4b1f9a10dc7621cdca755dd26a1b3a83",
+    "rtl/files.f": "0a9e2a8543641ac1b853f2f184fbc8ca73c511024db1d96282fbfea25c75dc81"
+  },
+  "clock_ns": 6.0,
+  "max_success_beats": 2,
+  "library_sha256": {
+    "gscl45nm.lib": "69c0641df1dc737e5c8dbd3950f2daf3b52c6e7767aa081e35e9b0739bf62d6f",
+    "gscl45nm.db": "4968d1dba7ff9911cc51dfac7d8ea8b94fbab59d2f862f0531d7c774fb0a5791",
+    "gscl45nm.lef": "491a1784f428792543ab26f610898d35340979b289145d4fa797c6eddd2825d2"
+  },
+  "flow_sha256": {
+    "synth.tcl": "06167ad7bd0947ac0ecffc959145da5e7770cd9ae6a0e889b1a834529ea23715",
+    "apr.tcl": "7df37359b67a9052d8c320dd15c54cd9db89c19b3679e6d0a6ca5e5ee8acb714"
+  },
+  "configuration": {
+    "corner": "typical, 1.1 V, 27 C",
+    "io_delay_ns": 0.2,
+    "output_load_pf": 0.005,
+    "clock_uncertainty_ns": 0.05,
+    "core_utilization": 0.45,
+    "core_margin_um": 12,
+    "local_cpus": 2,
+    "clock_tree_target_slew_ns": 0.15,
+    "rc": "Innovus basic default cap table + LEF resistance; not signoff",
+    "excluded_cells": [
+      "AOI21X1",
+      "AOI22X1",
+      "DFFSR",
+      "NAND2X1",
+      "NAND3X1",
+      "NOR2X1",
+      "TBUFX1"
+    ]
+  },
+  "stages": []
+}

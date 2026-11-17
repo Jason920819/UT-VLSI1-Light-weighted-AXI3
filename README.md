@@ -65,15 +65,35 @@ and its archived logs. A 10 ns simulation clock is not a timing result.
 
 ## LRC functional simulation
 
+This delivery retains optimization A (equivalent narrow address checking).
+The frozen baseline remains available at its tag; use candidate mode for this
+branch. The testbench and benchmark remain frozen.
+
 ```sh
-bash scripts/run_lrc_simulation.sh --coverage
+bash scripts/run_lrc_simulation.sh --candidate --coverage
 # Use a fresh destination when repeating; existing results are never overwritten.
-bash scripts/run_lrc_simulation.sh --coverage --output build/lrc_repeat \
+bash scripts/run_lrc_simulation.sh --candidate --coverage --output build/lrc_repeat \
   --archive results/lrc_simulation/run_repeat
 ```
 
 The wrapper loads `synopsys/2022`. VCS and its runtime need access to the LRC
 license server. The Python runner works with LRC's Python 3.6.8, preserves the
-frozen DUT/testbenches, checks baseline input hashes, uses VCS runtime seeds and
+testbenches, checks the frozen workload hashes, uses VCS runtime seeds and
 keeps all assertions enabled. Coverage is optional and uses VCS/URG; it requires
 the corresponding licenses. No synthesis, STA, power or physical flow is run.
+
+## LRC implementation and independent optimizations
+
+The [implementation report](docs/lrc_implementation_report.md) compares three
+independent RTL changes, their combination, and an optional four-beat feature.
+A reduces routed cell area by 10.54% at the shared 6 ns constraint without
+changing fixed-benchmark cycles. Actual DC/Innovus/VCS logs and hashes are in
+[results/lrc_implementation](results/lrc_implementation/README.md).
+The [experiment guide](experiments/README.md) reproduces each variant, including
+rejected changes. An [eight-slide PDF](docs/lrc_final_presentation.pdf) summarizes
+the results and limitations. The physical estimates use an educational RC model;
+no foundry signoff, achieved Fmax or power result is claimed.
+
+```sh
+bash scripts/run_lrc_implementation.sh --clock-ns 6 --output /tmp/axi3-ppa
+```

@@ -1,0 +1,339 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 10
+Design : axi_interconnect_top
+Version: T-2022.03-SP2
+Date   : Tue Nov 17 03:43:39 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_read_g_slave_0__u_arbiter_next_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_g_slave_0__u_arbiter_next_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_g_slave_0__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_read_g_slave_0__u_arbiter_next_q_reg/Q (DFFPOSX1)     0.10       0.10 f
+  U4424/Y (INVX1)                                         0.01       0.11 r
+  u_read_g_slave_0__u_arbiter_U20/Y (OAI21X1)             0.01       0.12 f
+  u_read_g_slave_0__u_arbiter_next_q_reg/D (DFFPOSX1)     0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_g_slave_0__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_write_g_slave_1__u_arbiter_next_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_write_g_slave_1__u_arbiter_next_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_write_g_slave_1__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_write_g_slave_1__u_arbiter_next_q_reg/Q (DFFPOSX1)
+                                                          0.10       0.10 f
+  U4430/Y (INVX1)                                         0.01       0.11 r
+  u_write_g_slave_1__u_arbiter_U20/Y (OAI21X1)            0.01       0.12 f
+  u_write_g_slave_1__u_arbiter_next_q_reg/D (DFFPOSX1)
+                                                          0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_write_g_slave_1__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_write_g_slave_0__u_arbiter_next_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_write_g_slave_0__u_arbiter_next_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_write_g_slave_0__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_write_g_slave_0__u_arbiter_next_q_reg/Q (DFFPOSX1)
+                                                          0.10       0.10 f
+  U4428/Y (INVX1)                                         0.01       0.11 r
+  u_write_g_slave_0__u_arbiter_U20/Y (OAI21X1)            0.01       0.12 f
+  u_write_g_slave_0__u_arbiter_next_q_reg/D (DFFPOSX1)
+                                                          0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_write_g_slave_0__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_read_g_slave_1__u_arbiter_next_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_g_slave_1__u_arbiter_next_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_g_slave_1__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_read_g_slave_1__u_arbiter_next_q_reg/Q (DFFPOSX1)     0.10       0.10 f
+  U4426/Y (INVX1)                                         0.01       0.11 r
+  u_read_g_slave_1__u_arbiter_U20/Y (OAI21X1)             0.01       0.12 f
+  u_read_g_slave_1__u_arbiter_next_q_reg/D (DFFPOSX1)     0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_g_slave_1__u_arbiter_next_q_reg/CLK (DFFPOSX1)
+                                                          0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_read_r_q_reg_0__data__0_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_r_q_reg_0__data__0_/CLK (DFFPOSX1)               0.00 #     0.00 r
+  u_read_r_q_reg_0__data__0_/Q (DFFPOSX1)                 0.10       0.10 f
+  U2937/Y (INVX1)                                         0.01       0.11 r
+  u_read_U3651/Y (OAI21X1)                                0.01       0.12 f
+  u_read_r_q_reg_0__data__0_/D (DFFPOSX1)                 0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_r_q_reg_0__data__0_/CLK (DFFPOSX1)               0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_read_r_q_reg_0__data__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_r_q_reg_0__data__1_/CLK (DFFPOSX1)               0.00 #     0.00 r
+  u_read_r_q_reg_0__data__1_/Q (DFFPOSX1)                 0.10       0.10 f
+  U2934/Y (INVX1)                                         0.01       0.11 r
+  u_read_U3650/Y (OAI21X1)                                0.01       0.12 f
+  u_read_r_q_reg_0__data__1_/D (DFFPOSX1)                 0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_r_q_reg_0__data__1_/CLK (DFFPOSX1)               0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_read_r_q_reg_0__data__2_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__2_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_r_q_reg_0__data__2_/CLK (DFFPOSX1)               0.00 #     0.00 r
+  u_read_r_q_reg_0__data__2_/Q (DFFPOSX1)                 0.10       0.10 f
+  U2931/Y (INVX1)                                         0.01       0.11 r
+  u_read_U3649/Y (OAI21X1)                                0.01       0.12 f
+  u_read_r_q_reg_0__data__2_/D (DFFPOSX1)                 0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_r_q_reg_0__data__2_/CLK (DFFPOSX1)               0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_read_r_q_reg_0__data__3_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__3_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_r_q_reg_0__data__3_/CLK (DFFPOSX1)               0.00 #     0.00 r
+  u_read_r_q_reg_0__data__3_/Q (DFFPOSX1)                 0.10       0.10 f
+  U2928/Y (INVX1)                                         0.01       0.11 r
+  u_read_U3648/Y (OAI21X1)                                0.01       0.12 f
+  u_read_r_q_reg_0__data__3_/D (DFFPOSX1)                 0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_r_q_reg_0__data__3_/CLK (DFFPOSX1)               0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_read_r_q_reg_0__data__4_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__4_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_r_q_reg_0__data__4_/CLK (DFFPOSX1)               0.00 #     0.00 r
+  u_read_r_q_reg_0__data__4_/Q (DFFPOSX1)                 0.10       0.10 f
+  U2925/Y (INVX1)                                         0.01       0.11 r
+  u_read_U3647/Y (OAI21X1)                                0.01       0.12 f
+  u_read_r_q_reg_0__data__4_/D (DFFPOSX1)                 0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_r_q_reg_0__data__4_/CLK (DFFPOSX1)               0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: u_read_r_q_reg_0__data__5_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__5_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_read_r_q_reg_0__data__5_/CLK (DFFPOSX1)               0.00 #     0.00 r
+  u_read_r_q_reg_0__data__5_/Q (DFFPOSX1)                 0.10       0.10 f
+  U2922/Y (INVX1)                                         0.01       0.11 r
+  u_read_U3646/Y (OAI21X1)                                0.01       0.12 f
+  u_read_r_q_reg_0__data__5_/D (DFFPOSX1)                 0.00       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.05       0.05
+  u_read_r_q_reg_0__data__5_/CLK (DFFPOSX1)               0.00       0.05 r
+  library hold time                                       0.00       0.05
+  data required time                                                 0.05
+  --------------------------------------------------------------------------
+  data required time                                                 0.05
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+1

@@ -1,0 +1,27 @@
+Dashboard
+
+Date: Tue Nov 17 03:45:50 2026
+
+User: cc82986
+
+Version: T-2022.06
+Command line: urg -dir /home/ecelrc/students/cc82986/side_project/axi3_feature_bursts/build/feature_disabled_regression/tb_axi_isolation.vdb -format both -report /home/ecelrc/students/cc82986/side_project/axi3_feature_bursts/build/feature_disabled_regression/tb_axi_isolation_coverage
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 58.18  83.18  40.00  35.23  36.11  54.55 100.00 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 58.18  83.18  40.00  35.23  36.11  54.55 100.00 tb_axi_isolation 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 59.19  85.56  40.51  35.82  36.11  57.14 100.00 
+

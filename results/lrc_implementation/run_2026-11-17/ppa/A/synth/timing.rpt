@@ -1,0 +1,1038 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nworst 2
+        -max_paths 20
+        -transition_time
+        -capacitance
+Design : axi_interconnect_top
+Version: T-2022.03-SP2
+Date   : Tue Nov 17 03:43:33 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__79_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2051/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2050/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1035/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__79_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__79_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__80_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2049/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2048/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1032/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__80_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__80_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__81_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2047/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2046/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1029/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__81_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__81_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__82_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2045/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2044/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1026/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__82_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__82_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__83_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2043/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2042/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1023/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__83_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__83_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__84_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2041/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2040/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1020/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__84_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__84_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__86_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2037/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2036/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1014/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__86_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__86_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__20_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1921/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1920/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1204/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__20_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__20_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__21_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1919/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1918/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1201/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__21_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__21_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__22_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1917/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1916/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1198/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__22_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__22_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2035/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2034/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1011/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__1_/D (DFFPOSX1)                 0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__1_/CLK (DFFPOSX1)                         0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__58_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U2031/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U2030/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1005/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__58_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__58_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__31_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U3/Y (INVX1)                                  0.09      0.50      0.42       3.84 r
+  u_read_U1961/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1960/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U900/Y (INVX1)                                0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__31_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__31_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__32_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1959/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1958/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U897/Y (INVX1)                                0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__32_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__32_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__33_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1957/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1956/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1258/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__33_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__33_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__36_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1951/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1950/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1249/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__36_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__36_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__37_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1949/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1948/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1246/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__37_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__37_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__39_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1945/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1944/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1240/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__39_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__39_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__41_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1941/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1940/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1234/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__41_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__41_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: u_read_r_q_reg_0__data__12_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.20       0.20 f
+  rst_n (in)                                    0.00      0.00      0.00       0.20 f
+  U893/Y (INVX1)                                0.00      0.00      0.00       0.20 r
+  U168/Y (INVX1)                                0.00      0.01      0.01       0.22 f
+  U85/Y (INVX1)                                 0.00      0.00      0.01       0.22 r
+  U46/Y (INVX1)                                 0.02      0.07      0.05       0.27 f
+  U1116/Y (AND2X1)                              0.00      0.02      0.04       0.32 f
+  U169/Y (AND2X1)                               0.00      0.02      0.05       0.37 f
+  U894/Y (AND2X1)                               0.01      0.03      0.04       0.41 f
+  U1115/Y (AND2X1)                              0.00      0.02      0.04       0.45 f
+  U171/Y (INVX1)                                0.01      0.01      0.02       0.47 r
+  U1114/Y (OR2X1)                               0.07      0.33      0.25       0.72 r
+  U1113/Y (INVX1)                               0.01      0.07      0.12       0.85 f
+  U167/Y (OR2X1)                                0.00      0.02      0.06       0.90 f
+  U84/Y (OR2X1)                                 0.01      0.05      0.07       0.98 f
+  U43/Y (INVX1)                                 0.24      1.18      0.78       1.76 r
+  U28/Y (INVX1)                                 0.00      0.46      0.19       1.94 f
+  U27/Y (INVX1)                                 0.07      0.38      0.34       2.29 r
+  u_read_U2558/Y (NOR3X1)                       0.01      0.10      0.14       2.43 f
+  U45/Y (INVX1)                                 0.24      1.17      0.79       3.22 r
+  U44/Y (INVX1)                                 0.00      0.46      0.19       3.41 f
+  U14/Y (INVX1)                                 0.09      0.50      0.42       3.84 r
+  u_read_U1937/Y (NOR3X1)                       0.00      0.48      0.15       3.99 f
+  u_read_U1936/Y (NOR3X1)                       0.00      0.05      0.14       4.13 r
+  U1228/Y (INVX1)                               0.00      0.01      0.02       4.15 f
+  u_read_r_q_reg_0__data__12_/D (DFFPOSX1)                0.01      0.00       4.15 f
+  data arrival time                                                            4.15
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_r_q_reg_0__data__12_/CLK (DFFPOSX1)                        0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.15
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.72
+
+
+1

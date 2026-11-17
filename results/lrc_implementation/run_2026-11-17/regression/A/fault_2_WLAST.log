@@ -1,0 +1,47 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation
+# command: /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation/build/candidate_regression/tb_axi_interconnect +SEED=1 +ntb_random_seed=1 -assert finish_maxfail=1 +FAULT=2 -cm line+cond+tgl+fsm+branch+assert -cm_dir /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation/build/candidate_regression/tb_axi_interconnect_faults.vdb -cm_name fault_2_WLAST
+# returncode: 0
+# timed_out: False
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:21 2026
+
+ VCS Coverage Metrics Release T-2022.06_Full64 Copyright (c) 1991-2022 by Synopsys Inc.
+INJECT fault=2: a matching AXI_PROTOCOL assertion must fire
+"rtl/write/axi_write_path.sv", 100: tb_axi_interconnect.dut.u_write.unnamed$$_6.unnamed$$_8: started at 115000ps failed at 115000ps
+	Offending '(m_req_i[m].w.last == (input_left_q[m] == 5'b1))'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/write/axi_write_path.sv", 100: tb_axi_interconnect.dut.u_write.unnamed$$_6.unnamed$$_8: at time 115000 ps
+AXI_PROTOCOL_WLAST: WLAST must match AWLEN
+"rtl/write/axi_write_path.sv", 100: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_6.unnamed$$_8: started at 115000ps failed at 115000ps
+	Offending '(m_req_i[m].w.last == (input_left_q[m] == 5'b1))'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/write/axi_write_path.sv", 100: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_6.unnamed$$_8: at time 115000 ps
+AXI_PROTOCOL_WLAST: WLAST must match AWLEN
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 115000 ps
+CPU Time:      0.270 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 03:21:37 2026

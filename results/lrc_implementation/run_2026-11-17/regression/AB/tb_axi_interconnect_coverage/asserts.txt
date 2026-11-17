@@ -1,0 +1,60 @@
+Assertions
+
+
+Assertions by Category
+           ASSERT PROPERTIES SEQUENCES
+Total          26          0         0
+Category 0     26          0         0
+
+-------------------------------------------------------------------------------
+
+Assertions by Severity
+           ASSERT PROPERTIES SEQUENCES
+Total          26          0         0
+Severity 0     26          0         0
+
+-------------------------------------------------------------------------------
+
+Summary for Assertions
+                 NUMBER PERCENT
+Total Number         26  100.00
+Uncovered             0    0.00
+Success              26  100.00
+Failure               0    0.00
+Incomplete            0    0.00
+Without Attempts      0    0.00
+
+-------------------------------------------------------------------------------
+
+Detail Report for Assertions
+
+Assertions Success:
+                                     ASSERTIONS                                     CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_axi_interconnect.dut.u_read.unnamed$$_5.unnamed$$_6                                     0        0     2308           2308        0          0
+tb_axi_interconnect.dut.u_read.unnamed$$_5.unnamed$$_7                                     0        0     2308           2308        0          0
+tb_axi_interconnect.dut.u_read.unnamed$$_5.unnamed$$_8                                     0        0     2308           2308        0          0
+tb_axi_interconnect.dut.u_write.unnamed$$_6.unnamed$$_7                                    0        0     3048           3048        0          0
+tb_axi_interconnect.dut.u_write.unnamed$$_6.unnamed$$_8                                    0        0     3048           3048        0          0
+tb_axi_interconnect.dut.u_write.unnamed$$_9.unnamed$$_10                                   0        0     1486           1486        0          0
+tb_axi_interconnect.dut.u_write.unnamed$$_9.unnamed$$_11                                   0        0     1486           1486        0          0
+tb_axi_interconnect.g_stability[0].unnamed$$_0                                             0        0    34800            270        0          0
+tb_axi_interconnect.g_stability[0].unnamed$$_1                                             0        0    34800            282        0          0
+tb_axi_interconnect.g_stability[0].unnamed$$_2                                             0        0    34800            367        0          0
+tb_axi_interconnect.g_stability[0].unnamed$$_3                                             0        0    34800           1798        0          0
+tb_axi_interconnect.g_stability[0].unnamed$$_4                                             0        0    34800           1377        0          0
+tb_axi_interconnect.g_stability[1].unnamed$$_0                                             0        0    34800            241        0          0
+tb_axi_interconnect.g_stability[1].unnamed$$_1                                             0        0    34800            220        0          0
+tb_axi_interconnect.g_stability[1].unnamed$$_2                                             0        0    34800            359        0          0
+tb_axi_interconnect.g_stability[1].unnamed$$_3                                             0        0    34800           2205        0          0
+tb_axi_interconnect.g_stability[1].unnamed$$_4                                             0        0    34800           2851        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.g_port[0].unnamed$$_0                          0        0        6              6        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.g_port[1].unnamed$$_0                          0        0        6              6        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_read.unnamed$$_5.unnamed$$_6          0        0     2308           2308        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_read.unnamed$$_5.unnamed$$_7          0        0     2308           2308        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_read.unnamed$$_5.unnamed$$_8          0        0     2308           2308        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_6.unnamed$$_7         0        0     3048           3048        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_6.unnamed$$_8         0        0     3048           3048        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_9.unnamed$$_10        0        0     1486           1486        0          0
+tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_9.unnamed$$_11        0        0     1486           1486        0          0
+
+

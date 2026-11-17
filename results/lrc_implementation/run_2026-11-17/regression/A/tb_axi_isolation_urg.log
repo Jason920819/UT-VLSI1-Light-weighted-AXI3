@@ -1,0 +1,25 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation
+# command: urg -dir /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation/build/candidate_regression/tb_axi_isolation.vdb -format both -report /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation/build/candidate_regression/tb_axi_isolation_coverage
+# returncode: 0
+# timed_out: False
+Note: Bumping stack limit from 8192 to unlimited Kbytes.
+URG Version T-2022.06                       Copyright (c) 1991 -  Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Note-[URG-RDG] Report directory generated
+  Report written to directory 
+  /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation/build/candidate_regression/tb_axi_isolation_coverage
+

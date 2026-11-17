@@ -1,0 +1,24 @@
+diff --git a/rtl/common/axi3_pkg.sv b/rtl/common/axi3_pkg.sv
+index ef80fe7..29fc7db 100644
+--- a/rtl/common/axi3_pkg.sv
++++ b/rtl/common/axi3_pkg.sv
+@@ -106,13 +106,14 @@ package axi3_pkg;
+     return ((addr & ADDR_MASK) == S0_BASE) || ((addr & ADDR_MASK) == S1_BASE);
+   endfunction
+   function automatic logic address_supported(input m_a_t a);
+-    logic [32:0] last_byte;
+-    last_byte = {1'b0,a.addr} + (({29'd0,a.len}+33'd1) << 4) - 33'd1;
++    // For mapped, 16-byte-aligned one/two-beat INCR requests, a
++    // two-beat burst crosses a 4 KiB boundary only at page offset FF0.
++    // Staying within that page also stays within the 64 KiB slave window
++    // and the mapped 32-bit address range. No wide end-address adder is needed.
+     return address_mapped(a.addr) && (a.len <= 4'd1) &&
+       (a.size == SIZE_FULL) && (a.burst == BURST_INCR) &&
+-      (a.addr[3:0] == 4'd0) && !last_byte[32] &&
+-      (last_byte[31:16] == a.addr[31:16]) &&
+-      (last_byte[31:12] == a.addr[31:12]);
++      (a.addr[3:0] == 4'd0) &&
++      !((a.len == 4'd1) && (a.addr[11:4] == 8'hff));
+   endfunction
+   function automatic logic [1:0] address_error(input m_a_t a);
+     // Unmapped start addresses are decode errors. Mapped but unsupported

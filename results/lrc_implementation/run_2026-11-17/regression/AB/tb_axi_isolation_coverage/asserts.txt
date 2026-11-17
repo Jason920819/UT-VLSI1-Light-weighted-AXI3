@@ -1,0 +1,41 @@
+Assertions
+
+
+Assertions by Category
+           ASSERT PROPERTIES SEQUENCES
+Total           7          0         0
+Category 0      7          0         0
+
+-------------------------------------------------------------------------------
+
+Assertions by Severity
+           ASSERT PROPERTIES SEQUENCES
+Total           7          0         0
+Severity 0      7          0         0
+
+-------------------------------------------------------------------------------
+
+Summary for Assertions
+                 NUMBER PERCENT
+Total Number          7  100.00
+Uncovered             0    0.00
+Success               7  100.00
+Failure               0    0.00
+Incomplete            0    0.00
+Without Attempts      0    0.00
+
+-------------------------------------------------------------------------------
+
+Detail Report for Assertions
+
+Assertions Success:
+                      ASSERTIONS                      CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_axi_isolation.dut.u_read.unnamed$$_5.unnamed$$_6          0        0        2              2        0          0
+tb_axi_isolation.dut.u_read.unnamed$$_5.unnamed$$_7          0        0        2              2        0          0
+tb_axi_isolation.dut.u_read.unnamed$$_5.unnamed$$_8          0        0        2              2        0          0
+tb_axi_isolation.dut.u_write.unnamed$$_6.unnamed$$_7         0        0        2              2        0          0
+tb_axi_isolation.dut.u_write.unnamed$$_6.unnamed$$_8         0        0        2              2        0          0
+tb_axi_isolation.dut.u_write.unnamed$$_9.unnamed$$_10        0        0        1              1        0          0
+tb_axi_isolation.dut.u_write.unnamed$$_9.unnamed$$_11        0        0        1              1        0          0
+
+

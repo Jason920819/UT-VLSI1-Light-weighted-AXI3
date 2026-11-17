@@ -36,3 +36,4 @@ urgReport/
 
 # Preserve compact, auditable LRC simulation logs only.
 !results/lrc_simulation/**/*.log
+!results/lrc_implementation/**/*.log

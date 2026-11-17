@@ -32,6 +32,8 @@ def main():
     parser.add_argument("--output", default="build/lrc_simulation")
     parser.add_argument("--coverage", action="store_true",
                         help="Collect DUT code/assertion coverage and run URG")
+    parser.add_argument("--candidate", action="store_true",
+                        help="Permit RTL changes while retaining frozen workload checks")
     parser.add_argument("--archive", help="Copy text logs, summary and URG text reports here")
     args = parser.parse_args()
     os.chdir(str(ROOT))
@@ -90,6 +92,12 @@ def main():
     manifest = json.loads((ROOT / "results/baseline_v1/manifest.json").read_text())
     hashes = {p: sha256(ROOT / p) for p in baseline["source_sha256"]}
     report["source_sha256"] = hashes
+    report["candidate_mode"] = args.candidate
+    report["checkout_commit"] = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], universal_newlines=True).strip()
+    report["working_tree_status"] = subprocess.check_output(
+        ["git", "status", "--porcelain"], universal_newlines=True)
+    (out/"rtl_changes.patch").write_bytes(subprocess.check_output(["git", "diff", "HEAD", "--", "rtl"]))
     report["runner_sha256"] = sha256(Path(__file__))
     mismatches = [p for p, h in baseline["source_sha256"].items() if hashes[p] != h]
     mismatches += [p for p, h in manifest["rtl_sha256"].items() if sha256(ROOT/p) != h]
@@ -97,9 +105,12 @@ def main():
     report["tag_input_mismatches"] = [p for p in hashes if hashlib.sha1(
         b"blob "+str(len((ROOT/p).read_bytes())).encode()+b"\0"+(ROOT/p).read_bytes()
     ).hexdigest() != tag_blobs[p]]
-    test("baseline_input_hashes", not mismatches and not report["tag_input_mismatches"],
-         mismatches=sorted(set(mismatches)))
-    if mismatches or report["tag_input_mismatches"]:
+    report["reference_input_differences"] = sorted(set(mismatches + report["tag_input_mismatches"]))
+    protected = [p for p in report["reference_input_differences"]
+                 if not (args.candidate and p.startswith("rtl/") and p.endswith(".sv"))]
+    test("frozen_workload_hashes" if args.candidate else "baseline_input_hashes",
+         not protected, mismatches=protected)
+    if protected:
         report["status"] = "FAIL"
         save()
         return 1
@@ -196,8 +207,13 @@ def main():
                 latency_definition=baseline["latency_definition"],
                 matches_frozen_reference=scenarios == baseline["scenarios"],
                 hardware_fmax=None, area=None, power=None)
+            workload_keys = ("name", "transactions", "reads", "writes", "transferred_beats")
+            workload_matches = (len(scenarios) == len(baseline["scenarios"]) and
+                all(all(a[k] == b[k] for k in workload_keys)
+                    for a, b in zip(scenarios, baseline["scenarios"])))
             test("benchmark", clean(output, rec) and "PASS deterministic benchmark" in output
-                 and scenarios == baseline["scenarios"], log=rec["log"])
+                 and workload_matches and (args.candidate or scenarios == baseline["scenarios"]),
+                 log=rec["log"])
         if args.coverage:
             output, rec = run([os.environ.get("URG", "urg"), "-dir", db,
                                "-format", "both", "-report", out/(top+"_coverage")],
@@ -210,7 +226,7 @@ def main():
     if args.archive:
         archive = (ROOT / args.archive).resolve()
         archive.mkdir(parents=True, exist_ok=False)
-        for path in list(out.glob("*.log"))+[out/"summary.json"]:
+        for path in list(out.glob("*.log"))+[out/"summary.json", out/"rtl_changes.patch"]:
             shutil.copy2(str(path), str(archive/path.name))
         for folder in out.glob("*_coverage"):
             target = archive / folder.name

@@ -1,0 +1,17 @@
+# command: ['/tmp/axi3_lrc_artifacts_20261117/gate_tests/baseline_routed_final/simv', '+BENCH', '+SEED=1', '+ntb_random_seed=1', '-assert', 'finish_maxfail=1']
+# returncode: 0
+Notice: timing checks disabled with +notimingcheck at compile-time
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:56 2026
+BENCH,single_master_1beat,32,272,16,16,80,96,32
+BENCH,single_master_2beat,32,336,16,16,112,128,64
+BENCH,parallel_slaves_2beat,64,336,32,32,224,256,128
+BENCH,contended_slave_2beat,64,344,32,32,224,264,128
+PASS deterministic benchmark
+$finish called from file "tb/tb_axi_interconnect.sv", line 495.
+$finish at simulation time             13080000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 13080000 ps
+CPU Time:      0.330 seconds;       Data structure size:   1.5Mb
+Tue Nov 17 03:56:40 2026

@@ -1,0 +1,113 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{booktabs}
+\setbeamertemplate{navigation symbols}{}
+\title[Lightweight AXI3]{Design and Implementation of a Lightweight AMBA 3 AXI Interconnect}
+\subtitle{Baseline, independent RTL experiments, and LRC implementation}
+\author[Group Project]{Geng-Yi Lee \and Chia-Sung Chang \and Andrade Alan \and Greyson Windham}
+\date{November 17, 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Baseline architecture and goal}
+\begin{itemize}
+\item Two masters, two slaves; separate registered read and write paths.
+\item 32-bit address, 128-bit data, 16 byte strobes; downstream ID includes master index.
+\item One outstanding transaction per master across read/write; per-slave arbitration.
+\item Baseline: aligned, full-width one/two-beat INCR bursts; complete error responses.
+\item Goal: reduce area while preserving functionality and transaction efficiency.
+\end{itemize}
+\begin{block}{Controlled reference}
+Frozen tag \texttt{baseline-v1.0.0}; independent patches on integrated commit
+\texttt{327a573}. DUT assertions, scoreboard and fixed benchmark are retained.
+\end{block}
+\end{frame}
+\begin{frame}{Verification: actual VCS runs}
+\begin{itemize}
+\item Controls, interface isolation, five seeds: 1, 7, 42, 2026, 920819.
+\item IDs, bursts, WSTRB, backpressure, fairness, capacity, errors and reset.
+\item Seven deliberate protocol violations must hit their specified assertions.
+\item Every optimization passes 22 runner checks, including four fixed benchmarks.
+\item A: 67,208,864 address-function equivalence cases pass.
+\item Baseline and A routed netlists pass zero-delay gate regression.
+\end{itemize}
+\begin{block}{Measurements}
+Latency: accepted AW/AR to B/final R handshake, in cycles. Throughput:
+accepted W/R beats $\times16$ divided by elapsed cycles; includes unstrobed lanes.
+\end{block}
+\end{frame}
+\begin{frame}{Independent optimization hypotheses}
+\begin{description}
+\item[A: narrow legality check] Replace 33-bit end-address arithmetic with the
+equivalent page-offset rule for the restricted baseline. No extra registers.
+\item[B: one-hot address selection] Rewrite wide AR/AW dynamic-owner muxes
+as masked selections. Same architecture and cycle behavior.
+\item[C: second read response slot] Add tail storage and push/pop control to
+remove the single-slot read bubble. Adds 270 flip-flops.
+\item[A+B] Test the combination separately; improvements need not add up.
+\end{description}
+\end{frame}
+\begin{frame}{Physical results and retained design}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Variant & Routed area (um$^2$) & Change & Setup WNS & Hold WNS\\
+\midrule
+Baseline & 19825.58 & --- & 0.040 ns & 0.093 ns\\
+A & 17735.32 & $-10.54\%$ & 0.138 ns & 0.100 ns\\
+B & 19977.16 & $+0.76\%$ & 0.001 ns & 0.072 ns\\
+C & 25706.85 & $+29.67\%$ & 0.067 ns & 0.089 ns\\
+A+B & 17768.64 & $-10.38\%$ & 0.038 ns & 0.067 ns\\
+\bottomrule
+\end{tabular}
+\begin{block}{Retain A alone}
+Same fixed-benchmark cycles; less area and better margin than A+B.
+All final variants: zero reported geometry DRC, connectivity, setup/hold,
+maximum-capacitance and transition violations in the shared 6 ns flow.
+\end{block}
+\end{frame}
+\begin{frame}{Why C is not retained by default}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Two-beat workload & Baseline cycles & C cycles\\
+\midrule
+Single master & 336 & 320\\
+Parallel slaves & 336 & 320\\
+Contended slave & 344 & 328\\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+\item Read latency improves from 7 to 6 cycles; write latency is unchanged.
+\item Aggregate throughput improves approximately 5\% in these workloads.
+\item Routed area increases 29.67\%: unattractive for the area-focused default.
+\item Preserve the patch for applications that prioritize read bandwidth.
+\end{itemize}
+\end{frame}
+\begin{frame}{Optional feature: four-beat INCR bursts}
+\begin{itemize}
+\item Package configuration selects maximum successful length, default 2, tested extension 4.
+\item Shared legality check validates the complete burst; existing beat counters suffice.
+\item Up to 64 bytes per transaction; no additional outstanding transactions.
+\item Cost vs A: $+11.94\%$ routed area; setup WNS falls to 0.065 ns.
+\item Longer slave occupancy can increase the competing master's wait.
+\item Five seeds, boundary/length errors, IDs/strobes/stalls/reset, seven exact
+faults and interface isolation pass. Default-off frozen regression also passes.
+\end{itemize}
+Four-beat benchmark: 464 / 464 / 476 cycles for single / parallel / contended
+traffic. It moves more data than the two-beat benchmark, so this is not a
+like-for-like speedup comparison.
+\end{frame}
+\begin{frame}{Evidence and practical limits}
+\begin{itemize}
+\item Actual LRC VCS, Design Compiler and Innovus runs; source/library hashes,
+commands, seeds and text logs are archived with reproduction scripts.
+\item Typical 1.1 V, 27 C FreePDK45; same constraints and usable cells for every variant.
+\item Basic default capacitance/LEF RC: educational comparison, not foundry signoff.
+\item No minimum-period sweep or power result; simulation clock is not hardware Fmax.
+\item A coverage: line 97.73\%, branch 87.88\%, toggle 69.95\%; remaining holes are disclosed.
+\item SDF annotation probe has unsupported hierarchy warnings and is not counted as pass.
+\item Delivery retains A, preserves rejected experiments, and separates the optional feature.
+\end{itemize}
+\end{frame}
+\end{document}

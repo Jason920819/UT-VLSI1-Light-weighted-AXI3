@@ -1,0 +1,27 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_exp_combined
+# command: /home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect +SEED=2026 +ntb_random_seed=2026 -assert finish_maxfail=1 -cm line+cond+tgl+fsm+branch+assert -cm_dir /home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb -cm_name tb_axi_interconnect_seed_2026
+# returncode: 0
+# timed_out: False
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:37 2026
+
+ VCS Coverage Metrics Release T-2022.06_Full64 Copyright (c) 1991-2022 by Synopsys Inc.
+FAIR PASS: 6 reads and 6 writes alternate under sustained direction requests
+TRAFFIC PASS addresses=414 writes=206 reads=208
+STALL COVERAGE AW=65 W=106 B=537 AR=81 R=524
+ERROR PASS addresses=605 writes=302 reads=303: lengths 1..16, no downstream error-request offers
+PASS seed=2026 cycles=6709: data, IDs, strobes, bursts, stalls, admission, legality, reset
+$finish called from file "tb/tb_axi_interconnect.sv", line 655.
+$finish at simulation time             67090000
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 67090000 ps
+CPU Time:      0.410 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 03:37:56 2026

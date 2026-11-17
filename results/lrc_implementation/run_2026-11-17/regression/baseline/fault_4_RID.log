@@ -1,0 +1,47 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/UT-VLSI1-Light-weighted-AXI3
+# command: /home/ecelrc/students/cc82986/side_project/UT-VLSI1-Light-weighted-AXI3/build/lrc_final/tb_axi_interconnect +SEED=1 +ntb_random_seed=1 -assert finish_maxfail=1 +FAULT=4 -cm line+cond+tgl+fsm+branch+assert -cm_dir /home/ecelrc/students/cc82986/side_project/UT-VLSI1-Light-weighted-AXI3/build/lrc_final/tb_axi_interconnect_faults.vdb -cm_name fault_4_RID
+# returncode: 0
+# timed_out: False
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 13 11:46 2026
+
+ VCS Coverage Metrics Release T-2022.06_Full64 Copyright (c) 1991-2022 by Synopsys Inc.
+INJECT fault=4: a matching AXI_PROTOCOL assertion must fire
+"rtl/read/axi_read_path.sv", 112: tb_axi_interconnect.dut.u_read.unnamed$$_5.unnamed$$_6: started at 105000ps failed at 105000ps
+	Offending '(s_rsp_i[s].r.id == {owner[s], address_q[owner[s]].id})'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/read/axi_read_path.sv", 112: tb_axi_interconnect.dut.u_read.unnamed$$_5.unnamed$$_6: at time 105000 ps
+AXI_PROTOCOL_RID: slave returned the wrong transaction ID
+"rtl/read/axi_read_path.sv", 112: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_read.unnamed$$_5.unnamed$$_6: started at 105000ps failed at 105000ps
+	Offending '(s_rsp_i[s].r.id == {owner[s], address_q[owner[s]].id})'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/read/axi_read_path.sv", 112: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_read.unnamed$$_5.unnamed$$_6: at time 105000 ps
+AXI_PROTOCOL_RID: slave returned the wrong transaction ID
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 105000 ps
+CPU Time:      0.270 seconds;       Data structure size:   0.6Mb
+Fri Nov 13 11:46:04 2026

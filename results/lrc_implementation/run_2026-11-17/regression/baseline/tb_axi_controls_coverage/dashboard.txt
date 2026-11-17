@@ -1,0 +1,27 @@
+Dashboard
+
+Date: Fri Nov 13 11:45:55 2026
+
+User: cc82986
+
+Version: T-2022.06
+Command line: urg -dir /home/ecelrc/students/cc82986/side_project/UT-VLSI1-Light-weighted-AXI3/build/lrc_final/tb_axi_controls.vdb -format both -report /home/ecelrc/students/cc82986/side_project/UT-VLSI1-Light-weighted-AXI3/build/lrc_final/tb_axi_controls_coverage
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 84.23  92.45  82.98  97.06  75.00  73.68 --     
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
+ 84.23  92.45  82.98  97.06  75.00  73.68 --     tb_axi_controls 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 84.23  92.45  82.98  97.06  75.00  73.68 --     
+

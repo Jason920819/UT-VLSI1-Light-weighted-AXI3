@@ -1,0 +1,835 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-17T09:37:45.935526Z",
+  "host": "kamek.ece.utexas.edu",
+  "platform": "Linux-4.18.0-553.183.1.el8_10.x86_64-x86_64-with-redhat-8.10-Ootpa",
+  "python": "3.6.8 (default, Nov  4 2026, 05:02:05) \n[GCC 8.5.0 20210514 (Red Hat 8.5.0-30)]",
+  "seeds": [
+    1,
+    7,
+    42,
+    2026,
+    920819
+  ],
+  "coverage_requested": true,
+  "tests": [
+    {
+      "name": "frozen_workload_hashes",
+      "status": "PASS",
+      "mismatches": []
+    },
+    {
+      "name": "tb_axi_controls_compile",
+      "status": "PASS",
+      "log": "tb_axi_controls_compile.log"
+    },
+    {
+      "name": "tb_axi_controls_seed_1",
+      "status": "PASS",
+      "seed": 1,
+      "log": "tb_axi_controls_seed_1.log"
+    },
+    {
+      "name": "tb_axi_controls_coverage_report",
+      "status": "PASS",
+      "log": "tb_axi_controls_urg.log"
+    },
+    {
+      "name": "tb_axi_isolation_compile",
+      "status": "PASS",
+      "log": "tb_axi_isolation_compile.log"
+    },
+    {
+      "name": "tb_axi_isolation_seed_1",
+      "status": "PASS",
+      "seed": 1,
+      "log": "tb_axi_isolation_seed_1.log"
+    },
+    {
+      "name": "tb_axi_isolation_coverage_report",
+      "status": "PASS",
+      "log": "tb_axi_isolation_urg.log"
+    },
+    {
+      "name": "tb_axi_interconnect_compile",
+      "status": "PASS",
+      "log": "tb_axi_interconnect_compile.log"
+    },
+    {
+      "name": "tb_axi_interconnect_seed_1",
+      "status": "PASS",
+      "seed": 1,
+      "log": "tb_axi_interconnect_seed_1.log",
+      "traffic": [
+        414,
+        206,
+        208
+      ],
+      "error_phase": [
+        605,
+        302,
+        303
+      ],
+      "stalls": [
+        58,
+        84,
+        550,
+        94,
+        520
+      ],
+      "completion": [
+        1,
+        6626
+      ]
+    },
+    {
+      "name": "tb_axi_interconnect_seed_7",
+      "status": "PASS",
+      "seed": 7,
+      "log": "tb_axi_interconnect_seed_7.log",
+      "traffic": [
+        414,
+        206,
+        208
+      ],
+      "error_phase": [
+        605,
+        302,
+        303
+      ],
+      "stalls": [
+        73,
+        116,
+        522,
+        76,
+        520
+      ],
+      "completion": [
+        7,
+        6719
+      ]
+    },
+    {
+      "name": "tb_axi_interconnect_seed_42",
+      "status": "PASS",
+      "seed": 42,
+      "log": "tb_axi_interconnect_seed_42.log",
+      "traffic": [
+        414,
+        206,
+        208
+      ],
+      "error_phase": [
+        605,
+        302,
+        303
+      ],
+      "stalls": [
+        65,
+        93,
+        541,
+        66,
+        540
+      ],
+      "completion": [
+        42,
+        6704
+      ]
+    },
+    {
+      "name": "tb_axi_interconnect_seed_2026",
+      "status": "PASS",
+      "seed": 2026,
+      "log": "tb_axi_interconnect_seed_2026.log",
+      "traffic": [
+        414,
+        206,
+        208
+      ],
+      "error_phase": [
+        605,
+        302,
+        303
+      ],
+      "stalls": [
+        65,
+        106,
+        537,
+        81,
+        524
+      ],
+      "completion": [
+        2026,
+        6709
+      ]
+    },
+    {
+      "name": "tb_axi_interconnect_seed_920819",
+      "status": "PASS",
+      "seed": 920819,
+      "log": "tb_axi_interconnect_seed_920819.log",
+      "traffic": [
+        414,
+        206,
+        208
+      ],
+      "error_phase": [
+        605,
+        302,
+        303
+      ],
+      "stalls": [
+        81,
+        131,
+        522,
+        91,
+        527
+      ],
+      "completion": [
+        920819,
+        6734
+      ]
+    },
+    {
+      "name": "fault_1_WID",
+      "status": "PASS",
+      "seed": 1,
+      "expected_assertion": "AXI_PROTOCOL_WID",
+      "observed_assertions": [
+        "WID",
+        "WID"
+      ],
+      "log": "fault_1_WID.log",
+      "simulator_returncode": 0
+    },
+    {
+      "name": "fault_2_WLAST",
+      "status": "PASS",
+      "seed": 1,
+      "expected_assertion": "AXI_PROTOCOL_WLAST",
+      "observed_assertions": [
+        "WLAST",
+        "WLAST"
+      ],
+      "log": "fault_2_WLAST.log",
+      "simulator_returncode": 0
+    },
+    {
+      "name": "fault_3_BID",
+      "status": "PASS",
+      "seed": 1,
+      "expected_assertion": "AXI_PROTOCOL_BID",
+      "observed_assertions": [
+        "BID",
+        "BID"
+      ],
+      "log": "fault_3_BID.log",
+      "simulator_returncode": 0
+    },
+    {
+      "name": "fault_4_RID",
+      "status": "PASS",
+      "seed": 1,
+      "expected_assertion": "AXI_PROTOCOL_RID",
+      "observed_assertions": [
+        "RID",
+        "RID"
+      ],
+      "log": "fault_4_RID.log",
+      "simulator_returncode": 0
+    },
+    {
+      "name": "fault_5_RLAST",
+      "status": "PASS",
+      "seed": 1,
+      "expected_assertion": "AXI_PROTOCOL_RLAST",
+      "observed_assertions": [
+        "RLAST",
+        "RLAST"
+      ],
+      "log": "fault_5_RLAST.log",
+      "simulator_returncode": 0
+    },
+    {
+      "name": "fault_6_BRESP",
+      "status": "PASS",
+      "seed": 1,
+      "expected_assertion": "AXI_PROTOCOL_BRESP",
+      "observed_assertions": [
+        "BRESP",
+        "BRESP"
+      ],
+      "log": "fault_6_BRESP.log",
+      "simulator_returncode": 0
+    },
+    {
+      "name": "fault_7_RRESP",
+      "status": "PASS",
+      "seed": 1,
+      "expected_assertion": "AXI_PROTOCOL_RRESP",
+      "observed_assertions": [
+        "RRESP",
+        "RRESP"
+      ],
+      "log": "fault_7_RRESP.log",
+      "simulator_returncode": 0
+    },
+    {
+      "name": "benchmark",
+      "status": "PASS",
+      "log": "benchmark.log"
+    },
+    {
+      "name": "tb_axi_interconnect_coverage_report",
+      "status": "PASS",
+      "log": "tb_axi_interconnect_urg.log"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "vcs",
+        "-ID"
+      ],
+      "log": "tool_version.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.2815222730860114
+    },
+    {
+      "command": [
+        "gcc",
+        "--version"
+      ],
+      "log": "compiler_version.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.0021436468232423067
+    },
+    {
+      "command": [
+        "vcs",
+        "-full64",
+        "-sverilog",
+        "-assert",
+        "svaext+enable_hier",
+        "-timescale=1ns/1ps",
+        "-f",
+        "rtl/files.f",
+        "tb/axi_if_record_harness.sv",
+        "tb/tb_axi_controls.sv",
+        "-top",
+        "tb_axi_controls",
+        "-o",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls",
+        "-Mdir=/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls_csrc",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls.vdb",
+        "-cm_hier",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls_coverage.hier"
+      ],
+      "log": "tb_axi_controls_compile.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 1.8655789371114224
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls.vdb",
+        "-cm_name",
+        "tb_axi_controls_seed_1"
+      ],
+      "log": "tb_axi_controls_seed_1.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.3617391379084438
+    },
+    {
+      "command": [
+        "urg",
+        "-dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls.vdb",
+        "-format",
+        "both",
+        "-report",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_controls_coverage"
+      ],
+      "log": "tb_axi_controls_urg.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.48649367317557335
+    },
+    {
+      "command": [
+        "vcs",
+        "-full64",
+        "-sverilog",
+        "-assert",
+        "svaext+enable_hier",
+        "-timescale=1ns/1ps",
+        "-f",
+        "rtl/files.f",
+        "tb/axi_if_record_harness.sv",
+        "tb/tb_axi_isolation.sv",
+        "-top",
+        "tb_axi_isolation",
+        "-o",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation",
+        "-Mdir=/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation_csrc",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation.vdb",
+        "-cm_hier",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation_coverage.hier"
+      ],
+      "log": "tb_axi_isolation_compile.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 1.9535697631072253
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation.vdb",
+        "-cm_name",
+        "tb_axi_isolation_seed_1"
+      ],
+      "log": "tb_axi_isolation_seed_1.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.3868192050140351
+    },
+    {
+      "command": [
+        "urg",
+        "-dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation.vdb",
+        "-format",
+        "both",
+        "-report",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_isolation_coverage"
+      ],
+      "log": "tb_axi_isolation_urg.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.5563643330242485
+    },
+    {
+      "command": [
+        "vcs",
+        "-full64",
+        "-sverilog",
+        "-assert",
+        "svaext+enable_hier",
+        "-timescale=1ns/1ps",
+        "-f",
+        "rtl/files.f",
+        "tb/axi_if_record_harness.sv",
+        "tb/tb_axi_interconnect.sv",
+        "-top",
+        "tb_axi_interconnect",
+        "-o",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "-Mdir=/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_csrc",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-cm_hier",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_coverage.hier"
+      ],
+      "log": "tb_axi_interconnect_compile.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.311801938805729
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-cm_name",
+        "tb_axi_interconnect_seed_1"
+      ],
+      "log": "tb_axi_interconnect_seed_1.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.5287737371399999
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=7",
+        "+ntb_random_seed=7",
+        "-assert",
+        "finish_maxfail=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-cm_name",
+        "tb_axi_interconnect_seed_7"
+      ],
+      "log": "tb_axi_interconnect_seed_7.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.49857896799221635
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=42",
+        "+ntb_random_seed=42",
+        "-assert",
+        "finish_maxfail=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-cm_name",
+        "tb_axi_interconnect_seed_42"
+      ],
+      "log": "tb_axi_interconnect_seed_42.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.4967591839376837
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=2026",
+        "+ntb_random_seed=2026",
+        "-assert",
+        "finish_maxfail=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-cm_name",
+        "tb_axi_interconnect_seed_2026"
+      ],
+      "log": "tb_axi_interconnect_seed_2026.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.49815005413256586
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=920819",
+        "+ntb_random_seed=920819",
+        "-assert",
+        "finish_maxfail=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-cm_name",
+        "tb_axi_interconnect_seed_920819"
+      ],
+      "log": "tb_axi_interconnect_seed_920819.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.49254306498914957
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+FAULT=1",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_faults.vdb",
+        "-cm_name",
+        "fault_1_WID"
+      ],
+      "log": "fault_1_WID.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.370982927037403
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+FAULT=2",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_faults.vdb",
+        "-cm_name",
+        "fault_2_WLAST"
+      ],
+      "log": "fault_2_WLAST.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.3614086371380836
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+FAULT=3",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_faults.vdb",
+        "-cm_name",
+        "fault_3_BID"
+      ],
+      "log": "fault_3_BID.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.36044550919905305
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+FAULT=4",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_faults.vdb",
+        "-cm_name",
+        "fault_4_RID"
+      ],
+      "log": "fault_4_RID.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.3524814478587359
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+FAULT=5",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_faults.vdb",
+        "-cm_name",
+        "fault_5_RLAST"
+      ],
+      "log": "fault_5_RLAST.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.359226664993912
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+FAULT=6",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_faults.vdb",
+        "-cm_name",
+        "fault_6_BRESP"
+      ],
+      "log": "fault_6_BRESP.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.3634861009195447
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+FAULT=7",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_faults.vdb",
+        "-cm_name",
+        "fault_7_RRESP"
+      ],
+      "log": "fault_7_RRESP.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.3588956189341843
+    },
+    {
+      "command": [
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect",
+        "+SEED=1",
+        "+ntb_random_seed=1",
+        "-assert",
+        "finish_maxfail=1",
+        "+BENCH",
+        "-cm",
+        "line+cond+tgl+fsm+branch+assert",
+        "-cm_dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-cm_name",
+        "benchmark"
+      ],
+      "log": "benchmark.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.38936540810391307
+    },
+    {
+      "command": [
+        "urg",
+        "-dir",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect.vdb",
+        "-format",
+        "both",
+        "-report",
+        "/home/ecelrc/students/cc82986/side_project/axi3_exp_combined/build/regression/tb_axi_interconnect_coverage"
+      ],
+      "log": "tb_axi_interconnect_urg.log",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.6420724368654191
+    }
+  ],
+  "status": "PASS",
+  "source": {
+    "repository": "Jason920819/UT-VLSI1-Light-weighted-AXI3",
+    "source_branch": "baseline/axi3-v1",
+    "source_commit": "6470dc03908be2f28f6806bda0736ee13345aa9f",
+    "baseline_tag": "baseline-v1.0.0",
+    "tag_object": "ccc1c6c78682f37ab04a65986326b69600c01dcf",
+    "tag_commit": "2a1e8b627bee7cbfbe5aaac0ace28c454c413d0d"
+  },
+  "source_sha256": {
+    "rtl/common/axi3_pkg.sv": "c72d9b1aa79c9f95367953d4bd661baaf4666276e3557364c48b2506aca45efa",
+    "rtl/common/axi3_if.sv": "9b77615164d89415f2de9f54cac6f85df3d42d16157facb27176e60048c19ee0",
+    "rtl/common/axi_addr_decoder.sv": "ef9439319b3deb561494290bda67c0ec6bc8ff896d44b1bf244c007a716f8d45",
+    "rtl/common/axi_arbiter.sv": "a14897e2f10169366c3693c6ec8dd7e87106dc4533e95bf85f8a499c36bdbfbd",
+    "rtl/common/axi_master_tracker.sv": "677aae5c0b75b3a12cc86912f340c00db6e3c66ed8ae89086be1e3c476c6529f",
+    "rtl/read/axi_read_path.sv": "b7867e3d1cc711e3678cc9ddc63ee994a9bdf4cf9e6f79dcb25daa15611ad8ec",
+    "rtl/write/axi_write_path.sv": "ddf827e9b582018c94214496b1cd93c003ab1a0cf1d5a858169e6622c5d966f8",
+    "rtl/axi_interconnect_top.sv": "3488246db12ee9aba3ec62e8f4a9a5f38590396c7b148ed4392eb60c4da06fba",
+    "rtl/axi_interconnect_if_top.sv": "e73dabeaceffc27c35bde9f99c672b5e4b1f9a10dc7621cdca755dd26a1b3a83",
+    "rtl/files.f": "0a9e2a8543641ac1b853f2f184fbc8ca73c511024db1d96282fbfea25c75dc81",
+    "tb/tb_axi_interconnect.sv": "92a6cefbe87ab7b8f33bfbbe7cdd823a5a8c5fd715c07aa928d4a18dd4beb65c",
+    "tb/axi_if_record_harness.sv": "332c5f2bfadb20ac7b5c0b88ca5de7c1455bb3d19673a8d88a3ce94df28dcd1b",
+    "scripts/run_regression.py": "d3515707357c5e2da177d183e187b5d5ca6d72cc0f623b04daba2b3947300f9e"
+  },
+  "candidate_mode": true,
+  "checkout_commit": "327a5736187d0206e9cf7e5b874063c2ce95fd91",
+  "working_tree_status": " M rtl/common/axi3_pkg.sv\n M rtl/read/axi_read_path.sv\n M rtl/write/axi_write_path.sv\n M scripts/run_lrc_simulation.py\n?? flow/\n",
+  "runner_sha256": "f8cda203547740596736db292ef04a6fef9282a96ccdc40f536608a6eb6901fb",
+  "tag_input_mismatches": [
+    "rtl/common/axi3_pkg.sv",
+    "rtl/read/axi_read_path.sv",
+    "rtl/write/axi_write_path.sv"
+  ],
+  "reference_input_differences": [
+    "rtl/common/axi3_pkg.sv",
+    "rtl/read/axi_read_path.sv",
+    "rtl/write/axi_write_path.sv"
+  ],
+  "tool_version": "vcs script version : T-2022.06\nmachine name = kamek.ece.utexas.edu \nmachine type = linux64 \nmachine os = Linux 4.18.0-553.183.1.el8_10.x86_64  \nThe FLEXlm host ID of this machine is \"f40270db5d1f e4434bc586d3 e4434bc586d2 e4434bc586d0 e4434bc586d0 e4434bc586d0\"\nCompiler version = VCS T-2022.06_Full64\nVCS Build Date = May 31 2022 20:26:29\nIf you need to renew your license, please email this information to your\nAccount Manager. To obtain contact information for your Account Manager\nplease email pass@synopsys.com\n",
+  "environment": {
+    "VCS_HOME": "/usr/local/packages/synopsys_2022/vcs/T-2022.06/",
+    "VCS_TARGET_ARCH": "linux64",
+    "LM_LICENSE_FILE": "/usr/local/packages/synopsys_2022/key",
+    "SNPSLMD_LICENSE_FILE": "/usr/local/packages/synopsys_2022/key"
+  },
+  "benchmark": {
+    "scenarios": [
+      {
+        "name": "single_master_1beat",
+        "transactions": 32,
+        "cycles": 272,
+        "reads": 16,
+        "writes": 16,
+        "read_latency_cycles": 5.0,
+        "write_latency_cycles": 6.0,
+        "transferred_beats": 32,
+        "bytes_per_cycle": 1.8823529411764706
+      },
+      {
+        "name": "single_master_2beat",
+        "transactions": 32,
+        "cycles": 336,
+        "reads": 16,
+        "writes": 16,
+        "read_latency_cycles": 7.0,
+        "write_latency_cycles": 8.0,
+        "transferred_beats": 64,
+        "bytes_per_cycle": 3.0476190476190474
+      },
+      {
+        "name": "parallel_slaves_2beat",
+        "transactions": 64,
+        "cycles": 336,
+        "reads": 32,
+        "writes": 32,
+        "read_latency_cycles": 7.0,
+        "write_latency_cycles": 8.0,
+        "transferred_beats": 128,
+        "bytes_per_cycle": 6.095238095238095
+      },
+      {
+        "name": "contended_slave_2beat",
+        "transactions": 64,
+        "cycles": 344,
+        "reads": 32,
+        "writes": 32,
+        "read_latency_cycles": 7.0,
+        "write_latency_cycles": 8.25,
+        "transferred_beats": 128,
+        "bytes_per_cycle": 5.953488372093023
+      }
+    ],
+    "simulation_clock_period_ns": 10,
+    "latency_definition": "upstream address handshake to upstream final response handshake",
+    "matches_frozen_reference": true,
+    "hardware_fmax": null,
+    "area": null,
+    "power": null
+  },
+  "finished_utc": "2026-11-17T09:38:00.441335Z"
+}

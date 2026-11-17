@@ -1,0 +1,9 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation
+# command: gcc --version
+# returncode: 0
+# timed_out: False
+gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-31)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+

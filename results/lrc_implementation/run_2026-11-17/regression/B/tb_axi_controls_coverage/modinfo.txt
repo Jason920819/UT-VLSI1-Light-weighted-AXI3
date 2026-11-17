@@ -1,0 +1,773 @@
+===============================================================================
+Module : axi_master_tracker
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 81.52  90.48  80.00  95.45  75.00  66.67 --     
+
+Source File(s) : 
+
+/home/ecelrc/students/cc82986/side_project/axi3_exp_routing/rtl/common/axi_master_tracker.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                    
+ 81.52  90.48  80.00  95.45  75.00  66.67 --     tb_axi_controls.tracker 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : axi_master_tracker
+
+             Line No.   Total   Covered  Percent
+TOTAL                       42       38    90.48
+ALWAYS             27       21       19    90.48
+ALWAYS             27       21       19    90.48
+
+26                          always_ff @(posedge clk) begin
+27         1/1                if (!rst_n) begin
+28         1/1                  state_q[m] <= IDLE;
+29         1/1                  prefer_read_q[m] <= 1'b0;
+30                            end
+31         1/1                else case (state_q[m])
+32                              IDLE: begin
+33                                // Only an idle tie uses this preference. A later opposite request
+34                                // cannot cancel a reservation or change a stalled address offer.
+35         1/1                    if (aw_request_i[m] && ar_request_i[m])
+36         1/1                      state_q[m] <= prefer_read_q[m] ? READ_RESERVED : WRITE_RESERVED;
+37         1/2     ==>            else if (aw_request_i[m]) state_q[m] <= WRITE_RESERVED;
+38         2/2                    else if (ar_request_i[m]) state_q[m] <= READ_RESERVED;
+                        MISSING_ELSE
+39                              end
+40         2/2                  WRITE_RESERVED: if (aw_accept_i[m]) state_q[m] <= WRITE_ACTIVE;
+                   ==>  MISSING_ELSE
+41         1/1                  WRITE_ACTIVE: if (write_done_i[m]) begin
+42         1/1                    state_q[m] <= IDLE;
+43         1/1                    prefer_read_q[m] <= 1'b1;
+44                              end
+                   ==>  MISSING_ELSE
+45         2/2                  READ_RESERVED: if (ar_accept_i[m]) state_q[m] <= READ_ACTIVE;
+                        MISSING_ELSE
+46         1/1                  READ_ACTIVE: if (read_done_i[m]) begin
+47         1/1                    state_q[m] <= IDLE;
+48         1/1                    prefer_read_q[m] <= 1'b0;
+49                              end
+                   ==>  MISSING_ELSE
+50         0/1     ==>          default: state_q[m] <= IDLE;
+***repeat 1
+27         1/1                if (!rst_n) begin
+28         1/1                  state_q[m] <= IDLE;
+29         1/1                  prefer_read_q[m] <= 1'b0;
+30                            end
+31         1/1                else case (state_q[m])
+32                              IDLE: begin
+33                                // Only an idle tie uses this preference. A later opposite request
+34                                // cannot cancel a reservation or change a stalled address offer.
+35         1/1                    if (aw_request_i[m] && ar_request_i[m])
+36         1/1                      state_q[m] <= prefer_read_q[m] ? READ_RESERVED : WRITE_RESERVED;
+37         1/2     ==>            else if (aw_request_i[m]) state_q[m] <= WRITE_RESERVED;
+38         2/2                    else if (ar_request_i[m]) state_q[m] <= READ_RESERVED;
+                        MISSING_ELSE
+39                              end
+40         2/2                  WRITE_RESERVED: if (aw_accept_i[m]) state_q[m] <= WRITE_ACTIVE;
+                   ==>  MISSING_ELSE
+41         1/1                  WRITE_ACTIVE: if (write_done_i[m]) begin
+42         1/1                    state_q[m] <= IDLE;
+43         1/1                    prefer_read_q[m] <= 1'b1;
+44                              end
+                   ==>  MISSING_ELSE
+45         2/2                  READ_RESERVED: if (ar_accept_i[m]) state_q[m] <= READ_ACTIVE;
+                        MISSING_ELSE
+46         1/1                  READ_ACTIVE: if (read_done_i[m]) begin
+47         1/1                    state_q[m] <= IDLE;
+48         1/1                    prefer_read_q[m] <= 1'b0;
+49                              end
+                   ==>  MISSING_ELSE
+50         0/1     ==>          default: state_q[m] <= IDLE;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : axi_master_tracker
+
+               Total   Covered  Percent
+Conditions         40       32    80.00
+Logical            40       32    80.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       35
+ EXPRESSION (aw_request_i[0] && ar_request_i[0])
+             -------1-------    -------2-------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       36
+ EXPRESSION (prefer_read_q[0] ? READ_RESERVED : WRITE_RESERVED)
+             --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       35
+ EXPRESSION (aw_request_i[1] && ar_request_i[1])
+             -------1-------    -------2-------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       36
+ EXPRESSION (prefer_read_q[1] ? READ_RESERVED : WRITE_RESERVED)
+             --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       21
+ EXPRESSION (rst_n && ((state_q[0] == WRITE_RESERVED) || (state_q[0] == WRITE_ACTIVE)))
+             --1--    --------------------------------2-------------------------------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       21
+ SUB-EXPRESSION ((state_q[0] == WRITE_RESERVED) || (state_q[0] == WRITE_ACTIVE))
+                 ---------------1--------------    --------------2-------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       23
+ EXPRESSION (rst_n && ((state_q[0] == READ_RESERVED) || (state_q[0] == READ_ACTIVE)))
+             --1--    -------------------------------2------------------------------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       23
+ SUB-EXPRESSION ((state_q[0] == READ_RESERVED) || (state_q[0] == READ_ACTIVE))
+                 --------------1--------------    -------------2-------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       25
+ EXPRESSION (rst_n && (state_q[0] != IDLE))
+             --1--    ----------2---------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       21
+ EXPRESSION (rst_n && ((state_q[1] == WRITE_RESERVED) || (state_q[1] == WRITE_ACTIVE)))
+             --1--    --------------------------------2-------------------------------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       21
+ SUB-EXPRESSION ((state_q[1] == WRITE_RESERVED) || (state_q[1] == WRITE_ACTIVE))
+                 ---------------1--------------    --------------2-------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       23
+ EXPRESSION (rst_n && ((state_q[1] == READ_RESERVED) || (state_q[1] == READ_ACTIVE)))
+             --1--    -------------------------------2------------------------------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       23
+ SUB-EXPRESSION ((state_q[1] == READ_RESERVED) || (state_q[1] == READ_ACTIVE))
+                 --------------1--------------    -------------2-------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       25
+ EXPRESSION (rst_n && (state_q[1] != IDLE))
+             --1--    ----------2---------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : axi_master_tracker
+                Total Covered Percent 
+Totals          12    11      91.67   
+Total Bits      44    42      95.45   
+Total Bits 0->1 22    22      100.00  
+Total Bits 1->0 22    20      90.91   
+
+                            
+Ports          11 10 90.91  
+Port Bits      40 38 95.00  
+Port Bits 0->1 20 20 100.00 
+Port Bits 1->0 20 18 90.00  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      4 4 100.00 
+Signal Bits 0->1 2 2 100.00 
+Signal Bits 1->0 2 2 100.00 
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk               Yes    Yes         Yes         INPUT     
+rst_n             Yes    Yes         Yes         INPUT     
+aw_request_i[1:0] Yes    Yes         Yes         INPUT     
+ar_request_i[1:0] No     No          Yes         INPUT     
+aw_accept_i[1:0]  Yes    Yes         Yes         INPUT     
+ar_accept_i[1:0]  Yes    Yes         Yes         INPUT     
+write_done_i[1:0] Yes    Yes         Yes         INPUT     
+read_done_i[1:0]  Yes    Yes         Yes         INPUT     
+aw_allow_o[1:0]   Yes    Yes         Yes         OUTPUT    
+ar_allow_o[1:0]   Yes    Yes         Yes         OUTPUT    
+busy_o[1:0]       Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                   Toggle Toggle 1->0 Toggle 0->1 
+prefer_read_q[1:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+FSM Coverage for Module : axi_master_tracker
+Summary for FSM :: state_q_0
+            Total Covered Percent                         
+States      5     5       100.00  (Not included in score) 
+Transitions 8     6       75.00                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: state_q_0
+-------------------------------------------------------------------------------
+states         Line No. Covered 
+IDLE           28       Covered 
+READ_ACTIVE    45       Covered 
+READ_RESERVED  36       Covered 
+WRITE_ACTIVE   40       Covered 
+WRITE_RESERVED 36       Covered 
+
+transitions                  Line No. Covered     
+IDLE->READ_RESERVED          36       Covered     
+IDLE->WRITE_RESERVED         36       Covered     
+READ_ACTIVE->IDLE            28       Covered     
+READ_RESERVED->IDLE          28       Not Covered 
+READ_RESERVED->READ_ACTIVE   45       Covered     
+WRITE_ACTIVE->IDLE           28       Covered     
+WRITE_RESERVED->IDLE         28       Not Covered 
+WRITE_RESERVED->WRITE_ACTIVE 40       Covered     
+
+Summary for FSM :: state_q_1
+            Total Covered Percent                         
+States      5     5       100.00  (Not included in score) 
+Transitions 8     6       75.00                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: state_q_1
+-------------------------------------------------------------------------------
+states         Line No. Covered 
+IDLE           28       Covered 
+READ_ACTIVE    45       Covered 
+READ_RESERVED  36       Covered 
+WRITE_ACTIVE   40       Covered 
+WRITE_RESERVED 36       Covered 
+
+transitions                  Line No. Covered     
+IDLE->READ_RESERVED          36       Covered     
+IDLE->WRITE_RESERVED         36       Covered     
+READ_ACTIVE->IDLE            28       Covered     
+READ_RESERVED->IDLE          28       Not Covered 
+READ_RESERVED->READ_ACTIVE   45       Covered     
+WRITE_ACTIVE->IDLE           28       Covered     
+WRITE_RESERVED->IDLE         28       Not Covered 
+WRITE_RESERVED->WRITE_ACTIVE 40       Covered     
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : axi_master_tracker
+         Line No. Total Covered Percent 
+Branches          30    20      66.67   
+IF       27       15    10      66.67   
+IF       27       15    10      66.67   
+
+
+27               if (!rst_n) begin
+                 -1-  
+28                 state_q[m] <= IDLE;
+                   ==>
+29                 prefer_read_q[m] <= 1'b0;
+30               end
+31               else case (state_q[m])
+                      -2-  
+32                 IDLE: begin
+33                   // Only an idle tie uses this preference. A later opposite request
+34                   // cannot cancel a reservation or change a stalled address offer.
+35                   if (aw_request_i[m] && ar_request_i[m])
+                     -3-  
+36                     state_q[m] <= prefer_read_q[m] ? READ_RESERVED : WRITE_RESERVED;
+                                                      -4-  
+                                                      ==>  
+                                                      ==>  
+37                   else if (aw_request_i[m]) state_q[m] <= WRITE_RESERVED;
+                          -5-  
+                     ==>
+38                   else if (ar_request_i[m]) state_q[m] <= READ_RESERVED;
+                          -6-  
+                     ==>
+                     MISSING_ELSE
+                     ==>
+39                 end
+40                 WRITE_RESERVED: if (aw_accept_i[m]) state_q[m] <= WRITE_ACTIVE;
+                                   -7-  
+                   ==>
+                   MISSING_ELSE
+                   ==>
+41                 WRITE_ACTIVE: if (write_done_i[m]) begin
+                                 -8-  
+42                   state_q[m] <= IDLE;
+                     ==>
+43                   prefer_read_q[m] <= 1'b1;
+44                 end
+                   MISSING_ELSE
+                   ==>
+45                 READ_RESERVED: if (ar_accept_i[m]) state_q[m] <= READ_ACTIVE;
+                                  -9-  
+                   ==>
+                   MISSING_ELSE
+                   ==>
+46                 READ_ACTIVE: if (read_done_i[m]) begin
+                                -10-  
+47                   state_q[m] <= IDLE;
+                     ==>
+48                   prefer_read_q[m] <= 1'b0;
+49                 end
+                   MISSING_ELSE
+                   ==>
+50                 default: state_q[m] <= IDLE;
+                   ==>
+
+Branches:
+
+-1- -2-             -3- -4- -5- -6- -7- -8- -9- -10- Status      
+1   -               -   -   -   -   -   -   -   -    Covered     
+0   IDLE            1   1   -   -   -   -   -   -    Covered     
+0   IDLE            1   0   -   -   -   -   -   -    Covered     
+0   IDLE            0   -   1   -   -   -   -   -    Not Covered 
+0   IDLE            0   -   0   1   -   -   -   -    Covered     
+0   IDLE            0   -   0   0   -   -   -   -    Covered     
+0   WRITE_RESERVED  -   -   -   -   1   -   -   -    Covered     
+0   WRITE_RESERVED  -   -   -   -   0   -   -   -    Not Covered 
+0   WRITE_ACTIVE    -   -   -   -   -   1   -   -    Covered     
+0   WRITE_ACTIVE    -   -   -   -   -   0   -   -    Not Covered 
+0   READ_RESERVED   -   -   -   -   -   -   1   -    Covered     
+0   READ_RESERVED   -   -   -   -   -   -   0   -    Covered     
+0   READ_ACTIVE     -   -   -   -   -   -   -   1    Covered     
+0   READ_ACTIVE     -   -   -   -   -   -   -   0    Not Covered 
+0   default         -   -   -   -   -   -   -   -    Not Covered 
+
+
+27               if (!rst_n) begin
+                 -1-  
+28                 state_q[m] <= IDLE;
+                   ==>
+29                 prefer_read_q[m] <= 1'b0;
+30               end
+31               else case (state_q[m])
+                      -2-  
+32                 IDLE: begin
+33                   // Only an idle tie uses this preference. A later opposite request
+34                   // cannot cancel a reservation or change a stalled address offer.
+35                   if (aw_request_i[m] && ar_request_i[m])
+                     -3-  
+36                     state_q[m] <= prefer_read_q[m] ? READ_RESERVED : WRITE_RESERVED;
+                                                      -4-  
+                                                      ==>  
+                                                      ==>  
+37                   else if (aw_request_i[m]) state_q[m] <= WRITE_RESERVED;
+                          -5-  
+                     ==>
+38                   else if (ar_request_i[m]) state_q[m] <= READ_RESERVED;
+                          -6-  
+                     ==>
+                     MISSING_ELSE
+                     ==>
+39                 end
+40                 WRITE_RESERVED: if (aw_accept_i[m]) state_q[m] <= WRITE_ACTIVE;
+                                   -7-  
+                   ==>
+                   MISSING_ELSE
+                   ==>
+41                 WRITE_ACTIVE: if (write_done_i[m]) begin
+                                 -8-  
+42                   state_q[m] <= IDLE;
+                     ==>
+43                   prefer_read_q[m] <= 1'b1;
+44                 end
+                   MISSING_ELSE
+                   ==>
+45                 READ_RESERVED: if (ar_accept_i[m]) state_q[m] <= READ_ACTIVE;
+                                  -9-  
+                   ==>
+                   MISSING_ELSE
+                   ==>
+46                 READ_ACTIVE: if (read_done_i[m]) begin
+                                -10-  
+47                   state_q[m] <= IDLE;
+                     ==>
+48                   prefer_read_q[m] <= 1'b0;
+49                 end
+                   MISSING_ELSE
+                   ==>
+50                 default: state_q[m] <= IDLE;
+                   ==>
+
+Branches:
+
+-1- -2-             -3- -4- -5- -6- -7- -8- -9- -10- Status      
+1   -               -   -   -   -   -   -   -   -    Covered     
+0   IDLE            1   1   -   -   -   -   -   -    Covered     
+0   IDLE            1   0   -   -   -   -   -   -    Covered     
+0   IDLE            0   -   1   -   -   -   -   -    Not Covered 
+0   IDLE            0   -   0   1   -   -   -   -    Covered     
+0   IDLE            0   -   0   0   -   -   -   -    Covered     
+0   WRITE_RESERVED  -   -   -   -   1   -   -   -    Covered     
+0   WRITE_RESERVED  -   -   -   -   0   -   -   -    Not Covered 
+0   WRITE_ACTIVE    -   -   -   -   -   1   -   -    Covered     
+0   WRITE_ACTIVE    -   -   -   -   -   0   -   -    Not Covered 
+0   READ_RESERVED   -   -   -   -   -   -   1   -    Covered     
+0   READ_RESERVED   -   -   -   -   -   -   0   -    Covered     
+0   READ_ACTIVE     -   -   -   -   -   -   -   1    Covered     
+0   READ_ACTIVE     -   -   -   -   -   -   -   0    Not Covered 
+0   default         -   -   -   -   -   -   -   -    Not Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_axi_controls.tracker
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 81.52  90.48  80.00  95.45  75.00  66.67 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 81.52  90.48  80.00  95.45  75.00  66.67 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME               
+ 81.52  90.48  80.00  95.45  75.00  66.67 --     axi_master_tracker 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
+--     --     --     --     --     --     --     tb_axi_controls 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : axi_arbiter
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 100.00 100.00 --     100.00 --     
+
+Source File(s) : 
+
+/home/ecelrc/students/cc82986/side_project/axi3_exp_routing/rtl/common/axi_arbiter.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+100.00 100.00 100.00 100.00 --     100.00 --     tb_axi_controls.arb 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : axi_arbiter
+
+             Line No.   Total   Covered  Percent
+TOTAL                       11       11   100.00
+ALWAYS             17       11       11   100.00
+
+16                        always_ff @(posedge clk) begin
+17         1/1              if (!rst_n) begin
+18         1/1                owner_q <= 1'b0;
+19         1/1                valid_q <= 1'b0;
+20         1/1                next_q <= 1'b0;
+21         1/1              end else if (valid_q) begin
+22                            // Rotate only after the final response, never on an address or data beat.
+23         1/1                if (release_i) begin
+24         1/1                  valid_q <= 1'b0;
+25         1/1                  next_q <= ~owner_q;
+26                            end
+                        MISSING_ELSE
+27         1/1              end else if (|request_i) begin
+28         1/1                owner_q <= request_i[next_q] ? next_q : ~next_q;
+29         1/1                valid_q <= 1'b1;
+30                          end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : axi_arbiter
+
+               Total   Covered  Percent
+Conditions          7        7   100.00
+Logical             7        7   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       28
+ EXPRESSION (request_i[next_q] ? next_q : ((~next_q)))
+             --------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       14
+ EXPRESSION (rst_n && valid_q)
+             --1--    ---2---
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       15
+ EXPRESSION (owner_valid_o ? ((2'b1 << owner_q)) : 2'b0)
+             ------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : axi_arbiter
+                Total Covered Percent 
+Totals          10    10      100.00  
+Total Bits      24    24      100.00  
+Total Bits 0->1 12    12      100.00  
+Total Bits 1->0 12    12      100.00  
+
+                            
+Ports          7  7  100.00 
+Port Bits      18 18 100.00 
+Port Bits 0->1 9  9  100.00 
+Port Bits 1->0 9  9  100.00 
+
+                            
+Signals          3 3 100.00 
+Signal Bits      6 6 100.00 
+Signal Bits 0->1 3 3 100.00 
+Signal Bits 1->0 3 3 100.00 
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+rst_n          Yes    Yes         Yes         INPUT     
+request_i[1:0] Yes    Yes         Yes         INPUT     
+release_i      Yes    Yes         Yes         INPUT     
+grant_o[1:0]   Yes    Yes         Yes         OUTPUT    
+owner_o        Yes    Yes         Yes         OUTPUT    
+owner_valid_o  Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+        Toggle Toggle 1->0 Toggle 0->1 
+owner_q Yes    Yes         Yes         
+valid_q Yes    Yes         Yes         
+next_q  Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : axi_arbiter
+         Line No. Total Covered Percent 
+Branches          8     8       100.00  
+TERNARY  15       2     2       100.00  
+IF       17       6     6       100.00  
+
+
+15           assign grant_o = owner_valid_o ? (2'b01 << owner_q) : 2'b00;
+                                            -1-  
+                                            ==>  
+                                            ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+17             if (!rst_n) begin
+               -1-  
+18               owner_q <= 1'b0;
+                 ==>
+19               valid_q <= 1'b0;
+20               next_q <= 1'b0;
+21             end else if (valid_q) begin
+                        -2-  
+22               // Rotate only after the final response, never on an address or data beat.
+23               if (release_i) begin
+                 -3-  
+24                 valid_q <= 1'b0;
+                   ==>
+25                 next_q <= ~owner_q;
+26               end
+                 MISSING_ELSE
+                 ==>
+27             end else if (|request_i) begin
+                        -4-  
+28               owner_q <= request_i[next_q] ? next_q : ~next_q;
+                                              -5-  
+                                              ==>  
+                                              ==>  
+29               valid_q <= 1'b1;
+30             end
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- -4- -5- Status  
+1   -   -   -   -   Covered 
+0   1   1   -   -   Covered 
+0   1   0   -   -   Covered 
+0   0   -   1   1   Covered 
+0   0   -   1   0   Covered 
+0   0   -   0   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_axi_controls.arb
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 100.00 100.00 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 100.00 100.00 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
+100.00 100.00 100.00 100.00 --     100.00 --     axi_arbiter 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
+--     --     --     --     --     --     --     tb_axi_controls 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : tb_axi_controls
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+Source File(s) : 
+
+/home/ecelrc/students/cc82986/side_project/axi3_exp_routing/tb/tb_axi_controls.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
+--     --     --     --     --     --     --     tb_axi_controls 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_axi_controls
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 84.23  92.45  82.98  97.06  75.00  73.68 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
+--     --     --     --     --     --     --     tb_axi_controls 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+100.00 100.00 100.00 100.00 --     100.00 --     arb     
+ 81.52  90.48  80.00  95.45  75.00  66.67 --     tracker 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
