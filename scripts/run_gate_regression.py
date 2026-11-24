@@ -12,6 +12,8 @@ def main():
  p.add_argument('--netlist',required=True)
  p.add_argument('--output',required=True)
  p.add_argument('--sdf',help='Enable maximum-delay SDF and cell timing checks')
+ p.add_argument('--profile',type=int,choices=range(8),default=0)
+ p.add_argument('--benchmark-only',action='store_true',help='Run only the frozen benchmark, not shared-capacity scenarios')
  a=p.parse_args();os.chdir(str(ROOT))
  net=Path(a.netlist).resolve();out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False)
  source=net.read_text();source,n=re.subn(r'\bmodule\s+axi_interconnect_top\b','module axi_interconnect_top_mapped',source,count=1)
@@ -56,7 +58,7 @@ def main():
   print(tests[-1],flush=True)
   if not ok: raise RuntimeError(name+' failed; see '+str(out))
  cmd=['vcs','-full64','-sverilog','-assert','svaext+enable_hier',
-      '-timescale=1ns/1ps','rtl/common/axi3_pkg.sv','rtl/common/axi3_if.sv',
+      '-timescale=1ns/1ps','+define+AXI3_ARCH_PROFILE='+str(a.profile),'rtl/common/axi3_pkg.sv','rtl/common/axi3_if.sv',
       '/usr/local/packages/FreePDK45/osu_soc/lib/files/gscl45nm.v',out/'mapped_renamed.v',out/'adapter.sv',
       'rtl/axi_interconnect_if_top.sv','tb/axi_if_record_harness.sv','tb/tb_axi_interconnect.sv',
       '-top','tb_axi_interconnect','-o',out/'simv','-Mdir='+str(out/'csrc')]
@@ -64,10 +66,10 @@ def main():
   cmd += [out/'annotate.sv','-top','gate_sdf_annotation','+neg_tchk']
  else:
   cmd += ['+nospecify','+notimingcheck']
- report=dict(netlist=str(net),netlist_sha256=hashlib.sha256(net.read_bytes()).hexdigest(),mode='maximum-delay SDF gate simulation' if a.sdf else 'zero-delay functional gate simulation',tests=tests,status='RUNNING')
+ report=dict(netlist=str(net),netlist_sha256=hashlib.sha256(net.read_bytes()).hexdigest(),mode='maximum-delay SDF gate simulation' if a.sdf else 'zero-delay functional gate simulation',profile=a.profile,scope='frozen benchmark only' if a.benchmark_only else 'shared-capacity suite',tests=tests,status='RUNNING')
  try:
   run(cmd,'compile','CPU time:')
-  for seed in [1,7,42,2026,920819]:
+  for seed in ([] if a.benchmark_only else [1,7,42,2026,920819]):
    run([out/'simv','+SEED='+str(seed),'+ntb_random_seed='+str(seed),'-assert','finish_maxfail=1'],'seed_'+str(seed),'PASS seed=')
   run([out/'simv','+BENCH','+SEED=1','+ntb_random_seed=1','-assert','finish_maxfail=1'],'benchmark','PASS deterministic benchmark')
   report['status']='PASS'

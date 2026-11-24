@@ -28,8 +28,14 @@ def main():
     p.add_argument("--profile", type=int, choices=range(8), required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--coverage", action="store_true")
+    p.add_argument("--source", help="Read immutable RTL from this checkout; keep this runner and workload")
+    p.add_argument("--baseline", action="store_true", help="Original baseline has no architecture controls")
+    p.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
+    p.add_argument("--final", action="store_true", help="Run additional directed checks and common measured workloads")
     p.add_argument("--netlist", help="Run zero-delay mapped/routed gate functionality; not SDF timing")
     a = p.parse_args()
+    assert not a.baseline or a.profile == 0
+    src = Path(a.source).resolve() if a.source else ROOT
     os.chdir(str(ROOT))
     out = Path(a.output).resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -49,14 +55,33 @@ def main():
     source = source.replace(marker, "    reset_fabric();\n" +
                             (ROOT / "tb/architecture/entry.svh").read_text() +
                             "\n    if (fault != 0) fault_test();")
+    if a.baseline:
+        source = source.replace("  import axi3_pkg::*;", "  import axi3_pkg::*;\n" +
+            "  localparam int ARCH_PROFILE=0;\n  localparam bit ARCH_SPLIT_RW=0, ARCH_EARLY_RELEASE=0, ARCH_FAST_HANDOFF=0;")
+    if a.final:
+        source = source.replace("  // Each slave accepts", (ROOT/"tb/final/observer.svh").read_text()+"\n  // Each slave accepts", 1)
+        source = source.replace("    cycle <= cycle+1;", "    final_observe();\n    cycle <= cycle+1;", 1)
+        source = source.replace("cycle > 60000", "cycle > 2000000")
+        source = source.replace("  task automatic arch_wstream", (ROOT/"tb/final/tasks.svh").read_text()+"\n  task automatic arch_wstream", 1)
+        source = source.replace("    arch_overlap_cycles=0;", "    final_init();\n    if ($test$plusargs(\"FINAL_TEST\")) final_test();\n    if ($test$plusargs(\"FINAL_BENCH\")) final_bench();\n    arch_overlap_cycles=0;", 1)
+    if a.final:
+        for old,new in [
+            ("!force_aw_stall && (benchmark || ($urandom_range(0,3) != 0))", "!force_aw_stall && (benchmark || (final_mode ? final_gate(s,0,cycle):($urandom_range(0,3) != 0)))"),
+            ("!force_ar_stall && (benchmark || ($urandom_range(0,3) != 0))", "!force_ar_stall && (benchmark || (final_mode ? final_gate(s,1,cycle):($urandom_range(0,3) != 0)))"),
+            ("wb[s] && (benchmark || ($urandom_range(0,3) != 0))", "wb[s] && (benchmark || (final_mode ? final_gate(s,2,cycle):($urandom_range(0,3) != 0)))"),
+            ("!sp[s].rvalid && (benchmark || ($urandom_range(0,3) != 0))", "!sp[s].rvalid && (benchmark || (final_mode ? final_gate(s,3,cycle):($urandom_range(0,3) != 0)))")]:
+            assert old in source
+            source=source.replace(old,new)
     generated = out / "tb_arch_generated.sv"
     generated.write_text(source)
-    report = dict(profile=a.profile, seeds=SEEDS, status="RUNNING", tests=[], commands=[],
+    report = dict(profile=a.profile, seeds=a.seeds, baseline=a.baseline, status="RUNNING", tests=[], commands=[],
                   reference_commit="6f6a4efaba8e7e7a56d3232e106e77614069f609",
-                  source_sha256={n: sha(ROOT/n) for n in (ROOT/"rtl/files.f").read_text().splitlines() if n.strip()},
+                  source_sha256={n: sha(src/n) for n in (src/"rtl/files.f").read_text().splitlines() if n.strip()},
                   frozen_testbench_sha256=sha(ROOT/"tb/tb_axi_interconnect.sv"),
                   generated_testbench_sha256=sha(generated), runner_sha256=sha(Path(__file__)),
                   supplementary_sha256={str(f.relative_to(ROOT)): sha(f) for f in sorted((ROOT/"tb/architecture").glob("*"))})
+    report["source_commit"] = subprocess.check_output(["git","-C",str(src),"rev-parse","HEAD"],universal_newlines=True).strip()
+    report["final_workload_sha256"] = {str(f.relative_to(ROOT)):sha(f) for f in sorted((ROOT/"tb/final").glob("*"))} if a.final else {}
     report["checkout_commit"] = subprocess.check_output(["git","rev-parse","HEAD"],universal_newlines=True).strip()
     (out/"rtl_changes.patch").write_bytes(subprocess.check_output(["git","diff","HEAD","--","rtl"]))
 
@@ -96,8 +121,10 @@ def main():
         return output
 
     defines = ["+define+AXI3_ARCH_PROFILE="+str(a.profile)]
+    filelist=out/"rtl.f"
+    filelist.write_text("\n".join(str(src/n) for n in (src/"rtl/files.f").read_text().splitlines() if n.strip())+"\n")
     base = ["vcs", "-full64", "-sverilog", "-assert", "svaext+enable_hier",
-            "-timescale=1ns/1ps"] + defines + ["-f", "rtl/files.f"]
+            "-timescale=1ns/1ps"] + defines + ["-f", filelist]
     if a.netlist:
         assert not a.coverage, "Gate coverage is outside this runner's RTL coverage scope"
         netlist=Path(a.netlist).resolve()
@@ -146,6 +173,9 @@ def main():
         for top, inputs in [("tb_arch_controls",["tb/architecture/tb_arch_controls.sv"]),
                             ("tb_axi_isolation",[out/"tb_gate_isolation.sv" if a.netlist else "tb/tb_axi_isolation.sv"]),
                             ("tb_axi_interconnect",["tb/axi_if_record_harness.sv",generated])]:
+            if a.baseline and top=="tb_arch_controls":
+                top="tb_axi_controls"
+                inputs=["tb/tb_axi_controls.sv"]
             exe = out / top
             cmd = base + inputs + ["-top",top,"-o",exe,"-Mdir="+str(out/(top+"_csrc"))]
             if a.coverage and top=="tb_axi_interconnect":
@@ -154,7 +184,7 @@ def main():
             run(cmd,top+"_compile","CPU time:")
             if top!="tb_axi_interconnect":
                 run([exe,"+ntb_random_seed=1","-assert","finish_maxfail=1"],top,
-                    "PASS architecture controls" if top=="tb_arch_controls" else "PASS isolation:")
+                    "PASS architecture controls" if top=="tb_arch_controls" else ("PASS controls:" if top=="tb_axi_controls" else "PASS isolation:"))
         exe=out/"tb_axi_interconnect"
         # Use the unmodified baseline monitor for injected malformed traffic;
         # the supplementary scoreboard also rejects bad WID/LAST and could
@@ -164,9 +194,15 @@ def main():
                   "-top","tb_axi_interconnect","-o",frozen,"-Mdir="+str(out/"frozen_csrc")],
             "frozen_compile","CPU time:")
         cov = ["-cm","line+cond+tgl+fsm+branch+assert","-cm_dir",out/"positive.vdb"] if a.coverage else []
-        for seed in SEEDS:
+        for seed in a.seeds:
             run([exe,"+ARCH_TEST","+SEED="+str(seed),"+ntb_random_seed="+str(seed),"-assert","finish_maxfail=1"]+
                 cov+(["-cm_name","seed_"+str(seed)] if a.coverage else []),"seed_"+str(seed),"PASS architecture seed=")
+        if a.final:
+            for seed in a.seeds:
+                run([exe,"+FINAL_TEST","+SEED="+str(seed),"+ntb_random_seed="+str(seed),"-assert","finish_maxfail=1"],
+                    "final_seed_"+str(seed),"PASS final directed")
+            run([exe,"+FINAL_BENCH","+BENCH","+SEED=1","+ntb_random_seed=1","-assert","finish_maxfail=1"],
+                "final_benchmark","PASS final benchmark")
         output=run([exe,"+ARCH_BENCH","+BENCH","+SEED=1","+ntb_random_seed=1","-assert","finish_maxfail=1"]+
                    cov+(["-cm_name","benchmark"] if a.coverage else []),"architecture_benchmark","PASS architecture benchmark")
         report["benchmark"]=[]
@@ -196,7 +232,7 @@ def main():
         for observed,expected in zip(report["fixed_benchmark"],reference["scenarios"]):
             assert all(observed[k]==expected[k] for k in ["name","transactions","reads","writes","transferred_beats"])
         if not a.profile & 4:
-            for seed in SEEDS:
+            for seed in a.seeds:
                 run([frozen,"+SEED="+str(seed),"+ntb_random_seed="+str(seed),"-assert","finish_maxfail=1"],
                     "frozen_seed_"+str(seed),"PASS seed=")
         else:

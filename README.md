@@ -1,4 +1,4 @@
-# Lightweight AXI3 Interconnect - Baseline v1
+# Lightweight AXI3 Interconnect - Final selectable architecture
 
 Functional, deliberately conservative 2-master x 2-slave AXI3 **restricted subset**.
 The frozen reference is the annotated tag `baseline-v1.0.0`; develop optimizations
@@ -10,6 +10,21 @@ The fabric provides 32-bit addresses, 128-bit data, 1/2-beat INCR bursts,
 master, independent read/write slave slots, two levels of round-robin scheduling,
 registered channel storage, and complete error responses for rejected requests.
 It contains no CPU, DMA or memory macro; those are external endpoints.
+
+## Final profile 7 delivery
+
+Select **FAST + EARLY + SPLIT** with:
+
+```sh
+bash scripts/build_profile7.sh build/final_profile7
+```
+
+The raw RTL still defaults to A/profile 0. Profile 3 preserves one total
+transaction per master; profile 7 allows one read plus one write. Wait for B
+before offering a dependent AR. The frozen baseline tag remains unchanged.
+See [final validation and fair comparison](docs/final_optimization_validation.md)
+for measured results, test capabilities, evidence and limitations. Historical
+baseline descriptions below describe the baseline contract.
 
 ## Start here
 
