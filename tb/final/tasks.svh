@@ -21,7 +21,7 @@
     logic [127:0] data;
     logic [15:0] mask;
     for(int b=0;b<limit;b++) begin
-      if(f_stress) repeat((index+b+seed)%4) @(negedge clk);
+      if(f_stress) repeat(final_delay(m,s,4,index,b,3)) @(negedge clk);
       data={32'(index),32'(m*17+s),32'(id),32'(b+seed)}; mask=final_mask(k);
       driver_req[m].w={2'(id),data,mask,(b==beats-1)}; driver_req[m].wvalid=1;
       do @(posedge clk); while(!mp[m].wready);
@@ -40,7 +40,7 @@
   task automatic final_write(input int m,s,index,beats,id,k);
     final_aw(m,s,index,beats,id);
     final_w(m,s,index,beats,id,k,beats);
-    if(f_stress) repeat((index+seed)%5) @(negedge clk);
+    if(f_stress) repeat(final_delay(m,s,5,index,0,4)) @(negedge clk);
     final_b(m,id);
   endtask
   task automatic final_ar(input int m,s,index,beats,id);
@@ -51,7 +51,7 @@
   endtask
   task automatic final_r(input int m,s,index,beats,id);
     for(int b=0;b<beats;b++) begin
-      if(f_stress) repeat((index+b+seed)%5) @(negedge clk);
+      if(f_stress) repeat(final_delay(m,s,6,index,b,4)) @(negedge clk);
       driver_req[m].rready=1;
       do @(posedge clk); while(!mp[m].rvalid);
       if(mp[m].r.id!=2'(id) || mp[m].r.resp!=(id%2 ? RESP_DECERR:RESP_OKAY) ||
@@ -241,11 +241,19 @@
     end
     benchmark=0; f_stress=1; stage="bounded independent-channel stress";
     for(int s=0;s<2;s++) begin
+      f_phase=200+s; reset_fabric();
       fork final_stream(0,s,0,40); final_stream(0,s,1,40);
            final_stream(1,s,0,40); final_stream(1,s,1,40); join
     end
     f_stress=0;
+    final_audit();
     if(f_accepted!=f_completed+f_aborted) $fatal(1,"Unaccounted final transaction");
+    for(int m=0;m<2;m++) for(int d=0;d<2;d++) begin
+      if(f_live[m][d] || f_lane_accepted[m][d]!=f_lane_completed[m][d]+f_lane_aborted[m][d])
+        $fatal(1,"Unaccounted per-master/direction transaction");
+      $display("FINAL_LANE_COUNTS,%0d,%0d,%0d,%0d,%0d,%0d",m,d,f_lane_accepted[m][d],
+        f_lane_completed[m][d],f_lane_aborted[m][d],f_cancelled_offers[m][d]);
+    end
     $display("FINAL_COUNTS,%0d,%0d,%0d,%0d,%0d,%0d",f_accepted,f_completed,f_aborted,f_read_beats,f_write_beats,f_useful_bytes);
     $display("PASS final directed seed=%0d profile=%0d",seed,ARCH_PROFILE); $finish;
   endtask

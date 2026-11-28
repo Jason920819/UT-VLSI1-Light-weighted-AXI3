@@ -60,9 +60,11 @@ def main():
             "  localparam int ARCH_PROFILE=0;\n  localparam bit ARCH_SPLIT_RW=0, ARCH_EARLY_RELEASE=0, ARCH_FAST_HANDOFF=0;")
     if a.final:
         source = source.replace("  // Each slave accepts", (ROOT/"tb/final/observer.svh").read_text()+"\n  // Each slave accepts", 1)
+        source = source.replace("    rst_n = 1;", "    rst_n = 1;\n    if(final_mode) f_schedule_epoch=cycle;", 1)
         source = source.replace("    cycle <= cycle+1;", "    final_observe();\n    cycle <= cycle+1;", 1)
         source = source.replace("cycle > 60000", "cycle > 2000000")
-        source = source.replace("  task automatic arch_wstream", (ROOT/"tb/final/tasks.svh").read_text()+"\n  task automatic arch_wstream", 1)
+        source = source.replace("  task automatic arch_wstream", (ROOT/"tb/final/audit_tasks.svh").read_text()+"\n"+
+                                (ROOT/"tb/final/tasks.svh").read_text()+"\n  task automatic arch_wstream", 1)
         source = source.replace("    arch_overlap_cycles=0;", "    final_init();\n    if ($test$plusargs(\"FINAL_TEST\")) final_test();\n    if ($test$plusargs(\"FINAL_BENCH\")) final_bench();\n    arch_overlap_cycles=0;", 1)
     if a.final:
         for old,new in [
@@ -74,7 +76,8 @@ def main():
             source=source.replace(old,new)
     generated = out / "tb_arch_generated.sv"
     generated.write_text(source)
-    report = dict(profile=a.profile, seeds=a.seeds, baseline=a.baseline, status="RUNNING", tests=[], commands=[],
+    report = dict(profile=a.profile, seeds=a.seeds, baseline=a.baseline, coverage_requested=a.coverage,
+                  status="RUNNING", tests=[], commands=[],
                   reference_commit="6f6a4efaba8e7e7a56d3232e106e77614069f609",
                   source_sha256={n: sha(src/n) for n in (src/"rtl/files.f").read_text().splitlines() if n.strip()},
                   frozen_testbench_sha256=sha(ROOT/"tb/tb_axi_interconnect.sv"),
@@ -148,10 +151,10 @@ def main():
  .s_req_o(sq),.s_rsp_i({s_rsp_i[0],s_rsp_i[1]}));
  endmodule
 ''')
-        base=base[:-2]+["rtl/common/axi3_pkg.sv","rtl/common/axi3_if.sv",
-             "rtl/common/axi_arbiter.sv","rtl/common/axi_master_tracker.sv",
+        base=base[:-2]+[src/"rtl/common/axi3_pkg.sv",src/"rtl/common/axi3_if.sv",
+             src/"rtl/common/axi_arbiter.sv",src/"rtl/common/axi_master_tracker.sv",
              "/usr/local/packages/FreePDK45/osu_soc/lib/files/gscl45nm.v",
-             out/"mapped_renamed.v",out/"adapter.sv","rtl/axi_interconnect_if_top.sv",
+             out/"mapped_renamed.v",out/"adapter.sv",src/"rtl/axi_interconnect_if_top.sv",
              "+nospecify","+notimingcheck"]
         report["netlist"]=str(netlist)
         report["netlist_sha256"]=sha(netlist)
@@ -199,10 +202,14 @@ def main():
                 cov+(["-cm_name","seed_"+str(seed)] if a.coverage else []),"seed_"+str(seed),"PASS architecture seed=")
         if a.final:
             for seed in a.seeds:
-                run([exe,"+FINAL_TEST","+SEED="+str(seed),"+ntb_random_seed="+str(seed),"-assert","finish_maxfail=1"],
-                    "final_seed_"+str(seed),"PASS final directed")
-            run([exe,"+FINAL_BENCH","+BENCH","+SEED=1","+ntb_random_seed=1","-assert","finish_maxfail=1"],
-                "final_benchmark","PASS final benchmark")
+                final_cov=cov+["-cm_name","final_seed_"+str(seed)] if a.coverage else []
+                run(
+                    [exe,"+FINAL_TEST","+SEED="+str(seed),"+ntb_random_seed="+str(seed),"-assert","finish_maxfail=1"]+
+                    final_cov,"final_seed_"+str(seed),"PASS final directed")
+            final_cov=cov+["-cm_name","final_benchmark"] if a.coverage else []
+            run(
+                [exe,"+FINAL_BENCH","+BENCH","+SEED=1","+ntb_random_seed=1","-assert","finish_maxfail=1"]+
+                final_cov,"final_benchmark","PASS final benchmark")
         output=run([exe,"+ARCH_BENCH","+BENCH","+SEED=1","+ntb_random_seed=1","-assert","finish_maxfail=1"]+
                    cov+(["-cm_name","benchmark"] if a.coverage else []),"architecture_benchmark","PASS architecture benchmark")
         report["benchmark"]=[]

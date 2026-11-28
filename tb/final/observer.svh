@@ -6,22 +6,37 @@
   int f_last_down_b[2], f_last_down_r[2];
   int f_phase;
   bit f_stress;
+  int f_schedule_epoch;
+  int f_lane_accepted[2][2], f_lane_completed[2][2], f_lane_aborted[2][2];
+  int f_cancelled_offers[2][2];
 
   // A pure cycle/seed/channel schedule avoids handshake-dependent RNG streams.
   // A forced opening every fourth cycle bounds each independent stall to three cycles.
   function automatic bit final_gate(input int s,ch,c);
     int unsigned x;
-    x=32'(seed) ^ (32'(c)*32'h9e3779b9) ^ (32'(s+1)*32'h85ebca6b) ^ (32'(ch+1)*32'hc2b2ae35);
+    x=32'(seed) ^ (32'(c-f_schedule_epoch)*32'h9e3779b9) ^ (32'(s+1)*32'h85ebca6b) ^ (32'(ch+1)*32'hc2b2ae35);
     x^=x<<13; x^=x>>17; x^=x<<5;
-    return ((c+ch+s)%4==3) || (x%4!=0);
+    return ((c-f_schedule_epoch+ch+s)%4==3) || (x%4!=0);
+  endfunction
+
+  // Independent transaction-keyed schedules do not consume shared RNG state.
+  // Different handshakes therefore cannot change the next source's delay draw.
+  function automatic int final_delay(input int m,s,ch,index,beat,maximum);
+    int unsigned x;
+    x=32'(seed) ^ (32'(m+1)*32'h9e3779b9) ^ (32'(s+1)*32'h85ebca6b) ^
+      (32'(ch+1)*32'hc2b2ae35) ^ (32'(index)*32'h27d4eb2d) ^ 32'(beat);
+    x^=x<<13; x^=x>>17; x^=x<<5;
+    return int'(x % 32'(maximum+1));
   endfunction
 
   task automatic final_init;
     final_mode=$test$plusargs("FINAL_TEST") || $test$plusargs("FINAL_BENCH");
     f_accepted=0; f_completed=0; f_aborted=0;
-    f_read_beats=0; f_write_beats=0; f_useful_bytes=0; f_phase=0; f_stress=0;
+    f_read_beats=0; f_write_beats=0; f_useful_bytes=0; f_phase=0; f_stress=0; f_schedule_epoch=0;
     for(int m=0;m<2;m++) for(int d=0;d<2;d++) begin
       f_live[m][d]=0; f_pending[m][d]=0;
+      f_lane_accepted[m][d]=0; f_lane_completed[m][d]=0; f_lane_aborted[m][d]=0;
+      f_cancelled_offers[m][d]=0;
     end
   endtask
 
@@ -33,11 +48,21 @@
         for(int m=0;m<2;m++) for(int d=0;d<2;d++) begin
           if(f_live[m][d]) begin
             f_aborted++;
+            f_lane_aborted[m][d]++;
             $display("FINAL_ABORT,%0d,%0d,%0d",f_phase,m,d);
+          end
+          if(f_pending[m][d]) begin
+            f_cancelled_offers[m][d]++;
+            $display("FINAL_CANCELLED_OFFER,%0d,%0d,%0d",f_phase,m,d);
           end
           f_live[m][d]=0; f_pending[m][d]=0;
         end
       end else begin
+        if(f_stress && cycle-f_schedule_epoch>0 && cycle-f_schedule_epoch<=64) begin
+          logic [7:0] calendar;
+          for(int s=0;s<2;s++) for(int ch=0;ch<4;ch++) calendar[s*4+ch]=final_gate(s,ch,cycle);
+          $display("FINAL_SCHEDULE,%0d,%0d,%02h",f_phase,cycle-f_schedule_epoch,calendar);
+        end
         for(int m=0;m<2;m++) begin
           for(int d=0;d<2;d++) begin
             av=d ? driver_req[m].arvalid : driver_req[m].awvalid;
@@ -50,12 +75,14 @@
               if(f_live[m][d] || (!ARCH_SPLIT_RW && f_live[m][1-d]))
                 $fatal(1,"Final capacity exceeded m=%0d d=%0d",m,d);
               f_live[m][d]=1; f_accept[m][d]=cycle; f_issue[m][d]=f_offer[m][d]; f_pending[m][d]=0; f_accepted++;
+              f_lane_accepted[m][d]++;
               $display("FINAL_ACCEPT,%0d,%0d,%0d,%0d,%0d,%08h,%0d",f_phase,cycle,m,d,a.id,a.addr,int'(a.len)+1);
             end
             if(done && av) $display("FINAL_EVENT,%s,%0d",d ? "r_complete_pending_ar":"b_complete_pending_aw",m);
             if(done) begin
               if(!f_live[m][d]) $fatal(1,"Duplicate or stale completion");
               f_live[m][d]=0; f_completed++;
+              f_lane_completed[m][d]++;
               $display("FINAL_LAT,%0d,%0d,%0d,%0d,%0d",f_phase,m,d,cycle-f_issue[m][d],cycle-f_accept[m][d]);
             end
             if(f_stress && ((f_pending[m][d] && cycle-f_offer[m][d]>512) ||
@@ -88,3 +115,13 @@
       end
     end
   endtask
+
+  // The common drivers must themselves obey AXI source stability while stalled.
+  for(genvar fm=0;fm<2;fm++) begin : g_final_source_stability
+    assert property (@(posedge clk) disable iff(!rst_n || !final_mode)
+      driver_req[fm].awvalid && !mp[fm].awready |=> driver_req[fm].awvalid && $stable(driver_req[fm].aw));
+    assert property (@(posedge clk) disable iff(!rst_n || !final_mode)
+      driver_req[fm].arvalid && !mp[fm].arready |=> driver_req[fm].arvalid && $stable(driver_req[fm].ar));
+    assert property (@(posedge clk) disable iff(!rst_n || !final_mode)
+      driver_req[fm].wvalid && !mp[fm].wready |=> driver_req[fm].wvalid && $stable(driver_req[fm].w));
+  end
