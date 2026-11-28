@@ -132,3 +132,5 @@ Profile 3 keeps one total outstanding transaction per master. Profile 7 permits
 one read plus one write, so dependent read-after-write traffic must wait for B
 before issuing AR. The report documents other configuration choices, timing
 margin, queueing latency, coverage and reproducible routed gate checks.
+
+Latest validation: [November 28 final merge-review handoff](docs/final_delivery_review_20261128.md).

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "physical_config_sha256": "1dbb52bc2032a10a6331cd61a11e49265717b19eb1efbd63f369a2e538bc46a0",
+  "schedule_policy": "Per-case reset-relative downstream availability; transaction-keyed source delays",
+  "original_baseline_distinct_from_profile0": true,
+  "successful_beats": [
+    1,
+    2
+  ],
+  "formal_proof": false
+}
