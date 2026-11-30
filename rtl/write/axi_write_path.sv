@@ -11,12 +11,12 @@ module axi_write_path (
   output logic [1:0]           write_done_o
 );
   import axi3_pkg::*;
-  // Separate address, W and B registers preserve channel independence. Each
-  // master can own only one write transaction, enforced by has_q and tracker.
+  // Separate address, W and B storage preserves channel independence. W uses a
+  // two-entry skid buffer per master so a burst can move one beat per clock.
+  // Each master can own only one write transaction, enforced by has_q and tracker.
   m_a_t address_q [0:1];
-  m_w_t w_q [0:1];
   m_b_t b_q [0:1];
-  logic [1:0] has_q, wfull_q, wbad_q, bfull_q, bbad_q, legal, data_enabled;
+  logic [1:0] has_q, bfull_q, bbad_q, legal, data_enabled;
   logic [4:0] input_left_q [0:1];
   logic [1:0] select [0:1];
   logic [1:0] request [0:1];
@@ -24,11 +24,21 @@ module axi_write_path (
   typedef enum logic [1:0] {ADDRESS, DATA, RESPONSE, DRAIN} phase_t;
   phase_t phase_q [0:1];
   logic [4:0] remaining_q [0:1];
+  // W skid buffer interface, per master.
+  m_w_t w_head [0:1];
+  logic [1:0] w_push, w_in_bad, w_ready, w_valid, w_head_bad, w_pop, error_pop;
 
   for (genvar m=0; m<2; m++) begin : g_decode
     axi_addr_decoder u_decoder (.addr_i(address_q[m].addr),
       .select_o(select[m]), .hit_o());
     assign legal[m] = address_supported(address_q[m]);
+    // WID/WLAST violations are classified on capture and held at the head.
+    assign w_in_bad[m] = (m_req_i[m].w.id != address_q[m].id) ||
+                         (m_req_i[m].w.last != (input_left_q[m] == 5'd1));
+    axi_skid_buffer #(.WIDTH($bits(m_w_t))) u_w_buffer (
+      .clk(clk), .rst_n(rst_n),
+      .push_i(w_push[m]), .data_i(m_req_i[m].w), .bad_i(w_in_bad[m]), .ready_o(w_ready[m]),
+      .pop_i(w_pop[m]), .valid_o(w_valid[m]), .data_o(w_head[m]), .bad_o(w_head_bad[m]));
   end
   for (genvar s=0; s<2; s++) begin : g_slave
     for (genvar m=0; m<2; m++) begin : g_request
@@ -48,11 +58,17 @@ module axi_write_path (
     for (int m=0; m<2; m++) begin
       m_rsp_o[m] = '0;
       m_rsp_o[m].awready = rst_n && aw_allow_i[m] && !has_q[m];
-      m_rsp_o[m].wready = rst_n && data_enabled[m] && !wfull_q[m] && (input_left_q[m] != 0);
+      // w_ready is the buffer's registered skid flag: no READY lookahead.
+      m_rsp_o[m].wready = rst_n && data_enabled[m] && w_ready[m] && (input_left_q[m] != 0);
       m_rsp_o[m].b = rst_n ? b_q[m] : m_b_t'('0);
       m_rsp_o[m].bvalid = rst_n && bfull_q[m] && !bbad_q[m];
       aw_accept_o[m] = m_req_i[m].awvalid && m_rsp_o[m].awready;
       write_done_o[m] = m_rsp_o[m].bvalid && m_req_i[m].bready;
+      w_push[m] = m_req_i[m].wvalid && m_rsp_o[m].wready;
+      // A rejected AW must consume every declared W beat before returning
+      // B. It never writes to a real slave, including for a 16-beat request.
+      error_pop[m] = rst_n && has_q[m] && !legal[m] && w_valid[m] && !w_head_bad[m];
+      w_pop[m] = error_pop[m];
     end
     release_slot = '0;
     for (int s=0; s<2; s++) begin
@@ -63,8 +79,10 @@ module axi_write_path (
           s_req_o[s].awvalid = has_q[owner[s]];
         end
         if (phase_q[s] == DATA) begin
-          s_req_o[s].w = {owner[s],w_q[owner[s]]};
-          s_req_o[s].wvalid = wfull_q[owner[s]] && !wbad_q[owner[s]];
+          s_req_o[s].w = {owner[s],w_head[owner[s]]};
+          s_req_o[s].wvalid = w_valid[owner[s]] && !w_head_bad[owner[s]];
+          // Legal owners never use the error drain, so pops do not collide.
+          if (s_rsp_i[s].wready) w_pop[owner[s]] = s_req_o[s].wvalid;
         end
         s_req_o[s].bready = (phase_q[s] == RESPONSE) && !bfull_q[owner[s]];
         release_slot[s] = (phase_q[s] == DRAIN) && write_done_o[owner[s]];
@@ -74,9 +92,9 @@ module axi_write_path (
 
   always_ff @(posedge clk) begin
     if (!rst_n) begin
-      has_q <= '0; wfull_q <= '0; wbad_q <= '0; bfull_q <= '0; bbad_q <= '0;
+      has_q <= '0; bfull_q <= '0; bbad_q <= '0;
       for (int m=0; m<2; m++) begin
-        address_q[m] <= '0; w_q[m] <= '0; b_q[m] <= '0; input_left_q[m] <= '0;
+        address_q[m] <= '0; b_q[m] <= '0; input_left_q[m] <= '0;
       end
       for (int s=0; s<2; s++) begin
         phase_q[s] <= ADDRESS; remaining_q[s] <= '0;
@@ -88,11 +106,7 @@ module axi_write_path (
           has_q[m] <= 1'b1;
           input_left_q[m] <= {1'b0,m_req_i[m].aw.len} + 5'd1;
         end
-        if (m_req_i[m].wvalid && m_rsp_o[m].wready) begin
-          w_q[m] <= m_req_i[m].w;
-          wfull_q[m] <= 1'b1;
-          wbad_q[m] <= (m_req_i[m].w.id != address_q[m].id) ||
-                       (m_req_i[m].w.last != (input_left_q[m] == 5'd1));
+        if (w_push[m]) begin
           input_left_q[m] <= input_left_q[m] - 5'd1;
 `ifndef SYNTHESIS
           assert (m_req_i[m].w.id == address_q[m].id)
@@ -105,15 +119,10 @@ module axi_write_path (
           has_q[m] <= 1'b0;
           bfull_q[m] <= 1'b0;
         end
-        // A rejected AW must consume every declared W beat before returning
-        // B. It never writes to a real slave, including for a 16-beat request.
-        if (has_q[m] && !legal[m] && wfull_q[m] && !wbad_q[m]) begin
-          wfull_q[m] <= 1'b0;
-          if (w_q[m].last) begin
-            b_q[m] <= {address_q[m].id,address_error(address_q[m])};
-            bfull_q[m] <= 1'b1;
-            bbad_q[m] <= 1'b0;
-          end
+        if (error_pop[m] && w_head[m].last) begin
+          b_q[m] <= {address_q[m].id,address_error(address_q[m])};
+          bfull_q[m] <= 1'b1;
+          bbad_q[m] <= 1'b0;
         end
       end
       for (int s=0; s<2; s++) begin
@@ -123,7 +132,6 @@ module axi_write_path (
             phase_q[s] <= DATA;
           end
           DATA: if (s_req_o[s].wvalid && s_rsp_i[s].wready) begin
-            wfull_q[owner[s]] <= 1'b0;
             remaining_q[s] <= remaining_q[s] - 5'd1;
             if (remaining_q[s] == 5'd1) phase_q[s] <= RESPONSE;
           end

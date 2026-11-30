@@ -31,18 +31,17 @@ set_app_var target_library    [list $LIB]
 set_app_var link_library      [list * $LIB]
 set_app_var synthetic_library [list]
 
-# Package first, then leaves, then top. axi3_if.sv and axi_interconnect_if_top.sv
-# are not part of this top's hierarchy.
+# Compile order comes from rtl/files.f. The SystemVerilog interface and its
+# wrapper top are not part of axi_interconnect_top's hierarchy.
 set RTL {}
-foreach f {
-  rtl/common/axi3_pkg.sv
-  rtl/common/axi_addr_decoder.sv
-  rtl/common/axi_arbiter.sv
-  rtl/common/axi_master_tracker.sv
-  rtl/read/axi_read_path.sv
-  rtl/write/axi_write_path.sv
-  rtl/axi_interconnect_top.sv
-} { lappend RTL $ROOT/$f }
+set fh [open $ROOT/rtl/files.f r]
+foreach f [split [read $fh] "\n"] {
+  set f [string trim $f]
+  if {$f eq "" || [string match "#*" $f] || [string match "//*" $f]} { continue }
+  if {[file tail $f] in {axi3_if.sv axi_interconnect_if_top.sv}} { continue }
+  lappend RTL $ROOT/$f
+}
+close $fh
 
 if {![analyze -format sverilog -define SYNTHESIS $RTL]} { puts "DC_FLOW_ERROR: analyze failed"; exit 1 }
 if {![elaborate $TOP]} { puts "DC_FLOW_ERROR: elaborate failed"; exit 1 }

@@ -378,7 +378,8 @@ module tb_axi_interconnect;
       1: a.addr=32'h0000_0001;
       2: a.size=3'd3;
       3: a.burst=2'd0;
-      4: a.len=4'd2;
+      // 16 beats from page offset F10 would end past the 4 KiB page.
+      4: begin a.addr=32'h0000_0f10; a.len=4'd15; end
       5: begin a.addr=32'h0000_0ff0; a.len=1; end
       6: begin a.addr=32'h0000_fff0; a.len=1; end
       7: begin a.addr=32'hffff_fff0; a.len=1; end
@@ -445,9 +446,12 @@ module tb_axi_interconnect;
   endtask
 
   task automatic bench_driver(input int m,s,beats);
+    // Long bursts use their own 4 KiB page (indices 1024..1279) so no burst crosses it.
+    int base;
+    base = (beats > 2) ? 1024+m*128 : 1000+m*64;
     for (int n=0;n<16;n++) begin
-      write_tx(m,s,1000+m*64+2*n,beats,n%4,1);
-      read_tx(m,s,1000+m*64+2*n,beats,n%4);
+      write_tx(m,s,base+2*n,beats,n%4,1);
+      read_tx(m,s,base+2*n,beats,n%4);
     end
   endtask
   task automatic bench_case(input string name, input int mode,beats);
@@ -491,6 +495,9 @@ module tb_axi_interconnect;
       bench_case("single_master_2beat",0,2);
       bench_case("parallel_slaves_2beat",1,2);
       bench_case("contended_slave_2beat",2,2);
+      bench_case("single_master_16beat",0,16);
+      bench_case("parallel_slaves_16beat",1,16);
+      bench_case("contended_slave_16beat",2,16);
       $display("PASS deterministic benchmark");
       $finish;
     end
@@ -624,6 +631,26 @@ module tb_axi_interconnect;
     if (addresses != writes+reads) $fatal(1,"Error responder lost a transaction");
     $display("ERROR PASS addresses=%0d writes=%0d reads=%0d: lengths 1..16, no downstream error-request offers",
       addresses,writes,reads);
+
+    // Successful bursts of every AXI3 length (placed after the count checkpoints
+    // above so the frozen TRAFFIC/ERROR totals are unchanged).
+    stage="long bursts";
+    for (int m=0;m<2;m++) for (int s=0;s<2;s++)
+      for (int beats=1;beats<=16;beats++) begin
+        // Indices 1280+ form fresh pages per master; 16 beats * 16 B never cross one.
+        write_tx(m,s,1280+m*256+(beats%8)*16,beats,beats%4,beats%2);
+        read_tx(m,s,1280+m*256+(beats%8)*16,beats,beats%4);
+      end
+    // Both masters contend for one slave with 16-beat bursts, under random stalls.
+    fork
+      for (int n=0;n<6;n++) begin write_tx(0,0,1792+16*n,16,n%4,n%2); read_tx(0,0,1792+16*n,16,n%4); end
+      for (int n=0;n<6;n++) begin write_tx(1,0,2048+16*n,16,n%4,n%2); read_tx(1,0,2048+16*n,16,n%4); end
+    join
+    // Legal page-boundary case: 16 beats ending exactly at page offset FFF.
+    write_tx(0,1,240,16,1,0); read_tx(0,1,240,16,1);
+    if (addresses != writes+reads) $fatal(1,"Long-burst stage lost a transaction");
+    $display("LONG BURST PASS addresses=%0d: lengths 1..16 on every master/slave pair, contention, page edge",
+      addresses);
     // Reset must flush a reserved downstream offer while READY is low.
     stage="reset and negative data";
     reset_fabric();

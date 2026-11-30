@@ -108,7 +108,9 @@ package axi3_pkg;
   function automatic logic address_supported(input m_a_t a);
     logic [32:0] last_byte;
     last_byte = {1'b0,a.addr} + (({29'd0,a.len}+33'd1) << 4) - 33'd1;
-    return address_mapped(a.addr) && (a.len <= 4'd1) &&
+    // Any AXI3 length (1..16 beats) is legal if the whole burst stays in one
+    // slave window and one 4 KiB page.
+    return address_mapped(a.addr) &&
       (a.size == SIZE_FULL) && (a.burst == BURST_INCR) &&
       (a.addr[3:0] == 4'd0) && !last_byte[32] &&
       (last_byte[31:16] == a.addr[31:16]) &&

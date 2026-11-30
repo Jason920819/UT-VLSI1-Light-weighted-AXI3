@@ -33,6 +33,10 @@ def main():
     parser.add_argument("--coverage", action="store_true",
                         help="Collect DUT code/assertion coverage and run URG")
     parser.add_argument("--archive", help="Copy text logs, summary and URG text reports here")
+    parser.add_argument("--allow-modified-rtl", action="store_true",
+                        help="Run on RTL that differs from the frozen baseline (optimization "
+                             "experiments). Hash differences are recorded, not fatal, and the "
+                             "benchmark is compared with the baseline instead of required to match.")
     args = parser.parse_args()
     os.chdir(str(ROOT))
     out = (ROOT / args.output).resolve()
@@ -97,9 +101,15 @@ def main():
     report["tag_input_mismatches"] = [p for p in hashes if hashlib.sha1(
         b"blob "+str(len((ROOT/p).read_bytes())).encode()+b"\0"+(ROOT/p).read_bytes()
     ).hexdigest() != tag_blobs[p]]
-    test("baseline_input_hashes", not mismatches and not report["tag_input_mismatches"],
-         mismatches=sorted(set(mismatches)))
-    if mismatches or report["tag_input_mismatches"]:
+    report["modified_rtl_allowed"] = args.allow_modified_rtl
+    if args.allow_modified_rtl:
+        print("NOTE modified RTL allowed; differs from baseline: {}".format(
+            ", ".join(sorted(set(mismatches) | set(report["tag_input_mismatches"]))) or "none"),
+            flush=True)
+    else:
+        test("baseline_input_hashes", not mismatches and not report["tag_input_mismatches"],
+             mismatches=sorted(set(mismatches)))
+    if (mismatches or report["tag_input_mismatches"]) and not args.allow_modified_rtl:
         report["status"] = "FAIL"
         save()
         return 1
@@ -196,8 +206,34 @@ def main():
                 latency_definition=baseline["latency_definition"],
                 matches_frozen_reference=scenarios == baseline["scenarios"],
                 hardware_fmax=None, area=None, power=None)
-            test("benchmark", clean(output, rec) and "PASS deterministic benchmark" in output
-                 and scenarios == baseline["scenarios"], log=rec["log"])
+            if args.allow_modified_rtl:
+                base = {s["name"]: s for s in baseline["scenarios"]}
+                report["benchmark"]["vs_baseline"] = [dict(
+                    name=s["name"], baseline_cycles=base[s["name"]]["cycles"], cycles=s["cycles"],
+                    baseline_read_latency=base[s["name"]]["read_latency_cycles"],
+                    read_latency=s["read_latency_cycles"],
+                    baseline_write_latency=base[s["name"]]["write_latency_cycles"],
+                    write_latency=s["write_latency_cycles"]) for s in scenarios if s["name"] in base]
+                for row in report["benchmark"]["vs_baseline"]:
+                    print("BENCH {name}: cycles {baseline_cycles} -> {cycles}, read latency "
+                          "{baseline_read_latency} -> {read_latency}, write latency "
+                          "{baseline_write_latency} -> {write_latency}".format(**row), flush=True)
+                # Scenarios shared with the baseline must do the same work; extra
+                # scenarios (e.g. 16-beat bursts) are reported but have no reference.
+                same_work = all(base[s["name"]]["transactions"] == s["transactions"] and
+                                base[s["name"]]["transferred_beats"] == s["transferred_beats"]
+                                for s in scenarios if s["name"] in base) and \
+                    set(base) <= {s["name"] for s in scenarios}
+                for s in scenarios:
+                    if s["name"] not in base:
+                        print("BENCH {name}: cycles {cycles}, read latency {read_latency_cycles}, "
+                              "write latency {write_latency_cycles} (no baseline)".format(**s),
+                              flush=True)
+                test("benchmark", clean(output, rec) and "PASS deterministic benchmark" in output
+                     and same_work, log=rec["log"])
+            else:
+                test("benchmark", clean(output, rec) and "PASS deterministic benchmark" in output
+                     and scenarios == baseline["scenarios"], log=rec["log"])
         if args.coverage:
             output, rec = run([os.environ.get("URG", "urg"), "-dir", db,
                                "-format", "both", "-report", out/(top+"_coverage")],

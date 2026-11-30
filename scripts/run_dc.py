@@ -46,7 +46,7 @@ def dc_command(tcl):
 
 def run_mode(mode, out, args):
     out.mkdir(parents=True)
-    env = dict(os.environ, RTL_ROOT=str(ROOT), DC_OUT=str(out), DC_LIB=args.lib,
+    env = dict(os.environ, RTL_ROOT=str(args.rtl_root), DC_OUT=str(out), DC_LIB=args.lib,
                DC_MODE=mode, CLK_PERIOD=str(args.clock_period), N_PATHS=str(args.n_paths),
                IO_DELAY_FRAC=str(args.io_delay_frac))
     print("[{}] running dc_shell ...".format(mode), flush=True)
@@ -326,6 +326,8 @@ def main():
     ap.add_argument("--lib", default=os.environ.get("DC_LIB", DEFAULT_LIB), help=".db library")
     ap.add_argument("--runs-dir", type=Path, default=ROOT / "build" / "dc_runs",
                     help="parent directory for run dirs (default build/dc_runs)")
+    ap.add_argument("--rtl-root", type=Path, default=ROOT,
+                    help="directory containing rtl/files.f to synthesize (default: this repo)")
     ap.add_argument("--overwrite", action="store_true",
                     help="replace an existing run directory with the same name")
     ap.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
@@ -361,6 +363,7 @@ def main():
 
     version = next((r["run"]["version"] for r in results.values() if r["run"]["version"]), "unknown")
     info = dict(run=name, date=started.strftime("%Y-%m-%d %H:%M:%S"), top=TOP,
+                rtl_root=str(args.rtl_root.resolve()),
                 library=args.lib, clock_period_ns=args.clock_period,
                 io_delay_frac=args.io_delay_frac, n_paths=args.n_paths,
                 modes=" ".join(args.modes), keep_work=args.keep_work,
