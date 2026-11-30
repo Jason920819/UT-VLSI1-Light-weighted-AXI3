@@ -11,13 +11,13 @@ package axi3_pkg;
   localparam logic [1:0] RESP_OKAY = 2'b00;
   localparam logic [1:0] RESP_SLVERR = 2'b10;
   localparam logic [1:0] RESP_DECERR = 2'b11;
-  // W/R buffer data-register reset (axi_fifo2 RESET_DATA). 1 matches the
-  // frozen baseline; compile with +define+AXI_NO_DATA_RESET to reset only the
-  // buffers' valid flags and pointers.
-`ifdef AXI_NO_DATA_RESET
-  localparam bit FIFO_RESET_DATA = 1'b0;
-`else
+  // W/R buffer data-register reset (axi_fifo2 RESET_DATA). Default 0: only the
+  // buffers' valid flags and pointers reset. Compile with +define+AXI_DATA_RESET
+  // to also clear the data registers, as the frozen baseline does.
+`ifdef AXI_DATA_RESET
   localparam bit FIFO_RESET_DATA = 1'b1;
+`else
+  localparam bit FIFO_RESET_DATA = 1'b0;
 `endif
   // Frozen baseline 64 KiB windows; forward the absolute address unchanged.
   localparam logic [31:0] S0_BASE = 32'h0000_0000;

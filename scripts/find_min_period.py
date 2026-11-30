@@ -79,7 +79,7 @@ def main():
     ap.add_argument("--io-delay-frac", type=float, default=0.2)
     ap.add_argument("--lib", default=run_dc.DEFAULT_LIB)
     ap.add_argument("--define", action="append", default=[], metavar="MACRO",
-                    help="extra Verilog define (repeatable), e.g. AXI_NO_DATA_RESET")
+                    help="extra Verilog define (repeatable), e.g. AXI_DATA_RESET")
     ap.add_argument("--gate-clock", action="store_true",
                     help="latch-based clock gating instead of hold muxes")
     ap.add_argument("--overwrite", action="store_true")

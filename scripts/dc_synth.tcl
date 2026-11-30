@@ -8,7 +8,7 @@
 #   CLK_PERIOD  clock period in ns
 #   N_PATHS     number of worst timing paths to report
 #   IO_DELAY_FRAC  input/output delay as a fraction of the clock period
-#   DC_DEFINES  extra space-separated Verilog defines (e.g. AXI_NO_DATA_RESET)
+#   DC_DEFINES  extra space-separated Verilog defines (e.g. AXI_DATA_RESET)
 
 proc env_or {name default} {
   if {[info exists ::env($name)] && $::env($name) ne ""} { return $::env($name) }

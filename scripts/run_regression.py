@@ -71,8 +71,14 @@ for top in ("tb_axi_controls", "tb_axi_isolation", "tb_axi_interconnect"):
                 reads=reads, writes=writes, read_latency_cycles=float(rsum)/reads,
                 write_latency_cycles=float(wsum)/writes, transferred_beats=int(beats),
                 bytes_per_cycle=int(beats)*16/cycles))
-        if len(scenarios) != 4:
-            raise SystemExit("Missing deterministic benchmark scenarios")
+        # The four frozen-baseline scenarios must be present; later experiments
+        # may add more (e.g. 16-beat bursts), which are recorded as well.
+        required = {"single_master_1beat", "single_master_2beat",
+                    "parallel_slaves_2beat", "contended_slave_2beat"}
+        missing = required - {s["name"] for s in scenarios}
+        if missing:
+            raise SystemExit("Missing deterministic benchmark scenarios: "
+                             + ", ".join(sorted(missing)))
         # Hash only design/workload inputs, so documentation does not invalidate
         # measured data. Actual PPA needs a fixed technology library and flow.
         files = Path("rtl/files.f").read_text().splitlines() + [

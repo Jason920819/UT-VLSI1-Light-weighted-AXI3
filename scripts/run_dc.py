@@ -331,7 +331,7 @@ def main():
     ap.add_argument("--rtl-root", type=Path, default=ROOT,
                     help="directory containing rtl/files.f to synthesize (default: this repo)")
     ap.add_argument("--define", action="append", default=[], metavar="MACRO",
-                    help="extra Verilog define for synthesis (repeatable), e.g. AXI_NO_DATA_RESET")
+                    help="extra Verilog define for synthesis (repeatable), e.g. AXI_DATA_RESET")
     ap.add_argument("--gate-clock", action="store_true",
                     help="let DC replace hold muxes with latch-based clock gating")
     ap.add_argument("--overwrite", action="store_true",

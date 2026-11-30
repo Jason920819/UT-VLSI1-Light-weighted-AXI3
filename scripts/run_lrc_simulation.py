@@ -35,7 +35,7 @@ def main():
     parser.add_argument("--archive", help="Copy text logs, summary and URG text reports here")
     parser.add_argument("--define", action="append", default=[], metavar="MACRO",
                         help="Extra +define+ for every VCS compile (repeatable), "
-                             "e.g. AXI_NO_DATA_RESET")
+                             "e.g. AXI_DATA_RESET")
     parser.add_argument("--allow-modified-rtl", action="store_true",
                         help="Run on RTL that differs from the frozen baseline (optimization "
                              "experiments). Hash differences are recorded, not fatal, and the "

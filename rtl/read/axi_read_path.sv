@@ -29,7 +29,9 @@ module axi_read_path (
   for (genvar m=0; m<2; m++) begin : g_decode
     axi_addr_decoder u_decoder (.addr_i(address_q[m].addr),
       .select_o(select[m]), .hit_o());
-    assign legal[m] = address_supported(address_q[m]);
+    // legal is registered at address capture (see always_ff), so the burst
+    // legality check is evaluated once on the incoming address instead of
+    // feeding every downstream control path from address_q.
     axi_fifo2 #(.WIDTH($bits(m_r_t)), .RESET_DATA(FIFO_RESET_DATA)) u_r_buffer (
       .clk(clk), .rst_n(rst_n),
       .push_i(r_push[m]), .data_i(r_in[m]), .bad_i(r_in_bad[m]), .ready_o(r_ready[m]),
@@ -92,7 +94,7 @@ module axi_read_path (
 
   always_ff @(posedge clk) begin
     if (!rst_n) begin
-      has_q <= '0;
+      has_q <= '0; legal <= '0;
       for (int m=0; m<2; m++) begin
         address_q[m] <= '0; error_left_q[m] <= '0;
       end
@@ -103,6 +105,7 @@ module axi_read_path (
       for (int m=0; m<2; m++) begin
         if (ar_accept_o[m]) begin
           address_q[m] <= m_req_i[m].ar;
+          legal[m] <= address_supported(m_req_i[m].ar);
           has_q[m] <= 1'b1;
           error_left_q[m] <= {1'b0,m_req_i[m].ar.len} + 5'd1;
         end
@@ -134,5 +137,11 @@ module axi_read_path (
       end
     end
   end
+`ifndef SYNTHESIS
+  // The registered legality must equal the combinational check it replaces.
+  always_ff @(posedge clk) if (rst_n) for (int m=0; m<2; m++)
+    if (has_q[m]) assert (legal[m] == address_supported(address_q[m]))
+      else $error("LEGAL_Q_MISMATCH: registered legality differs for master %0d", m);
+`endif
 endmodule
 `default_nettype wire
