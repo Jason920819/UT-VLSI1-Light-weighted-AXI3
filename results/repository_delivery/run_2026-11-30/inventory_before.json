@@ -1,0 +1,92 @@
+{
+  "branches": [
+    {
+      "name": "Optimization-attempts",
+      "sha": "17153cee93ffa327f3291ccff8cd23358aca6537"
+    },
+    {
+      "name": "architecture/lrc-experiments",
+      "sha": "0540988e65a9756a5e76dbaadd04103940129004"
+    },
+    {
+      "name": "baseline/axi3-v1",
+      "sha": "8b01169ab568ad23863d2e36f03b4f95256d4c0e"
+    },
+    {
+      "name": "feature/axi3-functional-read-write",
+      "sha": "26f9ca432ba783d120f108c409ed477c30ba5e38"
+    },
+    {
+      "name": "feature/optional-four-beat",
+      "sha": "cf533bf633141bf8408450d7b85316ca9055d067"
+    },
+    {
+      "name": "implementation/lrc-ppa",
+      "sha": "6f6a4efaba8e7e7a56d3232e106e77614069f609"
+    },
+    {
+      "name": "main",
+      "sha": "327a5736187d0206e9cf7e5b874063c2ce95fd91"
+    },
+    {
+      "name": "structure_rework",
+      "sha": "eaba13bc858bc422128fa7cadbec0f4a7a146121"
+    },
+    {
+      "name": "validation/final-profile7-audit",
+      "sha": "1cf3fb8ce867e26f58a7e9d907d1a66005522a39"
+    },
+    {
+      "name": "validation/final-profile7",
+      "sha": "5b2450fbb3e4820c9537e0780aed834f157f8057"
+    },
+    {
+      "name": "verification/lrc-simulation",
+      "sha": "6d6197789724ac1206eb205d346acf06e1dc5e41"
+    }
+  ],
+  "tag": {
+    "ref": "refs/tags/baseline-v1.0.0",
+    "node_id": "REF_kwDOVfCYPrlyZWZzL3RhZ3MvYmFzZWxpbmUtdjEuMC4w",
+    "url": "https://api.github.com/repos/Jason920819/UT-VLSI1-Light-weighted-AXI3/git/refs/tags/baseline-v1.0.0",
+    "object": {
+      "sha": "5c3bb817f1cb8d8251c31f71646adfd9b915c39e",
+      "type": "tag",
+      "url": "https://api.github.com/repos/Jason920819/UT-VLSI1-Light-weighted-AXI3/git/tags/5c3bb817f1cb8d8251c31f71646adfd9b915c39e"
+    }
+  },
+  "prs": [
+    {
+      "number": 6,
+      "state": "open",
+      "merged": false,
+      "base": "main",
+      "head": "implementation/lrc-ppa",
+      "sha": "6f6a4efaba8e7e7a56d3232e106e77614069f609"
+    },
+    {
+      "number": 8,
+      "state": "open",
+      "merged": false,
+      "base": "implementation/lrc-ppa",
+      "head": "architecture/lrc-experiments",
+      "sha": "0540988e65a9756a5e76dbaadd04103940129004"
+    },
+    {
+      "number": 9,
+      "state": "open",
+      "merged": false,
+      "base": "architecture/lrc-experiments",
+      "head": "validation/final-profile7",
+      "sha": "5b2450fbb3e4820c9537e0780aed834f157f8057"
+    },
+    {
+      "number": 10,
+      "state": "open",
+      "merged": false,
+      "base": "validation/final-profile7",
+      "head": "validation/final-profile7-audit",
+      "sha": "1cf3fb8ce867e26f58a7e9d907d1a66005522a39"
+    }
+  ]
+}
