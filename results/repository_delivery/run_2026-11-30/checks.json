@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "new_run_id": "run_2026-11-30",
+  "new_apr": false,
+  "build_entries": {
+    "baseline": "PASS",
+    "address_opt": "PASS",
+    "fast_early": "PASS",
+    "final_profile7": "PASS"
+  },
+  "one_seed_checked_suites": {
+    "baseline": {
+      "status": "PASS",
+      "checks": 20
+    },
+    "address_opt": {
+      "status": "PASS",
+      "checks": 20
+    },
+    "fast_early": {
+      "status": "PASS",
+      "checks": 20
+    },
+    "final_profile7": {
+      "status": "PASS",
+      "checks": 19
+    }
+  },
+  "dump_on_off_event_equality": "PASS all four fixed/common pairs",
+  "common_benchmark_matches_historical": "PASS all 28 rows",
+  "images_opened": {
+    "waveforms": 16,
+    "layouts": 8
+  },
+  "new_navigation_links": 130,
+  "all_markdown_local_links": {
+    "checked": 152,
+    "missing": 0
+  },
+  "protected_inputs": "PASS byte hashes unchanged",
+  "source_and_profile_selection": "PASS four immutable source selections",
+  "english_text_guard": "PASS",
+  "layout_export_wrapper": "PASS baseline pixel-identical",
+  "artifact_hashes": "PASS",
+  "initial_layout_attempt": "First multi-design session stopped at restore guard; separate sessions succeeded",
+  "not_run": [
+    "new full ten-seed coverage",
+    "new APR",
+    "new SDF timing simulation"
+  ],
+  "existing_limits": [
+    "SDF timing simulation not passed",
+    "code coverage gaps",
+    "educational RC and single corner",
+    "no formal proof",
+    "GTKWave unavailable locally; parser/render inspection used"
+  ]
+}

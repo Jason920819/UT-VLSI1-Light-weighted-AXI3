@@ -1,0 +1,300 @@
+# command: ['vcs', '-full64', '-sverilog', '-assert', 'svaext+enable_hier', '-timescale=1ns/1ps', 'rtl/common/axi3_pkg.sv', 'rtl/common/axi3_if.sv', '/usr/local/packages/FreePDK45/osu_soc/lib/files/gscl45nm.v', '/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/mapped_renamed.v', '/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapter.sv', 'rtl/axi_interconnect_if_top.sv', 'tb/axi_if_record_harness.sv', 'tb/tb_axi_interconnect.sv', '-top', 'tb_axi_interconnect', '-o', '/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/simv', '-Mdir=/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/csrc', '/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/annotate.sv', '-top', 'gate_sdf_annotation', '+neg_tchk']
+# returncode: 0
+                         Chronologic VCS (TM)
+         Version T-2022.06_Full64 -- Tue Nov 17 03:50:25 2026
+
+                    Copyright (c) 1991 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Parsing design file 'rtl/common/axi3_pkg.sv'
+Parsing design file 'rtl/common/axi3_if.sv'
+Parsing design file '/usr/local/packages/FreePDK45/osu_soc/lib/files/gscl45nm.v'
+Parsing design file '/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/mapped_renamed.v'
+Parsing design file '/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapter.sv'
+Parsing design file 'rtl/axi_interconnect_if_top.sv'
+Parsing design file 'tb/axi_if_record_harness.sv'
+Parsing design file 'tb/tb_axi_interconnect.sv'
+Parsing design file '/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/annotate.sv'
+Top Level Modules:
+       tb_axi_interconnect
+       gate_sdf_annotation
+TimeScale is 1 ns / 1 ps
+
+   ***   $sdf_annotate() version 1.2R
+   ***    SDF file: "/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf"
+   ***    Annotation scope: tb_axi_interconnect.dut.gates
+   ***    SDF Annotator log file: "/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/dut_sdf.log"
+   ***    MTM selection: "MAXIMUM"
+   ***    No SCALE FACTORS argument specified
+   ***    No SCALE TYPE argument specified
+   ***    SCALE FACTORS defaulted to "1.0:1.0:1.0":
+   ***    SCALE TYPE defaulted to: "FROM_MTM"
+   ***    Turnoff delay: "FROM_FILE"
+   ***    Approximation (mipd) policy: "MAXIMUM"
+
+   ***    SDF annotation begin: Tue Nov 17 03:50:26 2026
+
+
+SDF Info: +pulse_r/100, +pulse_e/100 in effect
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3422
+module: NOR3X1, "instance: tb_axi_interconnect.dut.gates.u_write_U2797"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3424
+module: INVX1, "instance: tb_axi_interconnect.dut.gates.U1743"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3425
+module: AND2X2, "instance: tb_axi_interconnect.dut.gates.U3321"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3426
+module: AND2X2, "instance: tb_axi_interconnect.dut.gates.U3320"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3427
+module: AND2X2, "instance: tb_axi_interconnect.dut.gates.U3319"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3428
+module: AND2X2, "instance: tb_axi_interconnect.dut.gates.U3318"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3430
+module: NOR3X1, "instance: tb_axi_interconnect.dut.gates.u_write_U2795"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3432
+module: NOR3X1, "instance: tb_axi_interconnect.dut.gates.u_read_U2644"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3433
+module: AND2X2, "instance: tb_axi_interconnect.dut.gates.U3114"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+All future warnings not reported; use +sdfverbose to report them.
+See also the log file: /tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/dut_sdf.log
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3434
+module: AND2X2, "instance: tb_axi_interconnect.dut.gates.U3113"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+          Total errors: 0
+          Total warnings: 1262
+   ***    SDF annotation completed: Tue Nov 17 03:50:26 2026
+
+
+
+   ***   $sdf_annotate() version 1.2R
+   ***    SDF file: "/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf"
+   ***    Annotation scope: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates
+   ***    SDF Annotator log file: "/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/wrapper_sdf.log"
+   ***    MTM selection: "MAXIMUM"
+   ***    No SCALE FACTORS argument specified
+   ***    No SCALE TYPE argument specified
+   ***    SCALE FACTORS defaulted to "1.0:1.0:1.0":
+   ***    SCALE TYPE defaulted to: "FROM_MTM"
+   ***    Turnoff delay: "FROM_FILE"
+   ***    Approximation (mipd) policy: "MAXIMUM"
+
+   ***    SDF annotation begin: Tue Nov 17 03:50:26 2026
+
+
+SDF Info: +pulse_r/100, +pulse_e/100 in effect
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3422
+module: NOR3X1, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.u_write_U2797"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3424
+module: INVX1, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.U1743"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3425
+module: AND2X2, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.U3321"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3426
+module: AND2X2, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.U3320"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3427
+module: AND2X2, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.U3319"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3428
+module: AND2X2, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.U3318"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3430
+module: NOR3X1, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.u_write_U2795"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3432
+module: NOR3X1, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.u_read_U2644"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3433
+module: AND2X2, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.U3114"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+All future warnings not reported; use +sdfverbose to report them.
+See also the log file: /tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/wrapper_sdf.log
+
+Warning-[SDFCOM_UHICD] Up-hierarchy Interconnect Delay ignored
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/adapted_root.sdf, 3434
+module: AND2X2, "instance: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.gates.U3113"
+  SDF Warning: INTERCONNECT Delay to up-hierarchy destination accOutput is 
+  ignored, DEVICE Delay on port 'Y' applied.
+  Up-hierarchy interconnect delay arises when the load is hierarchically above
+  the source.
+
+
+          Total errors: 0
+          Total warnings: 1262
+   ***    SDF annotation completed: Tue Nov 17 03:50:26 2026
+
+
+
+Warning-[DRTZ] Detect delay value roundoff to 0
+  Delay from design or SDF file roundoff to 0 based on timescale
+  Please use switch -diag timescale to dump detailed information.
+
+Notice: Ports coerced to inout, use -notice for details
+Starting vcs inline pass...
+20 modules and 1 UDP read.
+recompiling package axi3_pkg
+recompiling module axi3_if
+recompiling module AND2X2
+recompiling module BUFX2
+recompiling module BUFX4
+recompiling module DFFPOSX1
+recompiling module HAX1
+recompiling module INVX1
+recompiling module INVX2
+recompiling module NOR3X1
+recompiling module OAI21X1
+recompiling module OR2X2
+recompiling module XNOR2X1
+recompiling module XOR2X1
+recompiling module axi_interconnect_top_mapped
+recompiling module axi_interconnect_top
+recompiling module axi_interconnect_if_top
+recompiling module axi_if_record_harness
+recompiling module tb_axi_interconnect
+recompiling module gate_sdf_annotation
+All of 20 modules done
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x /tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/simv ]; then chmod a-x /tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/simv; fi
+g++  -o /tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir -Wl,-rpath=/usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib -L/usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _2440012_archive_1.so objs/udps/exIG1.o  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o           -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -luclinative /usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o    /usr/local/packages/synopsys_2022/vcs/T-2022.06/linux64/lib/vcs_save_restore_new.o -ldl  -lc -lm -lpthread -ldl 
+/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_sdf_v2/simv up to date
+CPU time: 1.271 seconds to compile + .598 seconds to elab + .307 seconds to link
+
+Error: SDF annotation or timing check failed

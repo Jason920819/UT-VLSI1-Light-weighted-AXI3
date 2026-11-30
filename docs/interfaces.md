@@ -69,3 +69,15 @@ bypass the tracker, or substitute downstream acceptance/completion for these eve
 `axi_addr_decoder` takes addr_i[31:0], returns one-hot select_o[1:0] and hit_o.
 `axi_arbiter` ports remain clk/rst_n, request_i[1:0], release_i, grant_o[1:0],
 owner_o and owner_valid_o. Grant is registered ownership, not a handshake.
+
+## Profile 7 integration
+
+Wire formats and public ports are unchanged. Per-master read/write reservations
+may coexist in profile 7; the frozen shared-admission mutual-exclusion statement
+applies only to shared-capacity profiles. Same-direction acceptance remains blocked
+until that direction's upstream completion. EARLY releases the real-slave owner
+after capturing its final response, retaining the master's buffered response until
+consumed. FAST changes registered handoff scheduling, not combinational isolation.
+A master requiring read-after-write visibility must wait for the write B handshake
+before presenting the dependent AR. No additional ordering between independently
+in-flight read/write transactions is guaranteed.

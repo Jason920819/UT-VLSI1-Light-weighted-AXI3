@@ -1,12 +1,18 @@
 name: RTL regression
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   verilator:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: sudo apt-get update && sudo apt-get install -y verilator g++ make
       - run: python3 scripts/check_syntax.py
+      - run: python3 scripts/check_delivery.py
+      - run: python3 .github/scripts/complete_final_delivery.py --check-config
       - run: python3 scripts/run_regression.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -15,3 +21,30 @@ jobs:
           path: |
             build/*.log
             build/benchmark.json
+  complete-final-delivery:
+    needs: verilator
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.number == 12 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'integration/final-delivery' &&
+      github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Complete the owner-authorized integration and PR cleanup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          VERIFICATION_RESULT: ${{ needs.verilator.result }}
+        run: python3 .github/scripts/complete_final_delivery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-integration-result
+          path: build/integration_result.json

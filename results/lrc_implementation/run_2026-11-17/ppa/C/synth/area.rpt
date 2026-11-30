@@ -1,0 +1,43 @@
+ 
+****************************************
+Report : area
+Design : axi_interconnect_top
+Version: T-2022.03-SP2
+Date   : Tue Nov 17 03:43:39 2026
+****************************************
+
+Library(s) Used:
+
+    gscl45nm (File: /usr/local/packages/FreePDK45/osu_soc/lib/files/gscl45nm.db)
+
+Number of ports:                         1532
+Number of nets:                         10607
+Number of cells:                         9789
+Number of combinational cells:           8695
+Number of sequential cells:              1094
+Number of macros/black boxes:               0
+Number of buf/inv:                       2848
+Number of references:                      10
+
+Combinational area:              19776.301523
+Buf/Inv area:                     4009.699131
+Noncombinational area:            8728.041206
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 28504.342730
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+axi_interconnect_top              28504.3427    100.0  19776.3015  8728.0412  0.0000  axi_interconnect_top
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+Total                                                  19776.3015  8728.0412  0.0000
+
+1

@@ -1,0 +1,131 @@
+diff --git a/rtl/read/axi_read_path.sv b/rtl/read/axi_read_path.sv
+index 48fb615..d46ce42 100644
+--- a/rtl/read/axi_read_path.sv
++++ b/rtl/read/axi_read_path.sv
+@@ -15,6 +15,8 @@ module axi_read_path (
+   // handshake signal depends on an unregistered endpoint payload or READY.
+   m_a_t address_q [0:1];
+   m_r_t r_q [0:1];
++  m_r_t tail_q [0:1], push_data [0:1];
++  logic [1:0] tail_full_q, tail_bad_q, push_r, push_bad, pop_r;
+   logic [1:0] has_q, rfull_q, rbad_q, legal;
+   logic [4:0] error_left_q [0:1];
+   logic [1:0] select [0:1];
+@@ -41,6 +43,10 @@ module axi_read_path (
+ 
+   always_comb begin
+     for (int m=0; m<2; m++) begin
++      push_r[m] = has_q[m] && !legal[m] && !tail_full_q[m] && (error_left_q[m] != 0);
++      push_data[m] = {address_q[m].id,128'd0,address_error(address_q[m]),
++                      (error_left_q[m] == 5'd1)};
++      push_bad[m] = 1'b0;
+       m_rsp_o[m] = '0;
+       // The shared reservation is registered. has_q blocks a second address
+       // even when the master holds a next ARVALID throughout this transaction.
+@@ -48,6 +54,7 @@ module axi_read_path (
+       m_rsp_o[m].r = rst_n ? r_q[m] : m_r_t'('0);
+       m_rsp_o[m].rvalid = rst_n && rfull_q[m] && !rbad_q[m];
+       ar_accept_o[m] = m_req_i[m].arvalid && m_rsp_o[m].arready;
++      pop_r[m] = m_rsp_o[m].rvalid && m_req_i[m].rready;
+       read_done_o[m] = m_rsp_o[m].rvalid && m_req_i[m].rready && r_q[m].last;
+     end
+     release_slot = '0;
+@@ -58,19 +65,26 @@ module axi_read_path (
+           s_req_o[s].ar = {owner[s],address_q[owner[s]]};
+           s_req_o[s].arvalid = has_q[owner[s]];
+         end
+-        // Conservative one-entry buffer: full beats must leave before refill.
++        // Two-entry queue: a spare tail entry permits consecutive captures.
+         // There is deliberately no combinational master-RREADY lookahead.
+-        s_req_o[s].rready = (phase_q[s] == DATA) && !rfull_q[owner[s]];
++        s_req_o[s].rready = (phase_q[s] == DATA) && !tail_full_q[owner[s]];
+         release_slot[s] = (phase_q[s] == DRAIN) && read_done_o[owner[s]];
++        if (s_rsp_i[s].rvalid && s_req_o[s].rready) begin
++          push_r[owner[s]] = 1'b1;
++          push_data[owner[s]] = {s_rsp_i[s].r.id[MASTER_ID_WIDTH-1:0],
++                                s_rsp_i[s].r.data,s_rsp_i[s].r.resp,s_rsp_i[s].r.last};
++          push_bad[owner[s]] = (s_rsp_i[s].r.id != {owner[s],address_q[owner[s]].id}) ||
++            (s_rsp_i[s].r.last != (remaining_q[s] == 5'd1)) || (s_rsp_i[s].r.resp == 2'b01);
++        end
+       end
+     end
+   end
+ 
+   always_ff @(posedge clk) begin
+     if (!rst_n) begin
+-      has_q <= '0; rfull_q <= '0; rbad_q <= '0;
++      has_q <= '0;
+       for (int m=0; m<2; m++) begin
+-        address_q[m] <= '0; r_q[m] <= '0; error_left_q[m] <= '0;
++        address_q[m] <= '0; error_left_q[m] <= '0;
+       end
+       for (int s=0; s<2; s++) begin
+         phase_q[s] <= ADDRESS; remaining_q[s] <= '0;
+@@ -82,17 +96,11 @@ module axi_read_path (
+           has_q[m] <= 1'b1;
+           error_left_q[m] <= {1'b0,m_req_i[m].ar.len} + 5'd1;
+         end
+-        if (m_rsp_o[m].rvalid && m_req_i[m].rready) rfull_q[m] <= 1'b0;
+         if (read_done_o[m]) has_q[m] <= 1'b0;
+         // Distributed default error responder: complete the declared number
+         // of beats (up to 16 for rejected AXI3 lengths), always with zero data.
+-        if (has_q[m] && !legal[m] && !rfull_q[m] && (error_left_q[m] != 0)) begin
+-          r_q[m] <= {address_q[m].id,128'd0,address_error(address_q[m]),
+-                     (error_left_q[m] == 5'd1)};
+-          rfull_q[m] <= 1'b1;
+-          rbad_q[m] <= 1'b0;
++        if (has_q[m] && !legal[m] && push_r[m])
+           error_left_q[m] <= error_left_q[m] - 5'd1;
+-        end
+       end
+       for (int s=0; s<2; s++) begin
+         if (owned[s]) case (phase_q[s])
+@@ -101,13 +109,7 @@ module axi_read_path (
+             phase_q[s] <= DATA;
+           end
+           DATA: if (s_rsp_i[s].rvalid && s_req_o[s].rready) begin
+-            r_q[owner[s]] <= {s_rsp_i[s].r.id[MASTER_ID_WIDTH-1:0],
+-                             s_rsp_i[s].r.data,s_rsp_i[s].r.resp,s_rsp_i[s].r.last};
+-            rfull_q[owner[s]] <= 1'b1;
+-            // Detect violations when captured, not by feeding raw ID/LAST
+-            // back into READY. A bad captured beat is held until reset.
+-            rbad_q[owner[s]] <= (s_rsp_i[s].r.id != {owner[s],address_q[owner[s]].id}) ||
+-              (s_rsp_i[s].r.last != (remaining_q[s] == 5'd1)) || (s_rsp_i[s].r.resp == 2'b01);
++            // The queue captures payload and bad-state through push_r.
+ `ifndef SYNTHESIS
+             assert (s_rsp_i[s].r.id == {owner[s],address_q[owner[s]].id})
+               else $error("AXI_PROTOCOL_RID: slave returned the wrong transaction ID");
+@@ -126,5 +128,33 @@ module axi_read_path (
+       end
+     end
+   end
++
++  // The spare entry absorbs a following beat while the head is delivered.
++  // Slave RREADY depends only on registered occupancy, never master RREADY.
++  for (genvar m=0; m<2; m++) begin : g_rqueue
++    always_ff @(posedge clk) begin
++      if (!rst_n) begin
++        r_q[m] <= '0; tail_q[m] <= '0;
++        rfull_q[m] <= 1'b0; rbad_q[m] <= 1'b0;
++        tail_full_q[m] <= 1'b0; tail_bad_q[m] <= 1'b0;
++      end else begin
++        if (pop_r[m]) begin
++          tail_full_q[m] <= 1'b0;
++          if (tail_full_q[m]) begin
++            r_q[m] <= tail_q[m]; rbad_q[m] <= tail_bad_q[m];
++          end else rfull_q[m] <= 1'b0;
++        end
++        if (push_r[m]) begin
++          if (!rfull_q[m] || (pop_r[m] && !tail_full_q[m])) begin
++            r_q[m] <= push_data[m]; rbad_q[m] <= push_bad[m];
++            rfull_q[m] <= 1'b1;
++          end else begin
++            tail_q[m] <= push_data[m]; tail_bad_q[m] <= push_bad[m];
++            tail_full_q[m] <= 1'b1;
++          end
++        end
++      end
++    end
++  end
+ endmodule
+ `default_nettype wire

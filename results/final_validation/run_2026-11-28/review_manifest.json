@@ -1,0 +1,30 @@
+{
+  "pr_url": "https://github.com/Jason920819/UT-VLSI1-Light-weighted-AXI3/pull/10",
+  "base": "validation/final-profile7",
+  "head": "validation/final-profile7-audit",
+  "tested_verification_commit": "3a90aea52bf7bd52c296196f7f0b350dada4011f",
+  "baseline_tag": "baseline-v1.0.0",
+  "baseline_tag_object": "5c3bb817f1cb8d8251c31f71646adfd9b915c39e",
+  "baseline_resolved_commit": "327a5736187d0206e9cf7e5b874063c2ce95fd91",
+  "public_hash_manifest": "hash_manifest.json",
+  "evidence_directory": "/home/ecelrc/students/cc82986/side_project/axi3_final_evidence_20261128",
+  "archive": {
+    "tested_commit": "3a90aea52bf7bd52c296196f7f0b350dada4011f",
+    "archive_sha256": "8794701c7706ab60cc24d360705a8c76c22d299f3cca3ef5b6ba8b2b60921e8e",
+    "files": 675,
+    "archive_bytes": 32994311
+  },
+  "actual_runs_directory": "/tmp/axi3_final_release_20261128",
+  "sdf": {
+    "p7": "FAIL: strict annotation rejected SDFCOM_UHICD; timing simulation not reached",
+    "baseline": "NOT_RUN",
+    "p0": "NOT_RUN",
+    "p3": "NOT_RUN"
+  },
+  "successful_burst_beats": [
+    1,
+    2
+  ],
+  "formal_proof": false,
+  "publication_scope": "Authored source, numeric summaries and hashes only; raw tool transcripts and physical products remain on LRC"
+}

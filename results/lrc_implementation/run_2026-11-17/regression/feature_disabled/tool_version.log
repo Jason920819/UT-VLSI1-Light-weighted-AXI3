@@ -1,0 +1,14 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_feature_bursts
+# command: vcs -ID
+# returncode: 0
+# timed_out: False
+vcs script version : T-2022.06
+machine name = kamek.ece.utexas.edu 
+machine type = linux64 
+machine os = Linux 4.18.0-553.183.1.el8_10.x86_64  
+The FLEXlm host ID of this machine is "f40270db5d1f e4434bc586d3 e4434bc586d2 e4434bc586d0 e4434bc586d0 e4434bc586d0"
+Compiler version = VCS T-2022.06_Full64
+VCS Build Date = May 31 2022 20:26:29
+If you need to renew your license, please email this information to your
+Account Manager. To obtain contact information for your Account Manager
+please email pass@synopsys.com

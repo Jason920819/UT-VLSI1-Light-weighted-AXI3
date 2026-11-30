@@ -1,0 +1,19 @@
+{
+  "parent_commit": "0540988e65a9756a5e76dbaadd04103940129004",
+  "baseline_tag": "baseline-v1.0.0",
+  "baseline_resolved_commit": "327a5736187d0206e9cf7e5b874063c2ce95fd91",
+  "pr_dependencies": [
+    6,
+    8
+  ],
+  "selected_profile": 7,
+  "successful_beats": [
+    1,
+    2
+  ],
+  "formal_proof": false,
+  "sdf_status": "FAIL: SDFCOM_UHICD ignored output interconnect delays",
+  "private_archive_sha256": "68e1f8e32b6571ec8a6d8b73ba2eeef6538d4029609679c314f3c5bd35f8a853",
+  "private_archive_files": 971,
+  "evidence_location": "../axi3_final_evidence_20261124/private_evidence.tar.gz"
+}

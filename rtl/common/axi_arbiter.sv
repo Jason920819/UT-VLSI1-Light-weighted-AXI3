@@ -1,5 +1,7 @@
 `default_nettype none
-module axi_arbiter (
+module axi_arbiter #(
+  parameter bit FAST_HANDOFF = 1'b0
+) (
   input  logic       clk,
   input  logic       rst_n,
   input  logic [1:0] request_i, // Eligible masters for one slave/direction.
@@ -21,8 +23,13 @@ module axi_arbiter (
     end else if (valid_q) begin
       // Rotate only after the final response, never on an address or data beat.
       if (release_i) begin
-        valid_q <= 1'b0;
         next_q <= ~owner_q;
+        // The old owner's request may still describe the completing address.
+        // Only the other already eligible master can take the slot directly.
+        if (FAST_HANDOFF && request_i[~owner_q]) begin
+          owner_q <= ~owner_q;
+          valid_q <= 1'b1;
+        end else valid_q <= 1'b0;
       end
     end else if (|request_i) begin
       owner_q <= request_i[next_q] ? next_q : ~next_q;

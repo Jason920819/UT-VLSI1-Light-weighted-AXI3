@@ -1,0 +1,75 @@
+ 
+****************************************
+Report : resources
+Design : axi_interconnect_top
+Version: T-2022.03-SP2
+Date   : Tue Nov 17 03:43:33 2026
+****************************************
+
+Resource Sharing Report 
+
+===============================================================================
+|          |              |            | Contained     |                      |
+| Resource | Module       | Parameters | Resources     | Contained Operations |
+===============================================================================
+| u_read/r304             |            |               |                      |
+|          | DW01_cmp2    | width=4    |               | u_read/lte_113_C30_rn |
+| u_read/r306             |            |               |                      |
+|          | DW01_cmp2    | width=4    |               | u_read/lte_113_C30_G2_rn |
+| u_read/r308             |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_read/add_83        |
+| u_read/r310             |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_read/sub_94        |
+| u_read/r312             |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_read/add_83_I2     |
+| u_read/r314             |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_read/sub_94_I2     |
+| u_read/r316             |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_read/add_100       |
+| u_read/r318             |            |               |                      |
+|          | DW01_cmp6    | width=3    |               | u_read/ne_109        |
+| u_read/r320             |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_read/sub_119       |
+| u_read/r322             |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_read/add_100_I2    |
+| u_read/r324             |            |               |                      |
+|          | DW01_cmp6    | width=3    |               | u_read/ne_109_I2     |
+| u_read/r326             |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_read/sub_119_I2    |
+| u_write/r628            |            |               |                      |
+|          | DW01_cmp2    | width=4    |               | u_write/lte_113_C31_rn |
+| u_write/r630            |            |               |                      |
+|          | DW01_cmp2    | width=4    |               | u_write/lte_113_C31_G2_rn |
+| u_write/r632            |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_write/add_89       |
+| u_write/r634            |            |               |                      |
+|          | DW01_cmp6    | width=2    |               | u_write/ne_94        |
+| u_write/r636            |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_write/sub_96       |
+| u_write/r638            |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_write/add_89_I2    |
+| u_write/r640            |            |               |                      |
+|          | DW01_cmp6    | width=2    |               | u_write/ne_94_I2     |
+| u_write/r642            |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_write/sub_96_I2    |
+| u_write/r644            |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_write/add_122      |
+| u_write/r646            |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_write/sub_127      |
+| u_write/r648            |            |               |                      |
+|          | DW01_cmp6    | width=3    |               | u_write/ne_133       |
+| u_write/r650            |            |               |                      |
+|          | DW01_inc     | width=5    |               | u_write/add_122_I2   |
+| u_write/r652            |            |               |                      |
+|          | DW01_dec     | width=5    |               | u_write/sub_127_I2   |
+| u_write/r654            |            |               |                      |
+|          | DW01_cmp6    | width=3    |               | u_write/ne_133_I2    |
+| u_read/g_slave[0].u_arbiter/r62      |               |                      |
+|          | DW01_ash     | A_width=2  |               | u_read/g_slave[0].u_arbiter/sll_15 |
+            |            |               |                      |
+|          |              | SH_width=1 |               |                      |
+===============================================================================
+
+
+No implementations to report
+1

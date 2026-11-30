@@ -1,0 +1,18 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 57.92  81.86  37.36  35.05  36.11  57.14 100.00 
+
+
+Total modules in report: 7
+-------------------------------------------------------------------------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+  5.71 --     --       5.71 --     --     --     axi_addr_decoder     
+ 28.18 --     --      28.18 --     --     --     axi_interconnect_top 
+ 50.61  61.90  50.00  63.64  37.50  40.00 --     axi_master_tracker   
+ 56.01  80.21  17.86  38.00  37.50  62.50 100.00 axi_read_path        
+ 64.40  92.21  18.75  42.14  33.33 100.00 100.00 axi_write_path       
+ 92.26 100.00  85.71  83.33 --     100.00 --     axi_arbiter          
+--     --     --     --     --     --     --     tb_axi_isolation     
+

@@ -1,0 +1,27 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer
+# command: /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_interconnect +SEED=1 +ntb_random_seed=1 -assert finish_maxfail=1 +BENCH -cm line+cond+tgl+fsm+branch+assert -cm_dir /home/ecelrc/students/cc82986/side_project/axi3_exp_buffer/build/experiment_regression/tb_axi_interconnect.vdb -cm_name benchmark
+# returncode: 0
+# timed_out: False
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:30 2026
+
+ VCS Coverage Metrics Release T-2022.06_Full64 Copyright (c) 1991-2022 by Synopsys Inc.
+BENCH,single_master_1beat,32,272,16,16,80,96,32
+BENCH,single_master_2beat,32,320,16,16,96,128,64
+BENCH,parallel_slaves_2beat,64,320,32,32,192,256,128
+BENCH,contended_slave_2beat,64,328,32,32,192,264,128
+PASS deterministic benchmark
+$finish called from file "tb/tb_axi_interconnect.sv", line 495.
+$finish at simulation time             12600000
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 12600000 ps
+CPU Time:      0.380 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 03:30:53 2026

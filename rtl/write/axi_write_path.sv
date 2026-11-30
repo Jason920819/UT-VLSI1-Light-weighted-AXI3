@@ -21,6 +21,7 @@ module axi_write_path (
   logic [1:0] select [0:1];
   logic [1:0] request [0:1];
   logic [1:0] release_slot, owner, owned;
+  logic [1:0] issued_q; // Address already forwarded; never arbitrate it twice.
   typedef enum logic [1:0] {ADDRESS, DATA, RESPONSE, DRAIN} phase_t;
   phase_t phase_q [0:1];
   logic [4:0] remaining_q [0:1];
@@ -32,9 +33,10 @@ module axi_write_path (
   end
   for (genvar s=0; s<2; s++) begin : g_slave
     for (genvar m=0; m<2; m++) begin : g_request
-      assign request[s][m] = has_q[m] && legal[m] && select[m][s];
+      assign request[s][m] = has_q[m] && legal[m] && select[m][s] &&
+                              (!ARCH_EARLY_RELEASE || !issued_q[m]);
     end
-    axi_arbiter u_arbiter (.clk(clk), .rst_n(rst_n),
+    axi_arbiter #(.FAST_HANDOFF(ARCH_FAST_HANDOFF)) u_arbiter (.clk(clk), .rst_n(rst_n),
       .request_i(request[s]), .release_i(release_slot[s]),
       .grant_o(), .owner_o(owner[s]), .owner_valid_o(owned[s]));
   end
@@ -67,13 +69,16 @@ module axi_write_path (
           s_req_o[s].wvalid = wfull_q[owner[s]] && !wbad_q[owner[s]];
         end
         s_req_o[s].bready = (phase_q[s] == RESPONSE) && !bfull_q[owner[s]];
-        release_slot[s] = (phase_q[s] == DRAIN) && write_done_o[owner[s]];
+        release_slot[s] = ARCH_EARLY_RELEASE ?
+          ((phase_q[s] == RESPONSE) && s_rsp_i[s].bvalid && s_req_o[s].bready) :
+          ((phase_q[s] == DRAIN) && write_done_o[owner[s]]);
       end
     end
   end
 
   always_ff @(posedge clk) begin
     if (!rst_n) begin
+      issued_q <= '0;
       has_q <= '0; wfull_q <= '0; wbad_q <= '0; bfull_q <= '0; bbad_q <= '0;
       for (int m=0; m<2; m++) begin
         address_q[m] <= '0; w_q[m] <= '0; b_q[m] <= '0; input_left_q[m] <= '0;
@@ -84,6 +89,7 @@ module axi_write_path (
     end else begin
       for (int m=0; m<2; m++) begin
         if (aw_accept_o[m]) begin
+          issued_q[m] <= 1'b0;
           address_q[m] <= m_req_i[m].aw;
           has_q[m] <= 1'b1;
           input_left_q[m] <= {1'b0,m_req_i[m].aw.len} + 5'd1;
@@ -119,6 +125,7 @@ module axi_write_path (
       for (int s=0; s<2; s++) begin
         if (owned[s]) case (phase_q[s])
           ADDRESS: if (s_req_o[s].awvalid && s_rsp_i[s].awready) begin
+            if (ARCH_EARLY_RELEASE) issued_q[owner[s]] <= 1'b1;
             remaining_q[s] <= {1'b0,address_q[owner[s]].len} + 5'd1;
             phase_q[s] <= DATA;
           end
@@ -138,9 +145,9 @@ module axi_write_path (
             assert (s_rsp_i[s].b.resp != 2'b01)
               else $error("AXI_PROTOCOL_BRESP: exclusive responses are outside baseline scope");
 `endif
-            phase_q[s] <= DRAIN;
+            phase_q[s] <= ARCH_EARLY_RELEASE ? ADDRESS : DRAIN;
           end
-          // Releasing at the slave B handshake would allow premature reuse.
+          // Early mode retains the master response and blocks its issued address.
           DRAIN: if (release_slot[s]) phase_q[s] <= ADDRESS;
           default: phase_q[s] <= ADDRESS;
         endcase

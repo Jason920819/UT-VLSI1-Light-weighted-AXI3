@@ -1,0 +1,34 @@
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 04:00 2026
+INJECT fault=3: a matching AXI_PROTOCOL assertion must fire
+"rtl/write/axi_write_path.sv", 136: tb_axi_interconnect.dut.u_write.unnamed$$_9.unnamed$$_10: started at 135000ps failed at 135000ps
+	Offending '(s_rsp_i[s].b.id == {owner[s], address_q[owner[s]].id})'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/write/axi_write_path.sv", 136: tb_axi_interconnect.dut.u_write.unnamed$$_9.unnamed$$_10: at time 135000 ps
+AXI_PROTOCOL_BID: slave returned the wrong transaction ID
+"rtl/write/axi_write_path.sv", 136: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_9.unnamed$$_10: started at 135000ps failed at 135000ps
+	Offending '(s_rsp_i[s].b.id == {owner[s], address_q[owner[s]].id})'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/write/axi_write_path.sv", 136: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_9.unnamed$$_10: at time 135000 ps
+AXI_PROTOCOL_BID: slave returned the wrong transaction ID
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 135000 ps
+CPU Time:      0.250 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 04:00:59 2026

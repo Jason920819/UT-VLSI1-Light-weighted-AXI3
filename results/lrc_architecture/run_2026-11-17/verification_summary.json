@@ -1,0 +1,1887 @@
+{
+  "reference_commit": "6f6a4efaba8e7e7a56d3232e106e77614069f609",
+  "seeds": [
+    1,
+    7,
+    42,
+    2026,
+    920819
+  ],
+  "scope": "Aggregate project results only; full and redacted tool transcripts remain on LRC",
+  "rtl_profiles": [
+    {
+      "profile": 0,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 50,
+              "other_completion_cycle": 59
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 54
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 54
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 50,
+              "other_completion_cycle": 61
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 53
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 58
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "urg",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "PASS: original five-seed suite"
+    },
+    {
+      "profile": 1,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 51
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 53
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 56
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 51
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 56
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 53
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 56
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "PASS: original five-seed suite"
+    },
+    {
+      "profile": 2,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 20
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 19
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 17
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 53,
+              "other_completion_cycle": 25
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 21
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 16
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 21
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "PASS: original five-seed suite"
+    },
+    {
+      "profile": 3,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 19
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 17
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 50,
+              "other_completion_cycle": 21
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 17
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 20
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 20
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            0,
+            1
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 19
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "PASS: original five-seed suite"
+    },
+    {
+      "profile": 4,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1166,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 53
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 58
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1182,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 60
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1174,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 53
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1186,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1195,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "NOT_RUN: one-total-outstanding expectations do not describe split read/write mode"
+    },
+    {
+      "profile": 5,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1097,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 58
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1127,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 56
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1120,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 53
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 50,
+              "other_completion_cycle": 61
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1098,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 57
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1103,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 52
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 59
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "NOT_RUN: one-total-outstanding expectations do not describe split read/write mode"
+    },
+    {
+      "profile": 6,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1047,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 19
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1084,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 20
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1068,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 22
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1067,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 20
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1068,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 17
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 19
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "NOT_RUN: one-total-outstanding expectations do not describe split read/write mode"
+    },
+    {
+      "profile": 7,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1073,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 19
+            }
+          ]
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1112,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 20
+            }
+          ]
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1095,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 22
+            }
+          ]
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1090,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 47,
+              "other_completion_cycle": 15
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 20
+            }
+          ]
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS",
+          "counts": [
+            675,
+            336,
+            339,
+            1095,
+            2
+          ],
+          "head_of_line": [
+            {
+              "direction": "read",
+              "held_completion_cycle": 49,
+              "other_completion_cycle": 17
+            },
+            {
+              "direction": "write",
+              "held_completion_cycle": 48,
+              "other_completion_cycle": 19
+            }
+          ]
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_WLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RID",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RLAST",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_BRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "fault_RRESP",
+          "status": "PASS"
+        },
+        {
+          "name": "urg",
+          "status": "PASS"
+        }
+      ],
+      "frozen_capacity_suite": "NOT_RUN: one-total-outstanding expectations do not describe split read/write mode"
+    }
+  ],
+  "routed_gate_profiles": [
+    {
+      "profile": 0,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_920819",
+          "status": "PASS"
+        }
+      ],
+      "mode": "zero-delay functional gate simulation; no SDF timing claim"
+    },
+    {
+      "profile": 3,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_seed_920819",
+          "status": "PASS"
+        }
+      ],
+      "mode": "zero-delay functional gate simulation; no SDF timing claim"
+    },
+    {
+      "profile": 6,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        }
+      ],
+      "mode": "zero-delay functional gate simulation; no SDF timing claim"
+    },
+    {
+      "profile": 7,
+      "status": "PASS",
+      "tests": [
+        {
+          "name": "tool_version",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_arch_controls",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "tb_axi_interconnect_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "frozen_compile",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_1",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_7",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_42",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_2026",
+          "status": "PASS"
+        },
+        {
+          "name": "seed_920819",
+          "status": "PASS"
+        },
+        {
+          "name": "architecture_benchmark",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed_benchmark",
+          "status": "PASS"
+        }
+      ],
+      "mode": "zero-delay functional gate simulation; no SDF timing claim"
+    }
+  ],
+  "baseline_compatibility": {
+    "status": "PASS",
+    "checks": 22
+  }
+}

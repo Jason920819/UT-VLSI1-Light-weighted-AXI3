@@ -1,0 +1,1664 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nworst 2
+        -max_paths 20
+        -transition_time
+        -capacitance
+Design : axi_interconnect_top
+Version: T-2022.03-SP2
+Date   : Tue Nov 17 03:43:39 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_full_q_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4560/Y (NOR3X1)                       0.00      0.26      0.22       4.24 f
+  U939/Y (OR2X1)                                0.00      0.01      0.07       4.32 f
+  u_read_tail_full_q_reg_0_/D (DFFPOSX1)                  0.01      0.00       4.32 f
+  data arrival time                                                            4.32
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_full_q_reg_0_/CLK (DFFPOSX1)                          0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.32
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.55
+
+
+  Startpoint: u_read_address_q_reg_1__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_full_q_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_1__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_1__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_1_add_110_C32_G2_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2542/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2543/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5911/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5935/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U520/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U518/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U517/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U214/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U501/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U502/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U503/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U500/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U504/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U505/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U506/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U507/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U508/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U509/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U510/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U511/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U512/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U513/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U514/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U515/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U516/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U533/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5958/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6032/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6033/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U3013/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U497/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U496/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U495/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4643/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2541/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2539/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4639/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4634/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4632/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U625/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U383/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4631/Y (NOR3X1)                       0.00      0.26      0.22       4.24 f
+  U938/Y (OR2X1)                                0.00      0.01      0.07       4.32 f
+  u_read_tail_full_q_reg_1_/D (DFFPOSX1)                  0.01      0.00       4.32 f
+  data arrival time                                                            4.32
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_full_q_reg_1_/CLK (DFFPOSX1)                          0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.32
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.55
+
+
+  Startpoint: u_read_address_q_reg_0__len__0_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_full_q_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__0_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__0_/Q (DFFPOSX1)
+                                                0.00      0.02      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.17 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.26 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.34 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.55 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.63 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.67 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.70 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.74 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.79 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.80 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.86 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.92 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.98 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.05 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.11 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.17 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.23 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.36 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.42 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.48 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.54 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.61 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.67 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.73 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.79 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.93 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.01 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.07 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.10 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.17 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.21 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.24 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.28 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.32 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.35 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.39 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.01 r
+  u_read_U4560/Y (NOR3X1)                       0.00      0.26      0.22       4.24 f
+  U939/Y (OR2X1)                                0.00      0.01      0.07       4.31 f
+  u_read_tail_full_q_reg_0_/D (DFFPOSX1)                  0.01      0.00       4.31 f
+  data arrival time                                                            4.31
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_full_q_reg_0_/CLK (DFFPOSX1)                          0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.31
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.56
+
+
+  Startpoint: u_read_address_q_reg_1__len__0_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_full_q_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_1__len__0_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_1__len__0_/Q (DFFPOSX1)
+                                                0.00      0.02      0.11       0.11 f
+  u_read_dp_cluster_1_add_110_C32_G2_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.17 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.26 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.34 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_1_add_1_root_sub_110_C32_G2_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2542/Y (AND2X1)                              0.01      0.03      0.04       0.55 f
+  U2543/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5911/Y (XOR2X1)                              0.00      0.05      0.04       0.63 r
+  U5935/Y (NOR3X1)                              0.00      0.02      0.03       0.67 f
+  U520/Y (AND2X1)                               0.00      0.02      0.03       0.70 f
+  U518/Y (AND2X1)                               0.00      0.02      0.04       0.74 f
+  U517/Y (AND2X1)                               0.00      0.02      0.05       0.79 f
+  U214/Y (INVX1)                                0.00      0.00      0.01       0.80 r
+  U501/Y (OR2X1)                                0.01      0.04      0.06       0.86 r
+  U502/Y (OR2X1)                                0.01      0.04      0.06       0.92 r
+  U503/Y (OR2X1)                                0.01      0.04      0.06       0.98 r
+  U500/Y (OR2X1)                                0.01      0.04      0.06       1.05 r
+  U504/Y (OR2X1)                                0.01      0.04      0.06       1.11 r
+  U505/Y (OR2X1)                                0.01      0.04      0.06       1.17 r
+  U506/Y (OR2X1)                                0.01      0.04      0.06       1.23 r
+  U507/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U508/Y (OR2X1)                                0.01      0.04      0.06       1.36 r
+  U509/Y (OR2X1)                                0.01      0.04      0.06       1.42 r
+  U510/Y (OR2X1)                                0.01      0.04      0.06       1.48 r
+  U511/Y (OR2X1)                                0.01      0.04      0.06       1.54 r
+  U512/Y (OR2X1)                                0.01      0.04      0.06       1.61 r
+  U513/Y (OR2X1)                                0.01      0.04      0.06       1.67 r
+  U514/Y (OR2X1)                                0.01      0.04      0.06       1.73 r
+  U515/Y (OR2X1)                                0.01      0.04      0.06       1.79 r
+  U516/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U533/Y (OR2X1)                                0.01      0.06      0.07       1.93 r
+  U5958/Y (XNOR2X1)                             0.01      0.08      0.08       2.01 r
+  U6032/Y (XOR2X1)                              0.00      0.05      0.06       2.07 r
+  U6033/Y (NOR3X1)                              0.00      0.02      0.03       2.10 f
+  U3013/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U497/Y (AND2X1)                               0.00      0.02      0.03       2.17 f
+  U496/Y (AND2X1)                               0.00      0.01      0.04       2.21 f
+  U495/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4643/Y (NOR3X1)                       0.00      0.02      0.03       2.24 f
+  U2541/Y (AND2X1)                              0.00      0.02      0.03       2.28 f
+  U2539/Y (AND2X1)                              0.01      0.03      0.04       2.32 f
+  u_read_U4639/Y (NOR3X1)                       0.00      0.06      0.03       2.35 r
+  u_read_U4634/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4632/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U625/Y (INVX1)                                0.00      0.44      0.20       3.39 f
+  U383/Y (INVX1)                                0.16      0.79      0.62       4.01 r
+  u_read_U4631/Y (NOR3X1)                       0.00      0.26      0.22       4.24 f
+  U938/Y (OR2X1)                                0.00      0.01      0.07       4.31 f
+  u_read_tail_full_q_reg_1_/D (DFFPOSX1)                  0.01      0.00       4.31 f
+  data arrival time                                                            4.31
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_full_q_reg_1_/CLK (DFFPOSX1)                          0.00       5.95 r
+  library setup time                                               -0.08       5.87
+  data required time                                                           5.87
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.87
+  data arrival time                                                           -4.31
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.56
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4039/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__1_/D (DFFPOSX1)              0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__1_/CLK (DFFPOSX1)                      0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__2_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4036/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__2_/D (DFFPOSX1)              0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__2_/CLK (DFFPOSX1)                      0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__6_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4024/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__6_/D (DFFPOSX1)              0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__6_/CLK (DFFPOSX1)                      0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__7_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4021/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__7_/D (DFFPOSX1)              0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__7_/CLK (DFFPOSX1)                      0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__12_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4006/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__12_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__12_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__14_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U4000/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__14_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__14_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__15_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3997/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__15_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__15_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__16_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3994/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__16_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__16_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__17_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3991/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__17_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__17_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__18_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3988/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__18_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__18_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__19_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3985/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__19_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__19_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__20_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3982/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__20_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__20_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__21_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3979/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__21_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__21_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__22_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3976/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__22_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__22_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__23_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3973/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__23_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__23_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+  Startpoint: u_read_address_q_reg_0__len__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_read_tail_q_reg_0__data__24_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_read_address_q_reg_0__len__1_/CLK (DFFPOSX1)          0.05      0.00 #     0.00 r
+  u_read_address_q_reg_0__len__1_/Q (DFFPOSX1)
+                                                0.01      0.03      0.11       0.11 f
+  u_read_dp_cluster_0_add_110_C32_rn_U1_1_1/YS (HAX1)
+                                                0.01      0.03      0.07       0.18 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_5/YC (FAX1)
+                                                0.01      0.03      0.09       0.27 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_6/YC (FAX1)
+                                                0.01      0.03      0.08       0.35 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_7/YC (FAX1)
+                                                0.01      0.03      0.08       0.43 f
+  u_read_dp_cluster_0_add_1_root_sub_110_C32_rn_U1_8/YC (FAX1)
+                                                0.01      0.03      0.08       0.51 f
+  U2207/Y (AND2X1)                              0.01      0.03      0.04       0.56 f
+  U2208/Y (AND2X1)                              0.01      0.03      0.04       0.60 f
+  U5889/Y (XOR2X1)                              0.00      0.05      0.04       0.64 r
+  U5960/Y (NOR3X1)                              0.00      0.02      0.03       0.68 f
+  U483/Y (AND2X1)                               0.00      0.02      0.03       0.71 f
+  U481/Y (AND2X1)                               0.00      0.02      0.04       0.75 f
+  U480/Y (AND2X1)                               0.00      0.02      0.05       0.80 f
+  U103/Y (INVX1)                                0.00      0.00      0.01       0.81 r
+  U464/Y (OR2X1)                                0.01      0.04      0.06       0.87 r
+  U465/Y (OR2X1)                                0.01      0.04      0.06       0.93 r
+  U466/Y (OR2X1)                                0.01      0.04      0.06       0.99 r
+  U463/Y (OR2X1)                                0.01      0.04      0.06       1.06 r
+  U467/Y (OR2X1)                                0.01      0.04      0.06       1.12 r
+  U468/Y (OR2X1)                                0.01      0.04      0.06       1.18 r
+  U469/Y (OR2X1)                                0.01      0.04      0.06       1.24 r
+  U470/Y (OR2X1)                                0.01      0.04      0.06       1.30 r
+  U471/Y (OR2X1)                                0.01      0.04      0.06       1.37 r
+  U472/Y (OR2X1)                                0.01      0.04      0.06       1.43 r
+  U473/Y (OR2X1)                                0.01      0.04      0.06       1.49 r
+  U474/Y (OR2X1)                                0.01      0.04      0.06       1.55 r
+  U475/Y (OR2X1)                                0.01      0.04      0.06       1.62 r
+  U476/Y (OR2X1)                                0.01      0.04      0.06       1.68 r
+  U477/Y (OR2X1)                                0.01      0.04      0.06       1.74 r
+  U478/Y (OR2X1)                                0.01      0.04      0.06       1.80 r
+  U479/Y (OR2X1)                                0.01      0.04      0.06       1.86 r
+  U530/Y (OR2X1)                                0.01      0.06      0.07       1.94 r
+  U5983/Y (XNOR2X1)                             0.01      0.08      0.08       2.02 r
+  U6080/Y (XOR2X1)                              0.00      0.05      0.06       2.08 r
+  U6081/Y (NOR3X1)                              0.00      0.02      0.03       2.11 f
+  U2940/Y (AND2X1)                              0.00      0.02      0.03       2.14 f
+  U462/Y (AND2X1)                               0.00      0.02      0.03       2.18 f
+  U461/Y (AND2X1)                               0.00      0.01      0.04       2.22 f
+  U460/Y (INVX1)                                0.00      0.00      0.01       2.22 r
+  u_read_U4591/Y (NOR3X1)                       0.00      0.02      0.03       2.25 f
+  U2214/Y (AND2X1)                              0.00      0.02      0.03       2.29 f
+  U2212/Y (AND2X1)                              0.01      0.03      0.04       2.33 f
+  u_read_U4587/Y (NOR3X1)                       0.00      0.06      0.03       2.36 r
+  u_read_U4586/Y (NOR3X1)                       0.01      0.05      0.06       2.42 f
+  u_read_U4585/Y (OAI21X1)                      0.23      1.13      0.78       3.20 r
+  U624/Y (INVX1)                                0.00      0.44      0.20       3.40 f
+  U382/Y (INVX1)                                0.16      0.79      0.62       4.02 r
+  u_read_U3970/Y (OAI21X1)                      0.00      0.17      0.14       4.16 f
+  u_read_tail_q_reg_0__data__24_/D (DFFPOSX1)             0.17      0.00       4.16 f
+  data arrival time                                                            4.16
+
+  clock clk (rise edge)                                             6.00       6.00
+  clock network delay (ideal)                                       0.00       6.00
+  clock uncertainty                                                -0.05       5.95
+  u_read_tail_q_reg_0__data__24_/CLK (DFFPOSX1)                     0.00       5.95 r
+  library setup time                                               -0.11       5.84
+  data required time                                                           5.84
+  ------------------------------------------------------------------------------------
+  data required time                                                           5.84
+  data arrival time                                                           -4.16
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  1.67
+
+
+1

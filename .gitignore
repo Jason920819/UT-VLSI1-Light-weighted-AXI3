@@ -36,3 +36,10 @@ urgReport/
 
 # Preserve compact, auditable LRC simulation logs only.
 !results/lrc_simulation/**/*.log
+!results/lrc_implementation/**/*.log
+!results/lrc_architecture/**/*.log
+
+# Curated short VCD windows are intentional delivery artifacts.
+!artifacts/simulation/**/*.vcd
+# These are layout screenshots, not simulator crash dumps matched by core.*.
+!artifacts/layout/**/core.png

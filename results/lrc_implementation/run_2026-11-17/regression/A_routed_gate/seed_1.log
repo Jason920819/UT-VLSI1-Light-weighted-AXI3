@@ -1,0 +1,17 @@
+# command: ['/tmp/axi3_lrc_artifacts_20261117/gate_tests/A_routed_final/simv', '+SEED=1', '+ntb_random_seed=1', '-assert', 'finish_maxfail=1']
+# returncode: 0
+Notice: timing checks disabled with +notimingcheck at compile-time
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:56 2026
+FAIR PASS: 6 reads and 6 writes alternate under sustained direction requests
+TRAFFIC PASS addresses=414 writes=206 reads=208
+STALL COVERAGE AW=58 W=84 B=550 AR=94 R=520
+ERROR PASS addresses=605 writes=302 reads=303: lengths 1..16, no downstream error-request offers
+PASS seed=1 cycles=6626: data, IDs, strobes, bursts, stalls, admission, legality, reset
+$finish called from file "tb/tb_axi_interconnect.sv", line 655.
+$finish at simulation time             66260000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 66260000 ps
+CPU Time:      0.420 seconds;       Data structure size:   1.4Mb
+Tue Nov 17 03:56:37 2026

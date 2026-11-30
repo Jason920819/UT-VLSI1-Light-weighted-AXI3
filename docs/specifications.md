@@ -93,3 +93,25 @@ LOCK=00, CACHE=0000 and PROT=000 as needed. Narrow/unaligned successful accesses
 FIXED/WRAP success, interleaving, exclusives, multiple outstanding, CDC and burst
 splitting are outside scope. Reset is held low across a clock edge and shared
 with endpoints. No in-flight recovery or memory-content reset is performed.
+
+## Selectable architecture contract (final delivery)
+
+The table above describes the frozen baseline, not every selectable architecture.
+The retained address optimization A/profile 0 preserves its capacity and ordering.
+Profile 3 enables FAST handoff and EARLY slave release but retains one total
+reserved/active transaction per master. Profile 7 additionally enables SPLIT:
+each master may have one read and one write in flight, but never two of the same
+direction. A dependent read must not present ARVALID until the preceding write's
+BVALID/BREADY handshake completes. Independent reads and writes may overlap only
+when the system does not require extra cross-direction ordering; tests use disjoint
+addresses. This is a changed capacity/ordering contract, not baseline equivalence.
+Address map, IDs, byte strobes, successful 1/2-beat INCR subset, full error beat
+responses, registered isolation, AW-first endpoint contract and coordinated
+synchronous reset are unchanged. Reset cancels in-flight transactions; verification
+must record those cancellations rather than count them as completions.
+
+Unconfigured RTL defaults to profile 0. The explicit final build entry is
+`bash scripts/build_profile7.sh NEW_OUTPUT_DIRECTORY`, which sets
+`AXI3_ARCH_PROFILE=7`. Synthesis uses
+`bash scripts/run_lrc_implementation.sh --arch-profile 7 --clock-ns 6 --output NEW_DIR`.
+No four-beat definition is enabled by these entries.

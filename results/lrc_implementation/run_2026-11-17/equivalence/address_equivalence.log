@@ -1,0 +1,10 @@
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:20 2026
+PASS address equivalence: 67208864 cases
+$finish called from file "flow/lrc/tb_address_equivalence.sv", line 35.
+$finish at simulation time                    0
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 0
+CPU Time:      9.350 seconds;       Data structure size:   0.0Mb
+Tue Nov 17 03:21:01 2026

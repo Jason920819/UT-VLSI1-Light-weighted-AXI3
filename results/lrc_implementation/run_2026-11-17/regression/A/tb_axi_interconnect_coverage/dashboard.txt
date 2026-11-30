@@ -1,0 +1,27 @@
+Dashboard
+
+Date: Tue Nov 17 03:21:39 2026
+
+User: cc82986
+
+Version: T-2022.06
+Command line: urg -dir /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation/build/candidate_regression/tb_axi_interconnect.vdb -format both -report /home/ecelrc/students/cc82986/side_project/axi3_lrc_implementation/build/candidate_regression/tb_axi_interconnect_coverage
+Number of tests: 6
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 86.56  97.73  86.00  69.95  77.78  87.88 100.00 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+ 86.56  97.73  86.00  69.95  77.78  87.88 100.00 tb_axi_interconnect 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 85.14  97.33  84.81  69.99  77.78  80.95 100.00 
+

@@ -1,0 +1,15 @@
+# command: ['/tmp/axi3_lrc_artifacts_20261117/feature_regression_final/simv', '+FEATURE_BENCH', '+BENCH', '+SEED=1', '+ntb_random_seed=1', '-assert', 'finish_maxfail=1']
+# returncode: 0
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 04:00 2026
+BENCH,single_master_4beat,32,464,16,16,176,192,128
+BENCH,parallel_slaves_4beat,64,464,32,32,352,384,256
+BENCH,contended_slave_4beat,64,476,32,32,352,396,256
+PASS four-beat benchmark
+$finish called from file "/tmp/axi3_lrc_artifacts_20261117/feature_regression_final/tb_feature_generated.sv", line 553.
+$finish at simulation time             14200000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 14200000 ps
+CPU Time:      0.260 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 04:00:58 2026

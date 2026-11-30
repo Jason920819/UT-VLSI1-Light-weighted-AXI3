@@ -1,79 +1,84 @@
-# Lightweight AXI3 Interconnect - Baseline v1
+# Lightweight AXI3 interconnect
 
-Functional, deliberately conservative 2-master x 2-slave AXI3 **restricted subset**.
-The frozen reference is the annotated tag `baseline-v1.0.0`; develop optimizations
-on separate branches. A baseline is a correct reference implementation, not a
-claim that synthesis tools must disable their normal logic optimizations.
-
-The fabric provides 32-bit addresses, 128-bit data, 1/2-beat INCR bursts,
-16-bit byte strobes, local/extended IDs of 2/3 bits, one total transaction per
-master, independent read/write slave slots, two levels of round-robin scheduling,
-registered channel storage, and complete error responses for rejected requests.
-It contains no CPU, DMA or memory macro; those are external endpoints.
+A working two-master/two-slave restricted AXI3 interconnect: 32-bit addresses,
+128-bit data, byte writes, registered channel storage, arbitration and error responses.
+The selected final version is **final_profile7** (FAST + EARLY + SPLIT).
+Successful transactions remain **one/two-beat INCR**; this delivery adds no four/16-beat feature.
 
 ## Start here
 
-- [Delivery report](docs/baseline_v1_report.md): what was built,
-  how the system operates, validation, remaining work and future improvements.
-- [English design and integration guide](docs/read_write_design_and_integration.md).
-- [Frozen specifications](docs/specifications.md) and [interfaces](docs/interfaces.md).
-- [Architecture decision](docs/decisions/0001-baseline-v1.md).
-- [Validation record](docs/validation_results.md).
-- [Comparison and preservation procedure](docs/baseline_comparison.md).
-- [Recorded machine-readable reference](results/baseline_v1/).
-- [Release notes and provenance](docs/baseline_release_notes.md).
+1. [Project overview](docs/project_overview.md): operation, contracts and four variants.
+2. [Repository guide](docs/repository_guide.md): directories, branch dependencies and commands.
+3. [Final comparison](docs/final_comparison.md): measured simulation and post-route results.
+4. [Evidence guide](docs/evidence_guide.md): data, portable waves, layout images and retention.
 
-## Reproduce
+## Four explicit variants
 
-```sh
-# Python 3.9+, Verilator 5.x, GNU make and a suitable C++ compiler.
-python3 scripts/check_syntax.py
-python3 scripts/run_regression.py
-# Optional local generic synthesis: Yosys with the slang frontend.
-python3 scripts/run_synthesis.py
-python3 scripts/compare_results.py
+| Stable name | Selection | Source | Per-master capacity |
+|---|---|---|---|
+| [baseline](configs/variants/baseline.json) | original baseline-v1.0.0 | pinned original checkout | one transaction total |
+| [address_opt](configs/variants/address_opt.json) | A / profile 0 | common pinned optimized RTL | one transaction total |
+| [fast_early](configs/variants/fast_early.json) | A / profile 3 | common pinned optimized RTL | one transaction total |
+| [final_profile7](configs/variants/final_profile7.json) | A / profile 7; selected final | common pinned optimized RTL | one read plus one write |
+
+See [variant manifests](configs/variants/). Profile 0 is **not** the original baseline.
+Wait for the write B handshake before presenting a dependent read ARVALID.
+The raw package default is profile 0, so always select the desired profile explicitly.
+
+```bash
+python3 scripts/variant.py describe final_profile7
+# Fresh output directories; LRC course tools/licenses required for build/test.
+python3 scripts/variant.py build final_profile7 --output /tmp/axi3-p7-build-new
+python3 scripts/variant.py test final_profile7 --seeds 1 7 42 2026 920819 --output /tmp/axi3-p7-test-new
 ```
 
-`VERILATOR` and `YOSYS` may select portable tool executables. Set their tool
-environments as required by the distribution. Builds and logs stay in `build/`.
-GitHub Actions runs lint, controls, interface-isolation checks, five seeded
-scoreboard tests, seven expected-failure protocol checks and deterministic
-benchmarks, and uploads the logs. Generic synthesis is a separate local check.
+Replace `final_profile7` with any stable name. The wrapper validates and compiles
+the manifest's fixed source commit; it never copies four diverging RTL trees.
+The baseline is a separate immutable git worktree. Commands for implementation,
+complete four-way comparison and artifact generation are in the repository guide.
 
-The public integration top is `axi_interconnect_if_top` with `axi3_if` modports.
-The equivalent `axi_interconnect_top` uses packed records in ascending unpacked
-arrays `[0:1]` and is the synthesis/comparison top. Compile `rtl/files.f` in order.
-Both forms are tested in lockstep. Instantiate master-side interfaces with
-2-bit IDs and slave-side interfaces with 3-bit IDs.
+## Results you can inspect
 
-This baseline chooses the streaming core derived from PR #3 and a thin interface
-wrapper. It does not adopt PR #2's 4/5-bit IDs, 16-beat endpoint buffering or
-alternative top. Do not merge those architectures without an explicit porting
-change. The new baseline PR supersedes the earlier implementation proposals.
+- [Four-version data index](results/README.md): comparison, latency, seed counts and coverage.
+- [Simulation gallery](artifacts/simulation/README.md): four cases per variant, PNG + VCD + viewer setup.
+- [Post-route layout gallery](artifacts/layout/README.md): actual core and upper-routing images per variant.
+- [Detailed November 28 review report](docs/final_delivery_review_20261128.md): exact measured SHA, checks and warnings.
 
-## Limits
+The November 30 waves are new seed-1 simulations of unchanged workloads.
+Layout images are newly exported from the November 28 routed checkpoints;
+they are not new APR measurements. Raw tool logs/checkpoints remain on LRC.
+SDF timing simulation has **not passed**. Zero-delay gate results are functional
+checks; cycle throughput and simulation clock are not achieved hardware Fmax.
 
-No multi-outstanding, write interleaving, locked/exclusive accesses, narrow or
-unaligned successful transfers, CDC, burst splitting, speculative bypass or
-same-cycle queue refill. Rejected addresses finish with DECERR or SLVERR;
-malformed endpoint ID/LAST traffic triggers simulation assertions and requires
-coordinated reset in hardware. This is not a full AXI3 compliance claim.
-Technology-mapped area, achieved Fmax, power, VCS and physical signoff remain
-course-environment work in the original reference. VCS functional simulation
-has since been completed on LRC; see [the LRC report](docs/lrc_simulation_report.md)
-and its archived logs. A 10 ns simulation clock is not a timing result.
+## Open a version
 
-## LRC functional simulation
+| Version | Configuration | Waves | Post-route layout |
+|---|---|---|---|
+| baseline | [source and commands](configs/variants/baseline.json) | [four cases](artifacts/simulation/baseline/run_2026-11-30/README.md) | [core and routing](artifacts/layout/baseline/run_2026-11-30/README.md) |
+| address_opt | [source and commands](configs/variants/address_opt.json) | [four cases](artifacts/simulation/address_opt/run_2026-11-30/README.md) | [core and routing](artifacts/layout/address_opt/run_2026-11-30/README.md) |
+| fast_early | [source and commands](configs/variants/fast_early.json) | [four cases](artifacts/simulation/fast_early/run_2026-11-30/README.md) | [core and routing](artifacts/layout/fast_early/run_2026-11-30/README.md) |
+| final_profile7 | [source and commands](configs/variants/final_profile7.json) | [four cases](artifacts/simulation/final_profile7/run_2026-11-30/README.md) | [core and routing](artifacts/layout/final_profile7/run_2026-11-30/README.md) |
 
-```sh
-bash scripts/run_lrc_simulation.sh --coverage
-# Use a fresh destination when repeating; existing results are never overwritten.
-bash scripts/run_lrc_simulation.sh --coverage --output build/lrc_repeat \
-  --archive results/lrc_simulation/run_repeat
-```
+## Independent teammate work
 
-The wrapper loads `synopsys/2022`. VCS and its runtime need access to the LRC
-license server. The Python runner works with LRC's Python 3.6.8, preserves the
-frozen DUT/testbenches, checks baseline input hashes, uses VCS runtime seeds and
-keeps all assertions enabled. Coverage is optional and uses VCS/URG; it requires
-the corresponding licenses. No synthesis, STA, power or physical flow is run.
+[Optimization-attempts](https://github.com/Jason920819/UT-VLSI1-Light-weighted-AXI3/tree/Optimization-attempts)
+contains the teammate's independent skid-buffer/FIFO, 16-beat and clock-gating experiments;
+see its [PPA comparison](https://github.com/Jason920819/UT-VLSI1-Light-weighted-AXI3/blob/Optimization-attempts/docs/ppa_comparison.md).
+Its DC-only estimates use different constraints and are not pooled with our post-route table.
+[structure_rework](https://github.com/Jason920819/UT-VLSI1-Light-weighted-AXI3/tree/structure_rework)
+is a separate branch with its own status. Neither branch is modified or merged here.
+
+## Integration and history
+
+Common source stays in `rtl/`, `tb/`, `scripts/` and `flow/`; compile in `rtl/files.f` order.
+Use [specifications](docs/specifications.md), [interfaces](docs/interfaces.md) and the
+[integration guide](docs/read_write_design_and_integration.md). The public interface
+top is `axi_interconnect_if_top`; the packed-record implementation top is
+`axi_interconnect_top`. This is a deliberately restricted subset, not full AXI3 compliance.
+Historical baseline/implementation/architecture reports and results remain unchanged.
+
+The final delivery is consolidated for `main` with complete commit history.
+All original branches and `baseline-v1.0.0` are retained. See the
+[branch and PR guide](docs/branch_status.md) for integrated history, superseded
+proposals and independent teammate work. Contributors can start from `main`;
+select a pinned variant explicitly when reproducing measurements.

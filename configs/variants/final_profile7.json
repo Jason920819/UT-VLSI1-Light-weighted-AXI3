@@ -1,0 +1,41 @@
+{
+  "name": "final_profile7",
+  "historical_variant": "p7",
+  "selected_final": true,
+  "source_ref": "3a90aea52bf7bd52c296196f7f0b350dada4011f",
+  "source_commit": "3a90aea52bf7bd52c296196f7f0b350dada4011f",
+  "verification_commit": "3a90aea52bf7bd52c296196f7f0b350dada4011f",
+  "profile": 7,
+  "compile_defines": [
+    "AXI3_ARCH_PROFILE=7"
+  ],
+  "file_list": "rtl/files.f",
+  "successful_burst_beats": [
+    1,
+    2
+  ],
+  "burst": "INCR",
+  "capacity": "one read and one write per master",
+  "dependent_read_rule": "Wait for B handshake before asserting dependent ARVALID",
+  "source_sha256": {
+    "rtl/common/axi3_pkg.sv": "99bcb2a4bef4bc4bd7bbbf78d673f59e711e78215b1ab870abc51952c52f346c",
+    "rtl/common/axi3_if.sv": "9b77615164d89415f2de9f54cac6f85df3d42d16157facb27176e60048c19ee0",
+    "rtl/common/axi_addr_decoder.sv": "ef9439319b3deb561494290bda67c0ec6bc8ff896d44b1bf244c007a716f8d45",
+    "rtl/common/axi_arbiter.sv": "eb5371ee0651379ccf2a6b838a028c596eb6c7689b11c78a40cda0dcc502f6b4",
+    "rtl/common/axi_master_tracker.sv": "75a9af66223bc690eb9853cfbf071c650ed1d0824be10131900175ef93dc9a33",
+    "rtl/read/axi_read_path.sv": "9092e7b3273e9ce3a7087b73bdef36537c2d87285eeef48e669c74cda43584af",
+    "rtl/write/axi_write_path.sv": "0ab48ef94895a4d39a6a8e927631916a5f4ed1cc831b1818926d52f5f2e8689c",
+    "rtl/axi_interconnect_top.sv": "9c193139be649b904e470c167cc0944130868791c21c935140395fcac5e74672",
+    "rtl/axi_interconnect_if_top.sv": "e73dabeaceffc27c35bde9f99c672b5e4b1f9a10dc7621cdca755dd26a1b3a83"
+  },
+  "results": "results/final_validation/run_2026-11-28/comparison.json",
+  "status": "RTL, zero-delay gate, physical checks PASS; SDF not passed",
+  "commands": {
+    "describe": "python3 scripts/variant.py describe final_profile7 --output /tmp/axi3-final_profile7-describe",
+    "build": "python3 scripts/variant.py build final_profile7 --output /tmp/axi3-final_profile7-build",
+    "test": "python3 scripts/variant.py test final_profile7 --output /tmp/axi3-final_profile7-test",
+    "implementation": "python3 scripts/variant.py implementation final_profile7 --output /tmp/axi3-final_profile7-implementation"
+  },
+  "file_list_sha256": "0a9e2a8543641ac1b853f2f184fbc8ca73c511024db1d96282fbfea25c75dc81",
+  "sdf_status": "FAIL annotation; timing simulation not reached"
+}

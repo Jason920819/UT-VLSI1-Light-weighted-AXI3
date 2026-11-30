@@ -1,0 +1,13 @@
+# command: ['/tmp/axi3_lrc_artifacts_20261117/feature_regression_final/simv', '+EXTENDED_BURSTS', '+SEED=920819', '+ntb_random_seed=920819', '-assert', 'finish_maxfail=1']
+# returncode: 0
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 04:00 2026
+FEATURE COUNTS addresses=194 writes=97 reads=97
+PASS extended bursts seed=920819: 1/2/3/4 beats, IDs, strobes, stalls, contention, boundary errors, reset
+$finish called from file "/tmp/axi3_lrc_artifacts_20261117/feature_regression_final/tb_feature_generated.sv", line 589.
+$finish at simulation time             41840000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 41840000 ps
+CPU Time:      0.260 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 04:00:58 2026

@@ -1,5 +1,15 @@
 // Shared wire-format contract for the restricted AXI3 baseline.
 package axi3_pkg;
+  // Experimental architecture controls: bit 0 handoff, bit 1 early release,
+  // bit 2 independent read/write admission. Zero preserves the reference.
+`ifdef AXI3_ARCH_PROFILE
+  localparam logic [2:0] ARCH_PROFILE = 3'(`AXI3_ARCH_PROFILE);
+`else
+  localparam logic [2:0] ARCH_PROFILE = 3'd0;
+`endif
+  localparam bit ARCH_FAST_HANDOFF = ARCH_PROFILE[0];
+  localparam bit ARCH_EARLY_RELEASE = ARCH_PROFILE[1];
+  localparam bit ARCH_SPLIT_RW = ARCH_PROFILE[2];
   localparam int unsigned NUM_MASTERS = 2;
   localparam int unsigned NUM_SLAVES = 2;
   localparam int unsigned ADDR_WIDTH = 32;
@@ -106,13 +116,14 @@ package axi3_pkg;
     return ((addr & ADDR_MASK) == S0_BASE) || ((addr & ADDR_MASK) == S1_BASE);
   endfunction
   function automatic logic address_supported(input m_a_t a);
-    logic [32:0] last_byte;
-    last_byte = {1'b0,a.addr} + (({29'd0,a.len}+33'd1) << 4) - 33'd1;
+    // For mapped, 16-byte-aligned one/two-beat INCR requests, a
+    // two-beat burst crosses a 4 KiB boundary only at page offset FF0.
+    // Staying within that page also stays within the 64 KiB slave window
+    // and the mapped 32-bit address range. No wide end-address adder is needed.
     return address_mapped(a.addr) && (a.len <= 4'd1) &&
       (a.size == SIZE_FULL) && (a.burst == BURST_INCR) &&
-      (a.addr[3:0] == 4'd0) && !last_byte[32] &&
-      (last_byte[31:16] == a.addr[31:16]) &&
-      (last_byte[31:12] == a.addr[31:12]);
+      (a.addr[3:0] == 4'd0) &&
+      !((a.len == 4'd1) && (a.addr[11:4] == 8'hff));
   endfunction
   function automatic logic [1:0] address_error(input m_a_t a);
     // Unmapped start addresses are decode errors. Mapped but unsupported

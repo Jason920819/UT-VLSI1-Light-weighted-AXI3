@@ -1,0 +1,47 @@
+# cwd: /home/ecelrc/students/cc82986/side_project/axi3_exp_routing
+# command: /home/ecelrc/students/cc82986/side_project/axi3_exp_routing/build/experiment_regression/tb_axi_interconnect +SEED=1 +ntb_random_seed=1 -assert finish_maxfail=1 +FAULT=1 -cm line+cond+tgl+fsm+branch+assert -cm_dir /home/ecelrc/students/cc82986/side_project/axi3_exp_routing/build/experiment_regression/tb_axi_interconnect_faults.vdb -cm_name fault_1_WID
+# returncode: 0
+# timed_out: False
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:30 2026
+
+ VCS Coverage Metrics Release T-2022.06_Full64 Copyright (c) 1991-2022 by Synopsys Inc.
+INJECT fault=1: a matching AXI_PROTOCOL assertion must fire
+"rtl/write/axi_write_path.sv", 104: tb_axi_interconnect.dut.u_write.unnamed$$_6.unnamed$$_7: started at 115000ps failed at 115000ps
+	Offending '(m_req_i[m].w.id == address_q[m].id)'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/write/axi_write_path.sv", 104: tb_axi_interconnect.dut.u_write.unnamed$$_6.unnamed$$_7: at time 115000 ps
+AXI_PROTOCOL_WID: WID must match the accepted AWID
+"rtl/write/axi_write_path.sv", 104: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_6.unnamed$$_7: started at 115000ps failed at 115000ps
+	Offending '(m_req_i[m].w.id == address_q[m].id)'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/write/axi_write_path.sv", 104: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_write.unnamed$$_6.unnamed$$_7: at time 115000 ps
+AXI_PROTOCOL_WID: WID must match the accepted AWID
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 115000 ps
+CPU Time:      0.310 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 03:30:52 2026

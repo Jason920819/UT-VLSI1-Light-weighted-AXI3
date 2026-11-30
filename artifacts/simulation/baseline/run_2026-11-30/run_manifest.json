@@ -1,0 +1,41 @@
+{
+  "variant": "baseline",
+  "source_commit": "327a5736187d0206e9cf7e5b874063c2ce95fd91",
+  "profile": 0,
+  "seed": 1,
+  "purpose": "New representative waveforms; not the historical November 28 waveform",
+  "generated_testbench_sha256": "2327d23696d7ea71e9e8ddad09f43b40bfa3fac028ec12fbe0cd1a60b3915bec",
+  "observer_sha256": "b5df7fa019ac69a39e71473847c90f3f35e1e078527851bceed79ef6ff5871ec",
+  "status": "PASS",
+  "dump_on_off_equal": true,
+  "runs": [
+    {
+      "case": "fixed",
+      "dumping": false,
+      "status": "PASS",
+      "events_sha256": "d2d50e71f03bd94e40bcc0b99329ce2a28d9047f227607ebdb4fef9ae221bdbd"
+    },
+    {
+      "case": "fixed",
+      "dumping": true,
+      "status": "PASS",
+      "events_sha256": "d2d50e71f03bd94e40bcc0b99329ce2a28d9047f227607ebdb4fef9ae221bdbd"
+    },
+    {
+      "case": "common",
+      "dumping": false,
+      "status": "PASS",
+      "events_sha256": "b69e18a87c208e5758dc8b009ab77c600233cae6c75c3c16213563954b6640ad"
+    },
+    {
+      "case": "common",
+      "dumping": true,
+      "status": "PASS",
+      "events_sha256": "b69e18a87c208e5758dc8b009ab77c600233cae6c75c3c16213563954b6640ad"
+    }
+  ],
+  "original_full_vcd_sha256": {
+    "fixed.vcd": "eca3720ded0cda301ccd7d65d970a2f92cf3357e63a0e881a7744eac27bd269c",
+    "common.vcd": "1ae340c514d231ccc4751708ed0bffcba6f3a722f33fe96fb6a12ed1e32863b0"
+  }
+}

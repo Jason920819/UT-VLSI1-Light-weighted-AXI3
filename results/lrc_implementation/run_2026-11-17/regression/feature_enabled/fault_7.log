@@ -1,0 +1,34 @@
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 04:01 2026
+INJECT fault=7: a matching AXI_PROTOCOL assertion must fire
+"rtl/read/axi_read_path.sv", 116: tb_axi_interconnect.dut.u_read.unnamed$$_5.unnamed$$_8: started at 105000ps failed at 105000ps
+	Offending '(s_rsp_i[s].r.resp != 2'b1)'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/read/axi_read_path.sv", 116: tb_axi_interconnect.dut.u_read.unnamed$$_5.unnamed$$_8: at time 105000 ps
+AXI_PROTOCOL_RRESP: exclusive responses are outside baseline scope
+"rtl/read/axi_read_path.sv", 116: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_read.unnamed$$_5.unnamed$$_8: started at 105000ps failed at 105000ps
+	Offending '(s_rsp_i[s].r.resp != 2'b1)'
+
+Warning-[SVART-NAFRLTS] Too many assertion failures.
+  The SVA run-time detected that the number of assertion failures has reached 
+  the maximum allowed limit (1). Terminating simulation.
+  Please verify that you are not using the options setting the limit too low
+
+Error: "rtl/read/axi_read_path.sv", 116: tb_axi_interconnect.wrapper_check.u_wrapper.u_core.u_read.unnamed$$_5.unnamed$$_8: at time 105000 ps
+AXI_PROTOCOL_RRESP: exclusive responses are outside baseline scope
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 105000 ps
+CPU Time:      0.250 seconds;       Data structure size:   0.6Mb
+Tue Nov 17 04:01:01 2026

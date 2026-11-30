@@ -1,0 +1,10 @@
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Nov 17 03:45 2026
+PASS isolation: 176 between-edge perturbations across address/data/response states
+$finish called from file "tb/tb_axi_isolation.sv", line 94.
+$finish at simulation time               310000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 310000 ps
+CPU Time:      0.280 seconds;       Data structure size:   0.0Mb
+Tue Nov 17 03:45:49 2026

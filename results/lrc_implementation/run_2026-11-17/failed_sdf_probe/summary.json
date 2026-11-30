@@ -1,0 +1,13 @@
+{
+  "netlist": "/tmp/axi3_lrc_artifacts_20261117/final_ppa/A/apr/routed.v",
+  "netlist_sha256": "594804e26a50e8b42963c4383be860ea6f0bc418bc1b80328d4740e53c651ac8",
+  "mode": "maximum-delay SDF gate simulation",
+  "tests": [
+    {
+      "name": "compile",
+      "status": "FAIL",
+      "returncode": 0
+    }
+  ],
+  "status": "FAIL"
+}

@@ -20,6 +20,7 @@ module axi_read_path (
   logic [1:0] select [0:1];
   logic [1:0] request [0:1];
   logic [1:0] release_slot, owner, owned;
+  logic [1:0] issued_q; // Address already forwarded; never arbitrate it twice.
   typedef enum logic [1:0] {ADDRESS, DATA, DRAIN} phase_t;
   phase_t phase_q [0:1];
   logic [4:0] remaining_q [0:1];
@@ -32,9 +33,10 @@ module axi_read_path (
   for (genvar s=0; s<2; s++) begin : g_slave
     for (genvar m=0; m<2; m++) begin : g_request
       // A captured address cannot change target until its final response.
-      assign request[s][m] = has_q[m] && legal[m] && select[m][s];
+      assign request[s][m] = has_q[m] && legal[m] && select[m][s] &&
+                              (!ARCH_EARLY_RELEASE || !issued_q[m]);
     end
-    axi_arbiter u_arbiter (.clk(clk), .rst_n(rst_n),
+    axi_arbiter #(.FAST_HANDOFF(ARCH_FAST_HANDOFF)) u_arbiter (.clk(clk), .rst_n(rst_n),
       .request_i(request[s]), .release_i(release_slot[s]),
       .grant_o(), .owner_o(owner[s]), .owner_valid_o(owned[s]));
   end
@@ -61,13 +63,16 @@ module axi_read_path (
         // Conservative one-entry buffer: full beats must leave before refill.
         // There is deliberately no combinational master-RREADY lookahead.
         s_req_o[s].rready = (phase_q[s] == DATA) && !rfull_q[owner[s]];
-        release_slot[s] = (phase_q[s] == DRAIN) && read_done_o[owner[s]];
+        release_slot[s] = ARCH_EARLY_RELEASE ?
+          ((phase_q[s] == DATA) && s_rsp_i[s].rvalid && s_req_o[s].rready && (remaining_q[s] == 5'd1)) :
+          ((phase_q[s] == DRAIN) && read_done_o[owner[s]]);
       end
     end
   end
 
   always_ff @(posedge clk) begin
     if (!rst_n) begin
+      issued_q <= '0;
       has_q <= '0; rfull_q <= '0; rbad_q <= '0;
       for (int m=0; m<2; m++) begin
         address_q[m] <= '0; r_q[m] <= '0; error_left_q[m] <= '0;
@@ -78,6 +83,7 @@ module axi_read_path (
     end else begin
       for (int m=0; m<2; m++) begin
         if (ar_accept_o[m]) begin
+          issued_q[m] <= 1'b0;
           address_q[m] <= m_req_i[m].ar;
           has_q[m] <= 1'b1;
           error_left_q[m] <= {1'b0,m_req_i[m].ar.len} + 5'd1;
@@ -97,6 +103,7 @@ module axi_read_path (
       for (int s=0; s<2; s++) begin
         if (owned[s]) case (phase_q[s])
           ADDRESS: if (s_req_o[s].arvalid && s_rsp_i[s].arready) begin
+            if (ARCH_EARLY_RELEASE) issued_q[owner[s]] <= 1'b1;
             remaining_q[s] <= {1'b0,address_q[owner[s]].len} + 5'd1;
             phase_q[s] <= DATA;
           end
@@ -117,9 +124,10 @@ module axi_read_path (
               else $error("AXI_PROTOCOL_RRESP: exclusive responses are outside baseline scope");
 `endif
             remaining_q[s] <= remaining_q[s] - 5'd1;
-            if (remaining_q[s] == 5'd1) phase_q[s] <= DRAIN;
+            if (remaining_q[s] == 5'd1)
+              phase_q[s] <= ARCH_EARLY_RELEASE ? ADDRESS : DRAIN;
           end
-          // Keep the owner while the final R is buffered or stalled upstream.
+          // Reference mode keeps ownership until the buffered final R is consumed.
           DRAIN: if (release_slot[s]) phase_q[s] <= ADDRESS;
           default: phase_q[s] <= ADDRESS;
         endcase
