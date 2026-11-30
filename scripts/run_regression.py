@@ -38,6 +38,10 @@ for top in ("tb_axi_controls", "tb_axi_isolation", "tb_axi_interconnect"):
     out = BUILD / top
     run([VERILATOR, "--binary", "--assert", "--timing", "-j", "2", *common,
          "-Wno-TIMESCALEMOD", "-Wno-BLKSEQ",
+         # Verilator 5.020 can split a large timed initial block between a
+         # fork's setup and its join, emitting a coroutine with no co_await
+         # that segfaults at runtime. Keep generated functions unsplit.
+         "--output-split-cfuncs", "0",
          "--top-module", top, "--Mdir", out, "-f", "rtl/files.f",
          "tb/axi_if_record_harness.sv", f"tb/{top}.sv"],
         f"{top}_build.log")
