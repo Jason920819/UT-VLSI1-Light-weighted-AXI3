@@ -1,0 +1,94 @@
+{
+  "repository": "Jason920819/UT-VLSI1-Light-weighted-AXI3",
+  "pull_request": 12,
+  "integration_branch": "integration/final-delivery",
+  "expected_main": "327a5736187d0206e9cf7e5b874063c2ce95fd91",
+  "approved_delivery": "9be9356bfbe7b580461dc2a6d453255e341449f8",
+  "baseline_tag_object": "5c3bb817f1cb8d8251c31f71646adfd9b915c39e",
+  "baseline_resolved_commit": "327a5736187d0206e9cf7e5b874063c2ce95fd91",
+  "preserved_branches": [
+    {
+      "name": "Optimization-attempts",
+      "sha": "17153cee93ffa327f3291ccff8cd23358aca6537"
+    },
+    {
+      "name": "architecture/lrc-experiments",
+      "sha": "0540988e65a9756a5e76dbaadd04103940129004"
+    },
+    {
+      "name": "baseline/axi3-v1",
+      "sha": "8b01169ab568ad23863d2e36f03b4f95256d4c0e"
+    },
+    {
+      "name": "docs/repository-delivery-guide",
+      "sha": "9be9356bfbe7b580461dc2a6d453255e341449f8"
+    },
+    {
+      "name": "feature/axi3-functional-read-write",
+      "sha": "26f9ca432ba783d120f108c409ed477c30ba5e38"
+    },
+    {
+      "name": "feature/optional-four-beat",
+      "sha": "cf533bf633141bf8408450d7b85316ca9055d067"
+    },
+    {
+      "name": "implementation/lrc-ppa",
+      "sha": "6f6a4efaba8e7e7a56d3232e106e77614069f609"
+    },
+    {
+      "name": "structure_rework",
+      "sha": "eaba13bc858bc422128fa7cadbec0f4a7a146121"
+    },
+    {
+      "name": "validation/final-profile7-audit",
+      "sha": "1cf3fb8ce867e26f58a7e9d907d1a66005522a39"
+    },
+    {
+      "name": "validation/final-profile7",
+      "sha": "5b2450fbb3e4820c9537e0780aed834f157f8057"
+    },
+    {
+      "name": "verification/lrc-simulation",
+      "sha": "6d6197789724ac1206eb205d346acf06e1dc5e41"
+    }
+  ],
+  "stack": [
+    {
+      "number": 6,
+      "head": "6f6a4efaba8e7e7a56d3232e106e77614069f609"
+    },
+    {
+      "number": 8,
+      "head": "0540988e65a9756a5e76dbaadd04103940129004"
+    },
+    {
+      "number": 9,
+      "head": "5b2450fbb3e4820c9537e0780aed834f157f8057"
+    },
+    {
+      "number": 10,
+      "head": "1cf3fb8ce867e26f58a7e9d907d1a66005522a39"
+    },
+    {
+      "number": 11,
+      "head": "9be9356bfbe7b580461dc2a6d453255e341449f8"
+    }
+  ],
+  "close_without_merge": [
+    {
+      "number": 3,
+      "head": "26f9ca432ba783d120f108c409ed477c30ba5e38",
+      "reason": "Superseded by the selected frozen baseline in #4 and the verified final delivery in #12. This alternative branch is not merged; its branch and commits are retained."
+    },
+    {
+      "number": 7,
+      "head": "cf533bf633141bf8408450d7b85316ca9055d067",
+      "reason": "Deferred optional four-beat experiment. The selected final delivery in #12 intentionally retains one/two-beat successful INCR transactions. This experiment is not merged; its branch and commits are retained."
+    }
+  ],
+  "preserved_pr": {
+    "number": 2,
+    "state": "open",
+    "head": "eaba13bc858bc422128fa7cadbec0f4a7a146121"
+  }
+}

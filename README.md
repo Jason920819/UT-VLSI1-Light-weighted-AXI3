@@ -16,10 +16,10 @@ Successful transactions remain **one/two-beat INCR**; this delivery adds no four
 
 | Stable name | Selection | Source | Per-master capacity |
 |---|---|---|---|
-| baseline | original baseline-v1.0.0 | pinned original checkout | one transaction total |
-| address_opt | A / profile 0 | common pinned optimized RTL | one transaction total |
-| fast_early | A / profile 3 | common pinned optimized RTL | one transaction total |
-| final_profile7 | A / profile 7; selected final | common pinned optimized RTL | one read plus one write |
+| [baseline](configs/variants/baseline.json) | original baseline-v1.0.0 | pinned original checkout | one transaction total |
+| [address_opt](configs/variants/address_opt.json) | A / profile 0 | common pinned optimized RTL | one transaction total |
+| [fast_early](configs/variants/fast_early.json) | A / profile 3 | common pinned optimized RTL | one transaction total |
+| [final_profile7](configs/variants/final_profile7.json) | A / profile 7; selected final | common pinned optimized RTL | one read plus one write |
 
 See [variant manifests](configs/variants/). Profile 0 is **not** the original baseline.
 Wait for the write B handshake before presenting a dependent read ARVALID.
@@ -50,6 +50,15 @@ they are not new APR measurements. Raw tool logs/checkpoints remain on LRC.
 SDF timing simulation has **not passed**. Zero-delay gate results are functional
 checks; cycle throughput and simulation clock are not achieved hardware Fmax.
 
+## Open a version
+
+| Version | Configuration | Waves | Post-route layout |
+|---|---|---|---|
+| baseline | [source and commands](configs/variants/baseline.json) | [four cases](artifacts/simulation/baseline/run_2026-11-30/README.md) | [core and routing](artifacts/layout/baseline/run_2026-11-30/README.md) |
+| address_opt | [source and commands](configs/variants/address_opt.json) | [four cases](artifacts/simulation/address_opt/run_2026-11-30/README.md) | [core and routing](artifacts/layout/address_opt/run_2026-11-30/README.md) |
+| fast_early | [source and commands](configs/variants/fast_early.json) | [four cases](artifacts/simulation/fast_early/run_2026-11-30/README.md) | [core and routing](artifacts/layout/fast_early/run_2026-11-30/README.md) |
+| final_profile7 | [source and commands](configs/variants/final_profile7.json) | [four cases](artifacts/simulation/final_profile7/run_2026-11-30/README.md) | [core and routing](artifacts/layout/final_profile7/run_2026-11-30/README.md) |
+
 ## Independent teammate work
 
 [Optimization-attempts](https://github.com/Jason920819/UT-VLSI1-Light-weighted-AXI3/tree/Optimization-attempts)
@@ -68,5 +77,8 @@ top is `axi_interconnect_if_top`; the packed-record implementation top is
 `axi_interconnect_top`. This is a deliberately restricted subset, not full AXI3 compliance.
 Historical baseline/implementation/architecture reports and results remain unchanged.
 
-This organization branch is stacked on open PR #10. Dependency order remains
-#10 → #9 → #8 → #6 → main; no merge or baseline-tag update is performed here.
+The final delivery is consolidated for `main` with complete commit history.
+All original branches and `baseline-v1.0.0` are retained. See the
+[branch and PR guide](docs/branch_status.md) for integrated history, superseded
+proposals and independent teammate work. Contributors can start from `main`;
+select a pinned variant explicitly when reproducing measurements.

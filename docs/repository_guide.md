@@ -22,10 +22,12 @@ presentation PDF is historical, not an updated final-results slide deck.
 
 ## Sources and branches
 
-This organization branch starts at PR #10 commit `1cf3fb8ce867e26f58a7e9d907d1a66005522a39`.
-PR #10/#9/#8/#6 were all open at the November 30 inventory; dependencies are
-#10 → #9 → #8 → #6 → main. Until reviewed/merged, obtain this branch rather than
-assuming main includes the final architecture. The source/manifests pin measured
+The November 30 organization started at PR #10 commit `1cf3fb8ce867e26f58a7e9d907d1a66005522a39`.
+PR #10/#9/#8/#6 were all open at the initial November 30 inventory; historical
+dependencies were #10 → #9 → #8 → #6 → main, followed by organization PR #11.
+The consolidated final delivery targets `main`; use `main` for navigation and
+see [branch status](branch_status.md) for the integration/cleanup policy.
+The source/manifests still pin measured
 code at `3a90aea52bf7bd52c296196f7f0b350dada4011f`; original baseline pins
 `327a5736187d0206e9cf7e5b874063c2ce95fd91`.
 
