@@ -12,7 +12,7 @@ module axi_write_path (
 );
   import axi3_pkg::*;
   // Separate address, W and B storage preserves channel independence. W uses a
-  // two-entry skid buffer per master so a burst can move one beat per clock.
+  // two-entry FIFO per master so a burst can move one beat per clock.
   // Each master can own only one write transaction, enforced by has_q and tracker.
   m_a_t address_q [0:1];
   m_b_t b_q [0:1];
@@ -24,7 +24,7 @@ module axi_write_path (
   typedef enum logic [1:0] {ADDRESS, DATA, RESPONSE, DRAIN} phase_t;
   phase_t phase_q [0:1];
   logic [4:0] remaining_q [0:1];
-  // W skid buffer interface, per master.
+  // W FIFO interface, per master.
   m_w_t w_head [0:1];
   logic [1:0] w_push, w_in_bad, w_ready, w_valid, w_head_bad, w_pop, error_pop;
 
@@ -35,7 +35,7 @@ module axi_write_path (
     // WID/WLAST violations are classified on capture and held at the head.
     assign w_in_bad[m] = (m_req_i[m].w.id != address_q[m].id) ||
                          (m_req_i[m].w.last != (input_left_q[m] == 5'd1));
-    axi_skid_buffer #(.WIDTH($bits(m_w_t))) u_w_buffer (
+    axi_fifo2 #(.WIDTH($bits(m_w_t)), .RESET_DATA(FIFO_RESET_DATA)) u_w_buffer (
       .clk(clk), .rst_n(rst_n),
       .push_i(w_push[m]), .data_i(m_req_i[m].w), .bad_i(w_in_bad[m]), .ready_o(w_ready[m]),
       .pop_i(w_pop[m]), .valid_o(w_valid[m]), .data_o(w_head[m]), .bad_o(w_head_bad[m]));
@@ -58,7 +58,7 @@ module axi_write_path (
     for (int m=0; m<2; m++) begin
       m_rsp_o[m] = '0;
       m_rsp_o[m].awready = rst_n && aw_allow_i[m] && !has_q[m];
-      // w_ready is the buffer's registered skid flag: no READY lookahead.
+      // w_ready is the FIFO's registered full flag: no READY lookahead.
       m_rsp_o[m].wready = rst_n && data_enabled[m] && w_ready[m] && (input_left_q[m] != 0);
       m_rsp_o[m].b = rst_n ? b_q[m] : m_b_t'('0);
       m_rsp_o[m].bvalid = rst_n && bfull_q[m] && !bbad_q[m];

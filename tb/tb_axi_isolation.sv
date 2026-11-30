@@ -24,6 +24,9 @@ module tb_axi_isolation;
     s_req_t [1:0] saved_sq;
     logic [$bits(drive_m)-1:0] random_m;
     logic [$bits(drive_s)-1:0] random_s;
+    // Let outputs settle from any rst_n change made by the caller in this time
+    // step before taking the reference sample; reset is an allowed dependency.
+    #1;
     saved_m=drive_m; saved_s=drive_s;
     for (int p=0;p<2;p++) begin saved_mp[p]=mp[p]; saved_sq[p]=sq[p]; end
     // Inputs may be nonsensical during the probe, but are restored before

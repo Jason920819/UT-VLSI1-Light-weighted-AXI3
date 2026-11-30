@@ -33,6 +33,9 @@ def main():
     parser.add_argument("--coverage", action="store_true",
                         help="Collect DUT code/assertion coverage and run URG")
     parser.add_argument("--archive", help="Copy text logs, summary and URG text reports here")
+    parser.add_argument("--define", action="append", default=[], metavar="MACRO",
+                        help="Extra +define+ for every VCS compile (repeatable), "
+                             "e.g. AXI_NO_DATA_RESET")
     parser.add_argument("--allow-modified-rtl", action="store_true",
                         help="Run on RTL that differs from the frozen baseline (optimization "
                              "experiments). Hash differences are recorded, not fatal, and the "
@@ -102,6 +105,7 @@ def main():
         b"blob "+str(len((ROOT/p).read_bytes())).encode()+b"\0"+(ROOT/p).read_bytes()
     ).hexdigest() != tag_blobs[p]]
     report["modified_rtl_allowed"] = args.allow_modified_rtl
+    report["defines"] = args.define
     if args.allow_modified_rtl:
         print("NOTE modified RTL allowed; differs from baseline: {}".format(
             ", ".join(sorted(set(mismatches) | set(report["tag_input_mismatches"]))) or "none"),
@@ -127,7 +131,7 @@ def main():
                    "-assert", "svaext+enable_hier", "-timescale=1ns/1ps",
                    "-f", "rtl/files.f", "tb/axi_if_record_harness.sv",
                    "tb/"+top+".sv", "-top", top, "-o", exe,
-                   "-Mdir="+str(out/(top+"_csrc"))]
+                   "-Mdir="+str(out/(top+"_csrc"))] + ["+define+"+d for d in args.define]
         if args.coverage:
             hier = out / (top+"_coverage.hier")
             paths = [top+".arb", top+".tracker"] if top == "tb_axi_controls" else [top+".dut"]

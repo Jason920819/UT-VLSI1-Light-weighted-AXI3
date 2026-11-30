@@ -33,7 +33,8 @@ def trial(period, out_root, opts):
         shutil.rmtree(str(out))
     args = types.SimpleNamespace(lib=opts.lib, clock_period=period, n_paths=1,
                                  io_delay_frac=opts.io_delay_frac, keep_work=False,
-                                 rtl_root=opts.rtl_root)
+                                 rtl_root=opts.rtl_root, gate_clock=opts.gate_clock,
+                                 define=opts.define)
     run = run_dc.run_mode(opts.mode, out, args)
     rec = dict(period=period, dir=str(out), ok=run["ok"], seconds=run["seconds"])
     if run["ok"]:
@@ -59,7 +60,8 @@ def trial(period, out_root, opts):
 def slim(rec):
     """Drop large artifacts from a trial that is not the final answer."""
     d = Path(rec["dir"])
-    for f in ("axi_interconnect_top_netlist.v", "axi_interconnect_top.sdc", "check_design.rpt"):
+    for f in ("axi_interconnect_top_netlist.v", "axi_interconnect_top.sdc", "check_design.rpt",
+              "violators.rpt", "command.log", "default.svf", "filenames.log"):
         p = d / f
         if p.exists():
             p.unlink()
@@ -76,6 +78,10 @@ def main():
     ap.add_argument("--mode", choices=run_dc.MODES, default="compile_ultra")
     ap.add_argument("--io-delay-frac", type=float, default=0.2)
     ap.add_argument("--lib", default=run_dc.DEFAULT_LIB)
+    ap.add_argument("--define", action="append", default=[], metavar="MACRO",
+                    help="extra Verilog define (repeatable), e.g. AXI_NO_DATA_RESET")
+    ap.add_argument("--gate-clock", action="store_true",
+                    help="latch-based clock gating instead of hold muxes")
     ap.add_argument("--overwrite", action="store_true")
     opts = ap.parse_args()
     opts.rtl_root = opts.rtl_root.resolve()
@@ -108,6 +114,7 @@ def main():
             break
 
     result = dict(rtl_root=str(opts.rtl_root), mode=opts.mode, io_delay_frac=opts.io_delay_frac,
+                  gate_clock=opts.gate_clock, defines=opts.define,
                   library=opts.lib, start_period=opts.start, start_wns=trials[0]["wns"],
                   min_period=hi["period"], failing_bound=lo,
                   resolution=opts.resolution, area_at_min=hi["area"],
@@ -115,7 +122,8 @@ def main():
     (out_root / "min_period.json").write_text(json.dumps(result, indent=2) + "\n")
     L = ["# Minimum clock period: {}".format(opts.name), "",
          "| Item | Value |", "|---|---|",
-         "| Flow | `{}` |".format(opts.mode),
+         "| Flow | `{}`{}{} |".format(opts.mode, " + clock gating" if opts.gate_clock else "",
+                                     "".join(" + `{}`".format(d) for d in opts.define)),
          "| Min passing period | **{:.3f} ns** ({:.0f} MHz) |".format(hi["period"], 1000 / hi["period"]),
          "| Fails at | {:.3f} ns{} |".format(lo, "" if any(
              not t["met"] for t in trials) else " (assumed lower bound, not tested)"),

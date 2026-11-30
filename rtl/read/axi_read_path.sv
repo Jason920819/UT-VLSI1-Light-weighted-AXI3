@@ -11,7 +11,7 @@ module axi_read_path (
   output logic [1:0]           read_done_o
 );
   import axi3_pkg::*;
-  // One address slot and one two-entry R skid buffer per physical master. No
+  // One address slot and one two-entry R FIFO per physical master. No
   // output handshake signal depends on an unregistered endpoint payload or READY.
   m_a_t address_q [0:1];
   logic [1:0] has_q, legal;
@@ -22,7 +22,7 @@ module axi_read_path (
   typedef enum logic [1:0] {ADDRESS, DATA, DRAIN} phase_t;
   phase_t phase_q [0:1];
   logic [4:0] remaining_q [0:1];
-  // R skid buffer interface, per master.
+  // R FIFO interface, per master.
   m_r_t r_in [0:1], r_head [0:1];
   logic [1:0] r_push, r_in_bad, r_ready, r_valid, r_head_bad, r_pop, error_push;
 
@@ -30,7 +30,7 @@ module axi_read_path (
     axi_addr_decoder u_decoder (.addr_i(address_q[m].addr),
       .select_o(select[m]), .hit_o());
     assign legal[m] = address_supported(address_q[m]);
-    axi_skid_buffer #(.WIDTH($bits(m_r_t))) u_r_buffer (
+    axi_fifo2 #(.WIDTH($bits(m_r_t)), .RESET_DATA(FIFO_RESET_DATA)) u_r_buffer (
       .clk(clk), .rst_n(rst_n),
       .push_i(r_push[m]), .data_i(r_in[m]), .bad_i(r_in_bad[m]), .ready_o(r_ready[m]),
       .pop_i(r_pop[m]), .valid_o(r_valid[m]), .data_o(r_head[m]), .bad_o(r_head_bad[m]));
@@ -71,7 +71,7 @@ module axi_read_path (
           s_req_o[s].ar = {owner[s],address_q[owner[s]]};
           s_req_o[s].arvalid = has_q[owner[s]];
         end
-        // READY comes from the buffer's registered skid flag, so there is no
+        // READY comes from the FIFO's registered full flag, so there is no
         // combinational master-RREADY lookahead, yet a beat can enter every
         // cycle while the master keeps up.
         s_req_o[s].rready = (phase_q[s] == DATA) && r_ready[owner[s]];

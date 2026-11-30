@@ -48,7 +48,9 @@ def run_mode(mode, out, args):
     out.mkdir(parents=True)
     env = dict(os.environ, RTL_ROOT=str(args.rtl_root), DC_OUT=str(out), DC_LIB=args.lib,
                DC_MODE=mode, CLK_PERIOD=str(args.clock_period), N_PATHS=str(args.n_paths),
-               IO_DELAY_FRAC=str(args.io_delay_frac))
+               IO_DELAY_FRAC=str(args.io_delay_frac),
+               DC_GATE_CLOCK="1" if getattr(args, "gate_clock", False) else "0",
+               DC_DEFINES=" ".join(getattr(args, "define", None) or []))
     print("[{}] running dc_shell ...".format(mode), flush=True)
     start = datetime.datetime.now()
     with open(str(out / "dc.log"), "w") as log:
@@ -328,6 +330,10 @@ def main():
                     help="parent directory for run dirs (default build/dc_runs)")
     ap.add_argument("--rtl-root", type=Path, default=ROOT,
                     help="directory containing rtl/files.f to synthesize (default: this repo)")
+    ap.add_argument("--define", action="append", default=[], metavar="MACRO",
+                    help="extra Verilog define for synthesis (repeatable), e.g. AXI_NO_DATA_RESET")
+    ap.add_argument("--gate-clock", action="store_true",
+                    help="let DC replace hold muxes with latch-based clock gating")
     ap.add_argument("--overwrite", action="store_true",
                     help="replace an existing run directory with the same name")
     ap.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
@@ -365,7 +371,9 @@ def main():
     info = dict(run=name, date=started.strftime("%Y-%m-%d %H:%M:%S"), top=TOP,
                 rtl_root=str(args.rtl_root.resolve()),
                 library=args.lib, clock_period_ns=args.clock_period,
-                io_delay_frac=args.io_delay_frac, n_paths=args.n_paths,
+                io_delay_frac=args.io_delay_frac, gate_clock=args.gate_clock,
+                defines=" ".join(args.define) or "none",
+                n_paths=args.n_paths,
                 modes=" ".join(args.modes), keep_work=args.keep_work,
                 runs_dir=str(args.runs_dir.resolve()), git=git_desc(), dc_version=version,
                 command=" ".join([Path(sys.executable).name] + sys.argv))
