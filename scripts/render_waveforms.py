@@ -3,6 +3,7 @@
 Requires matplotlib. No signal values are invented or stimulus modified.
 """
 import argparse
+from variant import CHOICES, DISPLAY_NAMES, resolve
 import bisect
 import hashlib
 import json
@@ -113,17 +114,19 @@ def export(vcd,out,case,start,end,title):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--input',required=True)
-    p.add_argument('--output',required=True);p.add_argument('--variant',required=True)
-    a=p.parse_args();src=Path(a.input);out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
+    p.add_argument('--output',required=True);p.add_argument('--variant',required=True,choices=CHOICES)
+    a=p.parse_args();a.variant=resolve(a.variant)
+    label=DISPLAY_NAMES[a.variant]
+    src=Path(a.input);out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
     n,w,t=read_vcd(src/'fixed.vcd')
     first=next(ts for ts,v in t[n['m0_aw_len']]if number(v)==1)
-    cases=[export(src/'fixed.vcd',out,'normal_2beat',max(0,first-40000),first+360000,a.variant+': normal two-beat write then read')]
+    cases=[export(src/'fixed.vcd',out,'normal_2beat',max(0,first-40000),first+360000,label+': normal two-beat write then read')]
     n,w,t=read_vcd(src/'common.vcd')
     for name,phase,span,title in [('parallel_rw',3,410000,'same-master independent write/read offers'),
                                   ('contention',4,460000,'two masters contending for slave 0'),
                                   ('backpressure',6,610000,'bounded independent response backpressure')]:
         begin=next(ts for ts,v in t[n['phase']]if number(v)==phase)
-        cases.append(export(src/'common.vcd',out,name,max(0,begin-20000),begin+span,a.variant+': '+title))
+        cases.append(export(src/'common.vcd',out,name,max(0,begin-20000),begin+span,label+': '+title))
     assert cases[0]['handshakes']['m0_wvalid']>=2 and cases[0]['handshakes']['m0_rvalid']>=2
     assert cases[2]['handshakes']['m0_awvalid'] and cases[2]['handshakes']['m1_awvalid']
     assert cases[3]['stall_samples']['m0_bvalid'] or cases[3]['stall_samples']['m0_rvalid']

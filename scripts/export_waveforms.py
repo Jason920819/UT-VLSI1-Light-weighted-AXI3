@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from variant import ROOT, NAMES, load, source, course
+from variant import ROOT, CHOICES, resolve, load, source, course
 
 
 def probe():
@@ -42,9 +42,10 @@ def probe():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('variant',choices=NAMES);p.add_argument('--output',required=True)
+    p.add_argument('variant',choices=CHOICES);p.add_argument('--output',required=True)
     p.add_argument('--cache',default='/tmp/axi3-delivery-sources')
-    a=p.parse_args();out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False)
+    a=p.parse_args();a.variant=resolve(a.variant)
+    out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False)
     m=load(a.variant);src=source(m,a.cache)
     course(['python3',ROOT/'scripts/variant.py','test',a.variant,'--cache',a.cache,
             '--seeds','1','--output',out/'checked'])

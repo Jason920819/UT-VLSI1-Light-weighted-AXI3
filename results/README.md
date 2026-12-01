@@ -3,7 +3,8 @@
 ## Latest controlled four-way results
 
 [run_2026-11-28](final_validation/run_2026-11-28/) is the latest complete measured
-baseline/p0/p3/p7 comparison: [comparison JSON](final_validation/run_2026-11-28/comparison.json),
+Original baseline / Address-check simplification / Slave reuse / Parallel read/write
+comparison: [comparison JSON](final_validation/run_2026-11-28/comparison.json),
 [cycles/bytes](final_validation/run_2026-11-28/workloads.csv),
 [both latency origins and tails](final_validation/run_2026-11-28/latencies.csv),
 [seed ledgers](final_validation/run_2026-11-28/seed_counts.csv),
@@ -11,8 +12,10 @@ baseline/p0/p3/p7 comparison: [comparison JSON](final_validation/run_2026-11-28/
 [functional coverage](final_validation/run_2026-11-28/functional_coverage.json),
 [source/workload/flow hashes](final_validation/run_2026-11-28/hash_manifest.json).
 
-The historical names baseline/p0/p3/p7 map to baseline/address_opt/fast_early/final_profile7
-in [configs/variants](../configs/variants/). New indices do not rewrite historical manifests.
+Use [four designs explained](../docs/design_versions.md#legacy-identifiers) to
+translate historical `baseline/p0/p3/p7` keys and manifest/directory identifiers.
+The table and commands use descriptive names; historical JSON/CSV and manifests
+keep their original keys and hashes.
 
 ## New organization and explanation artifacts
 

@@ -1,4 +1,4 @@
-"""Select an immutable source and explicit profile; never infer baseline from p0."""
+"""Select a named design with pinned source/settings; numeric profiles are internal."""
 import argparse
 import hashlib
 import json
@@ -8,9 +8,32 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ['baseline', 'address_opt', 'fast_early', 'final_profile7']
+ALIASES = {
+    'address_check': 'address_opt',
+    'slave_reuse': 'fast_early',
+    'parallel_rw': 'final_profile7',
+}
+CHOICES = ['baseline'] + list(ALIASES) + NAMES[1:]
+DISPLAY_NAMES = {
+    'baseline': 'Original baseline',
+    'address_opt': 'Address-check simplification',
+    'fast_early': 'Slave reuse',
+    'final_profile7': 'Parallel read/write (selected final)',
+}
+COMMAND_NAMES = dict((canonical, alias) for alias, canonical in ALIASES.items())
+COMMAND_NAMES['baseline'] = 'baseline'
+
+
+def resolve(name):
+    """Keep historical manifest/result identifiers while accepting readable aliases."""
+    canonical = ALIASES.get(name, name)
+    if canonical not in NAMES:
+        raise ValueError('Unknown design: '+name)
+    return canonical
 
 
 def load(name):
+    name = resolve(name)
     m = json.loads((ROOT/'configs/variants'/(name+'.json')).read_text())
     if m['name'] != name or m['compile_defines'] != ['AXI3_ARCH_PROFILE='+str(m['profile'])]:
         raise SystemExit('Variant/profile definition mismatch')
@@ -44,14 +67,20 @@ def course(command):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('action', choices=['describe', 'build', 'test', 'implementation'])
-    p.add_argument('variant', choices=NAMES)
+    p.add_argument('variant', choices=CHOICES,
+                   help='Recommended: baseline, address_check, slave_reuse, parallel_rw; old names remain valid')
     p.add_argument('--output')
     p.add_argument('--cache', default='/tmp/axi3-delivery-sources')
     p.add_argument('--seeds', nargs='+', type=int, default=[1, 7, 42, 2026, 920819])
     a = p.parse_args()
+    a.variant = resolve(a.variant)
     m = load(a.variant)
     if a.action == 'describe':
-        print(json.dumps(m, indent=2)); return
+        preferred = COMMAND_NAMES[a.variant]
+        info = dict(display_name=DISPLAY_NAMES[a.variant], command_name=preferred, **m)
+        info['commands'] = dict((action, command.replace(a.variant, preferred))
+                                for action, command in m['commands'].items())
+        print(json.dumps(info, indent=2)); return
     if not a.output:
         p.error('--output must name a fresh output directory')
     out = Path(a.output).resolve()

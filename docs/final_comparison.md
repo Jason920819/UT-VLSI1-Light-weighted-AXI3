@@ -5,9 +5,13 @@ organization adds access paths, representative simulations and image exports;
 it does not create new APR/PPA results. See the [detailed review](final_delivery_review_20261128.md)
 for exact commits, contracts, settings, complete tests, warnings and limitations.
 
-Original baseline differs from A/profile 0. FAST+EARLY/profile 3 preserves one
-total transaction per master; selected profile 7 adds one-read/one-write parallel
-capacity. All four retain successful one/two-beat INCR. Thus profile 7 comparisons
+The four designs are **Original baseline**, **Address-check simplification**,
+**Slave reuse**, and **Parallel read/write** (selected final). Changes accumulate;
+see [the design descriptions and legacy-name lookup](design_versions.md). Short
+table labels below are Baseline, Address check, Slave reuse, and Parallel R/W.
+Address-check simplification is not the original baseline. Slave reuse preserves
+one total transaction per master; Parallel read/write adds one-read/one-write parallel
+capacity. All four retain successful one/two-beat INCR. Thus parallel-design comparisons
 measure a deliberate capacity change, not strict baseline architectural equivalence.
 
 ## Common workload efficiency
@@ -18,7 +22,7 @@ details are retained in the detailed report. RTL cycles were checked against
 APR-netlist zero-delay gate cycles. Throughput gain and cycle reduction are
 different denominators and are both shown below.
 
-| Workload | baseline | address_opt | fast_early | final_profile7 | p7 vs baseline/p0 throughput gain | p7 cycle reduction | p3 vs p0 throughput gain |
+| Workload | Baseline | Address check | Slave reuse | Parallel R/W | Parallel gain vs Baseline / Address check | Parallel cycle reduction | Slave reuse gain vs Address check |
 |---|---|---|---|---|---|---|---|
 | read_only | 216 | 216 | 216 | 216 | 0.00% | 0.00% | 0.00% |
 | write_only | 240 | 240 | 240 | 240 | 0.00% | 0.00% | 0.00% |
@@ -39,32 +43,34 @@ benchmark samples, not production statistical guarantees.
 
 | Variant | Cell area µm² | FF | Setup WNS ns | Hold WNS ns |
 |---|---|---|---|---|
-| baseline | 19825.578 | 824 | 0.04 | 0.093 |
-| address_opt | 17735.316 | 824 | 0.138 | 0.1 |
-| fast_early | 17790.224 | 826 | 0.203 | 0.075 |
-| final_profile7 | 17719.829 | 826 | 0.058 | 0.097 |
+| Baseline | 19825.578 | 824 | 0.04 | 0.093 |
+| Address check | 17735.316 | 824 | 0.138 | 0.1 |
+| Slave reuse | 17790.224 | 826 | 0.203 | 0.075 |
+| Parallel R/W | 17719.829 | 826 | 0.058 | 0.097 |
 
 These are post-route DC/Innovus results, not just synthesis estimates. All four
 reported timing/electrical/geometry-DRC/connectivity checks and zero-delay gate
 regressions passed. Cell area is not die/core geometric area. The educational
 single-corner RC flow is not foundry signoff; no Fmax or power result is claimed.
 
-Profile 7 area improves 10.62% versus original baseline, but only 0.0873% versus
-address_opt. The latter is not a robust multi-placement advantage. Profile 3 area
-is about 0.31% larger than profile 0. Profile 7 has less setup slack than profiles
-0/3. Read-only and write-only have no throughput gain. In the pending workload,
-profile 7 admitted read/write mean latency rises to 10.958/12.938 cycles versus
-profile 0's 7.000/8.167; pending-write request mean 25.375 is worse than profile 3's
+Parallel read/write area improves 10.62% versus Original baseline, but only 0.0873%
+versus Address-check simplification. The latter is not a robust multi-placement
+advantage. Slave reuse area is about 0.31% larger than Address-check simplification.
+Parallel read/write has less setup slack than both preceding optimized designs.
+Read-only and write-only have no throughput gain. In the pending workload,
+Parallel read/write admitted read/write mean latency rises to 10.958/12.938 cycles
+versus Address-check simplification's 7.000/8.167; pending-write request mean 25.375
+is worse than Slave reuse's
 23.667. Present these regressions alongside throughput improvements.
 
 ## Coverage and timing-simulation limits
 
 | Variant | Line % | Condition % | Toggle % | FSM % | Branch % |
 |---|---|---|---|---|---|
-| baseline | 98.18 | 97.0 | 73.09 | 77.78 | 90.91 |
-| address_opt | 91.41 | 89.81 | 73.05 | 63.64 | 76.92 |
-| fast_early | 96.88 | 91.89 | 73.1 | 72.73 | 89.74 |
-| final_profile7 | 95.76 | 92.42 | 73.08 | 70.0 | 89.19 |
+| Baseline | 98.18 | 97.0 | 73.09 | 77.78 | 90.91 |
+| Address check | 91.41 | 89.81 | 73.05 | 63.64 | 76.92 |
+| Slave reuse | 96.88 | 91.89 | 73.1 | 72.73 | 89.74 |
+| Parallel R/W | 95.76 | 92.42 | 73.08 | 70.0 | 89.19 |
 
 See [functional bins](../results/final_validation/run_2026-11-28/functional_coverage.json)
 for hits/misses and applicability: dependent WSTRB/ID/length matrix 672/672 per
@@ -75,7 +81,7 @@ does not imply exhaustive correctness.
 
 The simulation clock is 10 ns; the implementation constraint is 6 ns. Neither is
 an achieved Fmax measurement. Zero-delay gate simulation checks netlist behavior
-without physical delays. Profile 7's SDF attempt failed strict annotation
+without physical delays. The Parallel read/write SDF attempt failed strict annotation
 (`SDFCOM_UHICD`: ignored up-hierarchy interconnect delay), so timing simulation
 did not complete; other SDF versions were not run. This limitation is retained.
 
