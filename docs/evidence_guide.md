@@ -4,12 +4,14 @@
 
 | Variant | Fixed source / settings | Representative simulation | Real post-route layout |
 |---|---|---|---|
-| baseline | [manifest](../configs/variants/baseline.json) | [four cases](../artifacts/simulation/baseline/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/baseline/run_2026-11-30/README.md) |
-| address_opt | [manifest](../configs/variants/address_opt.json) | [four cases](../artifacts/simulation/address_opt/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/address_opt/run_2026-11-30/README.md) |
-| fast_early | [manifest](../configs/variants/fast_early.json) | [four cases](../artifacts/simulation/fast_early/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/fast_early/run_2026-11-30/README.md) |
-| final_profile7 | [manifest](../configs/variants/final_profile7.json) | [four cases](../artifacts/simulation/final_profile7/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/final_profile7/run_2026-11-30/README.md) |
+| Original baseline | [manifest](../configs/variants/baseline.json) | [four cases](../artifacts/simulation/baseline/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/baseline/run_2026-11-30/README.md) |
+| Address-check simplification | [manifest](../configs/variants/address_opt.json) | [four cases](../artifacts/simulation/address_opt/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/address_opt/run_2026-11-30/README.md) |
+| Slave reuse | [manifest](../configs/variants/fast_early.json) | [four cases](../artifacts/simulation/fast_early/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/fast_early/run_2026-11-30/README.md) |
+| Parallel read/write | [manifest](../configs/variants/final_profile7.json) | [four cases](../artifacts/simulation/final_profile7/run_2026-11-30/README.md) | [core + upper routing](../artifacts/layout/final_profile7/run_2026-11-30/README.md) |
 
 
+Directory names are historical identifiers; [this lookup](design_versions.md#legacy-identifiers)
+maps them to descriptive names. Existing artifact files and hashes are unchanged.
 The [results index](../results/README.md) links all comparison/latency/count/coverage
 data. The [artifact manifest](../results/repository_delivery/run_2026-11-30/artifact_manifest.json)
 records sizes and SHA-256. Each simulation manifest records source/profile/seed,
@@ -27,7 +29,7 @@ IDs/strobes/control, both masters and ownership/buffer state. Values after a
 completed transaction can remain on inactive buses; VALID defines relevance.
 
 All four have the same normal, contention, backpressure and independent same-master
-read/write request workloads. Only profile 7 admits one read and one write together;
+read/write request workloads. Only Parallel read/write admits one read and one write together;
 the other variants demonstrate serialization. Normal dependent readback follows B.
 Wave images explain behavior; screenshots alone are not the full correctness proof.
 

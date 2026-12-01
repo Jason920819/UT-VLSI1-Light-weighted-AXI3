@@ -5,8 +5,10 @@
 The consolidated final delivery combines the already verified lineage
 #6 → #8 → #9 → #10 → #11 into main with complete commit history. Its four
 [variant manifests](../configs/variants/) preserve original source identities;
-main's unconfigured RTL still defaults to profile 0. Use the explicit selector
-for final_profile7. Historical test reports retain the dates, statuses and
+main's unconfigured RTL still defaults to Address-check simplification. Use
+`python3 scripts/variant.py build parallel_rw --output NEW_DIR` for the selected
+Parallel read/write design. [The design-name lookup](design_versions.md)
+explains legacy profile numbers. Historical test reports retain the dates, statuses and
 commit IDs that were true when they were written.
 
 ## Integration and cleanup policy

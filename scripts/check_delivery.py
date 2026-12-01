@@ -43,7 +43,7 @@ def check():
             assert raw[:8]==b'\x89PNG\r\n\x1a\n'
             width,height=struct.unpack('>II',raw[16:24]);assert width>=640 and height>=480
     docs=[ROOT/'README.md',ROOT/'results/README.md']
-    docs += [ROOT/'docs'/n for n in ['project_overview.md','repository_guide.md','final_comparison.md','evidence_guide.md']]
+    docs += [ROOT/'docs'/n for n in ['design_versions.md','project_overview.md','repository_guide.md','final_comparison.md','evidence_guide.md']]
     docs += list((ROOT/'artifacts').rglob('*.md'))
     checked=0
     for p in docs:

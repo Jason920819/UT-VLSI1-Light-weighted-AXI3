@@ -2,37 +2,43 @@
 
 A working two-master/two-slave restricted AXI3 interconnect: 32-bit addresses,
 128-bit data, byte writes, registered channel storage, arbitration and error responses.
-The selected final version is **final_profile7** (FAST + EARLY + SPLIT).
+The selected final design is **Parallel read/write**: address-check simplification,
+faster slave handoff, earlier slave release and independent read/write admission.
 Successful transactions remain **one/two-beat INCR**; this delivery adds no four/16-beat feature.
 
 ## Start here
 
-1. [Project overview](docs/project_overview.md): operation, contracts and four variants.
-2. [Repository guide](docs/repository_guide.md): directories, branch dependencies and commands.
+1. [Four designs explained](docs/design_versions.md): what each version changes, with a legacy-name lookup.
+2. [Project overview](docs/project_overview.md): operation and capacity/ordering contracts.
 3. [Final comparison](docs/final_comparison.md): measured simulation and post-route results.
-4. [Evidence guide](docs/evidence_guide.md): data, portable waves, layout images and retention.
+4. [Repository guide](docs/repository_guide.md): directories and reproduction commands.
+5. [Evidence guide](docs/evidence_guide.md): data, portable waves, layout images and retention.
 
-## Four explicit variants
+## Four designs, named by what they do
 
-| Stable name | Selection | Source | Per-master capacity |
+| Design | Command name | Change from the preceding design | Per-master capacity |
 |---|---|---|---|
-| [baseline](configs/variants/baseline.json) | original baseline-v1.0.0 | pinned original checkout | one transaction total |
-| [address_opt](configs/variants/address_opt.json) | A / profile 0 | common pinned optimized RTL | one transaction total |
-| [fast_early](configs/variants/fast_early.json) | A / profile 3 | common pinned optimized RTL | one transaction total |
-| [final_profile7](configs/variants/final_profile7.json) | A / profile 7; selected final | common pinned optimized RTL | one read plus one write |
+| [Original baseline](configs/variants/baseline.json) | `baseline` | frozen reference implementation | one read OR one write |
+| [Address-check simplification](configs/variants/address_opt.json) | `address_check` | equivalent boundary checks with simpler combinational logic | one read OR one write |
+| [Slave reuse](configs/variants/fast_early.json) | `slave_reuse` | faster handoff; release the slave after buffering its final response | one read OR one write |
+| [Parallel read/write — selected final](configs/variants/final_profile7.json) | `parallel_rw` | independent read and write admission slots | one read AND one write |
 
-See [variant manifests](configs/variants/). Profile 0 is **not** the original baseline.
-Wait for the write B handshake before presenting a dependent read ARVALID.
-The raw package default is profile 0, so always select the desired profile explicitly.
+The changes accumulate down the table. You do not need a profile number to use
+these commands. [Legacy identifiers](docs/design_versions.md#legacy-identifiers)
+remain in pinned manifests, old scripts and evidence paths for reproducibility.
+The original baseline is a separate frozen source, not the address-simplified design.
+For a dependent readback, wait for the write response handshake before presenting
+the read request. A raw RTL build without an explicit define selects the
+address-simplified shared-capacity design, **not** the selected final design.
 
 ```bash
-python3 scripts/variant.py describe final_profile7
+python3 scripts/variant.py describe parallel_rw
 # Fresh output directories; LRC course tools/licenses required for build/test.
-python3 scripts/variant.py build final_profile7 --output /tmp/axi3-p7-build-new
-python3 scripts/variant.py test final_profile7 --seeds 1 7 42 2026 920819 --output /tmp/axi3-p7-test-new
+python3 scripts/variant.py build parallel_rw --output /tmp/axi3-parallel-build-new
+python3 scripts/variant.py test parallel_rw --seeds 1 7 42 2026 920819 --output /tmp/axi3-parallel-test-new
 ```
 
-Replace `final_profile7` with any stable name. The wrapper validates and compiles
+Replace `parallel_rw` with another command name from the table. The wrapper validates and compiles
 the manifest's fixed source commit; it never copies four diverging RTL trees.
 The baseline is a separate immutable git worktree. Commands for implementation,
 complete four-way comparison and artifact generation are in the repository guide.
@@ -54,10 +60,10 @@ checks; cycle throughput and simulation clock are not achieved hardware Fmax.
 
 | Version | Configuration | Waves | Post-route layout |
 |---|---|---|---|
-| baseline | [source and commands](configs/variants/baseline.json) | [four cases](artifacts/simulation/baseline/run_2026-11-30/README.md) | [core and routing](artifacts/layout/baseline/run_2026-11-30/README.md) |
-| address_opt | [source and commands](configs/variants/address_opt.json) | [four cases](artifacts/simulation/address_opt/run_2026-11-30/README.md) | [core and routing](artifacts/layout/address_opt/run_2026-11-30/README.md) |
-| fast_early | [source and commands](configs/variants/fast_early.json) | [four cases](artifacts/simulation/fast_early/run_2026-11-30/README.md) | [core and routing](artifacts/layout/fast_early/run_2026-11-30/README.md) |
-| final_profile7 | [source and commands](configs/variants/final_profile7.json) | [four cases](artifacts/simulation/final_profile7/run_2026-11-30/README.md) | [core and routing](artifacts/layout/final_profile7/run_2026-11-30/README.md) |
+| Original baseline | [source and settings](configs/variants/baseline.json) | [four cases](artifacts/simulation/baseline/run_2026-11-30/README.md) | [core and routing](artifacts/layout/baseline/run_2026-11-30/README.md) |
+| Address-check simplification | [source and settings](configs/variants/address_opt.json) | [four cases](artifacts/simulation/address_opt/run_2026-11-30/README.md) | [core and routing](artifacts/layout/address_opt/run_2026-11-30/README.md) |
+| Slave reuse | [source and settings](configs/variants/fast_early.json) | [four cases](artifacts/simulation/fast_early/run_2026-11-30/README.md) | [core and routing](artifacts/layout/fast_early/run_2026-11-30/README.md) |
+| Parallel read/write | [source and settings](configs/variants/final_profile7.json) | [four cases](artifacts/simulation/final_profile7/run_2026-11-30/README.md) | [core and routing](artifacts/layout/final_profile7/run_2026-11-30/README.md) |
 
 ## Independent teammate work
 
